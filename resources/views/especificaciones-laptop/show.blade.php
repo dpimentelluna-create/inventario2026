@@ -19,7 +19,7 @@
                     </div>
 
                     <div class="card-body bg-success-subtle">
-                        
+
     <div class="container-fluid">
 
     <div class="card">
@@ -54,7 +54,7 @@
 
             {{-- MARCA --}}
 
-            
+
             <div class="mb-3">
                 <strong>Marca:</strong>
 
@@ -120,7 +120,6 @@
         </div>
 
 
-        
 
         </div>
 <div class="col-md-12 mt-3">

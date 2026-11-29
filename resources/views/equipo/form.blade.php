@@ -104,9 +104,8 @@
 
                 </div>
 
-
                 {{-- NÚMERO DE SERIE --}}
-                
+
                 <div class="col-12 col-lg-6 mb-3">
 
                     <label for="num_serie" class="form-label">
@@ -138,7 +137,7 @@
                     <label for="marca" class="form-label">
                         MARCA
                         <span class="text-danger">*</span>
-                    </label>    
+                    </label>
 
                     <input
                         type="text"
@@ -269,7 +268,6 @@
 
     </div>
 
-
     {{-- ===================================================== --}}
     {{-- PARTE 2 — ESPECIFICACIONES --}}
     {{-- ===================================================== --}}
@@ -341,7 +339,6 @@
 
                     </div>
 
-
                     {{-- RAM --}}
                     <div class="col-md-6 mb-3">
 
@@ -360,7 +357,6 @@
                         >
 
                     </div>
-
 
                     {{-- DISCO DURO --}}
                     <div class="col-md-6 mb-3">
@@ -381,7 +377,7 @@
 
                     </div>
 
-                    
+
 {{-- SISTEMA OPERATIVO --}}
 <div class="col-md-6 mb-3">
 
@@ -401,7 +397,6 @@
 
 </div>
 
-
                     {{-- COLOR --}}
                     <div class="col-md-6 mb-3">
 
@@ -419,7 +414,6 @@
                         >
 
                     </div>
-
 
                     {{-- ESTADO --}}
                     <div class="col-md-6 mb-3">
@@ -460,7 +454,6 @@
 
                     </div>
 
-
                     {{-- OBSERVACIONES --}}
                     <div class="col-md-12 mb-3">
 
@@ -481,7 +474,6 @@
                 </div>
 
             </div>
-
 
             {{-- ================================================= --}}
             {{-- ESPECIFICACIONES PARA OTROS EQUIPOS --}}
@@ -518,7 +510,6 @@
 
                     </div>
 
-
                     {{-- COLOR --}}
                     <div class="col-md-6 mb-3">
 
@@ -536,7 +527,6 @@
                         >
 
                     </div>
-
 
                     {{-- ESTADO --}}
                     <div class="col-md-6 mb-3">
@@ -577,7 +567,6 @@
 
                     </div>
 
-
                     {{-- OBSERVACIONES --}}
                     <div class="col-md-12 mb-3">
 
@@ -602,7 +591,6 @@
         </div>
 
     </div>
-
 
     {{-- ===================================================== --}}
     {{-- PARTE 3 — ACCESORIOS --}}
@@ -639,7 +627,6 @@
                 <i class="bi bi-info-circle"></i>
                 ESTE EQUIPO NO TIENE ACCESORIOS REGISTRADOS.
             </div>
-
 
             {{-- CONTENEDOR --}}
             <div id="accesorios-container">
@@ -682,7 +669,6 @@
 
                                     </div>
 
-
                                     {{-- TIPO PERSONALIZADO --}}
                                     <div class="tipo-personalizado-container mt-2" style="display: none;">
 
@@ -697,7 +683,6 @@
 
                                 </div>
 
-
                                 {{-- MARCA --}}
                                 <div class="col-md-2 mb-3">
 
@@ -711,7 +696,6 @@
 
                                 </div>
 
-
                                 {{-- NÚMERO DE SERIE --}}
                                 <div class="col-md-2 mb-3">
 
@@ -724,7 +708,6 @@
                                         value="{{ $accesorio->num_serie }}" placeholder="N.º SERIE">
 
                                 </div>
-
 
                                 {{-- ESTADO --}}
                                 <div class="col-md-2 mb-3">
@@ -743,7 +726,6 @@
 
                                 </div>
 
-
                                 {{-- OBSERVACIONES --}}
                                 <div class="col-md-3 mb-3">
 
@@ -755,7 +737,6 @@
                                         placeholder="OBSERVACIONES">{{ $accesorio->observaciones }}</textarea>
 
                                 </div>
-
 
                                 {{-- ELIMINAR --}}
                                 <div class="col-12 col-md-1 mb-3 d-flex align-items-end justify-content-center">
@@ -776,7 +757,6 @@
 
             </div>
 
-
             {{-- BOTÓN AGREGAR --}}
             <div class="text-center mt-3">
 
@@ -794,7 +774,6 @@
         </div>
 
     </div>
-
 
     {{-- ===================================================== --}}
     {{-- BOTONES --}}
@@ -1204,7 +1183,6 @@
                 ? inputTipoEq.value.trim().toUpperCase()
                 : '';
 
-
             // ==========================================
             // SI ES "OTRO"
             // ==========================================
@@ -1213,7 +1191,6 @@
                 tipoTexto === 'OTRO' &&
                 inputNuevoTipo &&
                 inputNuevoTipo.value.trim() !== '';
-
 
             // ==========================================
             // BUSCAR EL TIPO REAL EN LA LISTA
@@ -1240,7 +1217,6 @@
                 return;
             }
 
-
             // ==========================================
             // YA EXISTE UN TIPO
             // ==========================================
@@ -1248,7 +1224,6 @@
             if (mensajeSpecs) {
                 mensajeSpecs.style.display = 'none';
             }
-
 
             // ==========================================
             // DETERMINAR SI ES LAPTOP
@@ -1298,7 +1273,6 @@
 
             actualizarBloqueoParte1();
         }
-
 
         validarCampoVivo('num_serie', 'El número de serie es obligatorio.');
 
@@ -1352,7 +1326,6 @@
             campo.addEventListener('change', actualizarBloqueoParte1);
         });
 
-
         function pintarListaTiposEquipo() {
             if (!inputTipoEq || !listaTipoEq) return;
             const texto = inputTipoEq.value.trim().toUpperCase();
@@ -1402,7 +1375,7 @@
 
         function pintarActivoTipo() {
             itemsListaTipo().forEach(function (el, i) {
-                el.style.backgroundColor = i === indiceTipoActivo ? '#d1e7dd' : '';
+                el.style.backgroundColor = i === indiceTipoActivo ? '#E1E9FA' : '';
             });
             const act = itemsListaTipo()[indiceTipoActivo];
             if (act) act.scrollIntoView({ block: 'nearest' });
@@ -1656,7 +1629,7 @@ if (serieCampo) {
 
             function pintarActivoAcc() {
                 itemsAcc().forEach(function (el, i) {
-                    el.style.backgroundColor = i === indiceAcc ? '#d1e7dd' : '';
+                    el.style.backgroundColor = i === indiceAcc ? '#E1E9FA' : '';
                 });
                 const act = itemsAcc()[indiceAcc];
                 if (act) act.scrollIntoView({ block: 'nearest' });
@@ -1714,7 +1687,7 @@ if (serieCampo) {
                 const marca = accesorio.querySelector('[name*="[marca]"]');
                 if (marca) marca.value = '';
 
-                 bloquearFilaAccesorio(accesorio);               
+                 bloquearFilaAccesorio(accesorio);
             });
 
             input.addEventListener('blur', function () {
@@ -1763,7 +1736,6 @@ if (serieCampo) {
                 });
             }
         }
-
 
         if (container) {
             container.querySelectorAll('.accesorio-item').forEach(function (accesorio) {
@@ -1888,7 +1860,6 @@ if (serieCampo) {
             '1'
         );*/
 
-
         /*
          * =========================================================
          * VALIDACIÓN AL ENVIAR EL FORMULARIO
@@ -1988,8 +1959,7 @@ if (serieCampo) {
 </script>
 
 {{-- Estilos --}}
-<style>
-    /*
+<style>/*
     .ubicacion-vacia {
         border-color: #dc3545;
         color: #dc3545;
@@ -1997,21 +1967,22 @@ if (serieCampo) {
 
     .ubicacion-vacia option {
         color: #212529;
-    }*/
-
-    /* =====================================================
+    }*//* =====================================================
        COMBOBOX DE TIPOS DE ACCESORIOS
        ===================================================== */
+
+
+
 
     .contenedor-tipo-accesorio {
         position: relative;
         z-index: 1000;
-    }
-
-    /*
+    }/*
      * Permitir que el dropdown salga de la fila
      * sin ser recortado.
      */
+
+
     .accesorio-item {
         overflow: visible !important;
     }
@@ -2022,14 +1993,14 @@ if (serieCampo) {
 
     #accesorios-container {
         overflow: visible !important;
-    }
-
-    /*
+    }/*
      * LISTA DEL COMBOBOX
      *
      * Aproximadamente 6 opciones visibles.
      * Si existen más, aparece scrollbar.
      */
+
+
     .lista-tipos-accesorio {
         position: absolute !important;
         top: 100%;
@@ -2046,11 +2017,11 @@ if (serieCampo) {
         box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.15);
 
         z-index: 99999 !important;
-    }
-
-    /*
+    }/*
      * Cada opción del combobox
      */
+
+
     .opcion-tipo-accesorio {
         padding: 8px 12px;
         cursor: pointer;
@@ -2085,5 +2056,4 @@ if (serieCampo) {
         justify-content: center !important;
 
         flex: 0 0 40px !important;
-    }
-</style>
+    }</style>

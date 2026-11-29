@@ -179,8 +179,6 @@
 {{-- CONFIRMACIÓN DE CAMBIO DE ESTADO --}}
 <script>
     function confirmarCambioEstado(form, activar, nombre) {
-        const isDark =
-            document.documentElement.getAttribute('data-bs-theme') === 'dark';
 
         Swal.fire({
             title: activar ? '¿Activar usuario?' : '¿Desactivar usuario?',
@@ -191,12 +189,9 @@
 
             icon: 'question',
 
-            background: isDark ? '#1e293b' : '#ffffff',
-            color: isDark ? '#e2e8f0' : '#334155',
-
             showCancelButton: true,
 
-            confirmButtonColor: activar ? '#198754' : '#dc3545',
+            confirmButtonColor: activar ? '#2B54C4' : '#dc3545',
             cancelButtonColor: '#6c757d',
 
             confirmButtonText: activar
@@ -215,31 +210,31 @@
 </script>@endsection
 
 {{-- ESTILOS DEL MÓDULO --}}
-<style>
-    /* =========================================
+<style>/* =========================================
        CONTENEDOR Y TARJETA
     ========================================= */
+
 
     .usuario-index-container {
         padding-bottom: 20px;
     }
 
     .usuario-index-card {
-        background: #d1fae5;
+        background: #E1E9FA;
         border: 1px solid #dee2e6;
         border-radius: 10px;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
         overflow: hidden;
-    }
-
-    /* =========================================
+    }/* =========================================
        ENCABEZADO
     ========================================= */
 
+
+
     .usuario-index-header {
-        background: #e9f7e9;
+        background: #E1E9FA;
         color: #212529;
-        border-bottom: 1px solid #c8e6c9;
+        border-bottom: 1px solid #C3D2F3;
         padding: 16px 20px;
     }
 
@@ -252,7 +247,7 @@
     }
 
     .usuario-index-icono {
-        color: #198754;
+        color: #2B54C4;
         font-size: 1.3rem;
         flex-shrink: 0;
     }
@@ -293,12 +288,12 @@
     }
 
     .btn-nuevo-usuario:hover {
-        box-shadow: 0 2px 5px rgba(25, 135, 84, 0.2);
-    }
-
-    /* =========================================
+        box-shadow: 0 2px 5px rgba(43, 84, 196, 0.2);
+    }/* =========================================
        CUERPO Y TABLA
     ========================================= */
+
+
 
     .usuario-index-body {
         padding: 20px;
@@ -337,7 +332,7 @@
     }
 
     .usuario-datatable tbody tr:hover > * {
-        --bs-table-bg: #f3f9f5;
+        --bs-table-bg: #F1F5FD;
     }
 
     .usuario-datatable .columna-numero {
@@ -361,11 +356,11 @@
         min-width: 190px;
         overflow-wrap: anywhere;
         color: #475569;
-    }
-
-    /* =========================================
+    }/* =========================================
        INSIGNIAS DE ROL
     ========================================= */
+
+
 
     .usuario-badge-rol {
         display: inline-flex;
@@ -392,11 +387,11 @@
     .usuario-rol-otro {
         background: #6c757d;
         color: #ffffff;
-    }
-
-    /* =========================================
+    }/* =========================================
        INSIGNIAS DE ESTADO
     ========================================= */
+
+
 
     .usuario-badge-estado {
         display: inline-flex;
@@ -411,8 +406,8 @@
     }
 
     .usuario-estado-activo {
-        background: #d1e7dd;
-        color: #146c43;
+        background: #E1E9FA;
+        color: #1B3A8A;
     }
 
     .usuario-estado-inactivo {
@@ -426,11 +421,11 @@
         border-radius: 50%;
         background: currentColor;
         flex-shrink: 0;
-    }
-
-    /* =========================================
+    }/* =========================================
        INDICADOR DEL USUARIO ACTUAL
     ========================================= */
+
+
 
     .usuario-etiqueta-propio {
         display: inline-block;
@@ -442,11 +437,11 @@
         font-size: 0.66rem;
         font-weight: 700;
         vertical-align: middle;
-    }
-
-    /* =========================================
+    }/* =========================================
        BOTONES DE ACCIÓN
     ========================================= */
+
+
 
     .usuario-grupo-acciones {
         display: flex;
@@ -482,11 +477,11 @@
     .usuario-btn-accion:disabled {
         opacity: 0.4;
         cursor: not-allowed;
-    }
-
-    /* =========================================
+    }/* =========================================
        DATATABLES: BUSCADOR Y PAGINACIÓN
     ========================================= */
+
+
 
     .usuario-index-card #example_wrapper {
         width: 100%;
@@ -512,7 +507,7 @@
         border: 1px solid #ced4da;
         border-radius: 6px;
         padding: 6px 9px;
-        background-color: #ecfdf5;
+        background-color: #F1F5FD;
         color: #212529;
         font-size: 0.84rem;
         transition: border-color 0.15s ease,
@@ -531,8 +526,8 @@
     .usuario-index-card #example_wrapper .dataTables_length select:focus,
     .usuario-index-card #example_wrapper .dataTables_filter input:focus {
         outline: none;
-        border-color: #86b7a0;
-        box-shadow: 0 0 0 0.15rem rgba(25, 135, 84, 0.12);
+        border-color: #9DB5EC;
+        box-shadow: 0 0 0 0.15rem rgba(43, 84, 196, 0.12);
     }
 
     .usuario-index-card #example_wrapper .dataTables_info {
@@ -553,20 +548,20 @@
     }
 
     .usuario-index-card #example_wrapper .dataTables_paginate .paginate_button.current {
-        border: 1px solid #198754 !important;
-        background: #198754 !important;
+        border: 1px solid #2B54C4 !important;
+        background: #2B54C4 !important;
         color: #ffffff !important;
     }
 
     .usuario-index-card #example_wrapper .dataTables_paginate .paginate_button:hover {
-        border: 1px solid #c8e6c9 !important;
-        background: #e9f7e9 !important;
-        color: #146c43 !important;
-    }
-
-    /* =========================================
+        border: 1px solid #C3D2F3 !important;
+        background: #E1E9FA !important;
+        color: #1B3A8A !important;
+    }/* =========================================
        RESPONSIVE
     ========================================= */
+
+
 
     @media (max-width: 768px) {
         .usuario-index-header {
@@ -616,96 +611,4 @@
             float: none;
             width: 100%;
             text-align: center;
-        }
-    }
-
-    /* =========================================
-       TEMA OSCURO
-       Se activa si el diseño global usa Bootstrap 5.
-    ========================================= */
-
-    [data-bs-theme="dark"] .usuario-index-card {
-        background: #1e293b;
-        border-color: #334155;
-    }
-
-    [data-bs-theme="dark"] .usuario-index-header {
-        background: #1b382d;
-        color: #e2e8f0;
-        border-bottom-color: #315442;
-    }
-
-    [data-bs-theme="dark"] .usuario-index-descripcion {
-        color: #b0becb;
-    }
-
-    [data-bs-theme="dark"] .usuario-index-body,
-    [data-bs-theme="dark"] .usuario-datatable {
-        color: #e2e8f0;
-    }
-
-    [data-bs-theme="dark"] .usuario-datatable thead th {
-        background: #273449;
-        color: #e2e8f0;
-        border-color: #3b4a60;
-    }
-
-    [data-bs-theme="dark"] .usuario-datatable tbody td {
-        border-color: #334155;
-    }
-
-    [data-bs-theme="dark"] .usuario-datatable tbody tr:hover > * {
-        --bs-table-bg: #263b36;
-        color: #f1f5f9;
-    }
-
-    [data-bs-theme="dark"] .usuario-nombre,
-    [data-bs-theme="dark"] .usuario-correo {
-        color: #e2e8f0;
-    }
-
-    [data-bs-theme="dark"] .usuario-etiqueta-propio {
-        background: #334155;
-        color: #e2e8f0;
-    }
-
-    [data-bs-theme="dark"] .usuario-index-card #example_wrapper,
-    [data-bs-theme="dark"] .usuario-index-card #example_wrapper .dataTables_length,
-    [data-bs-theme="dark"] .usuario-index-card #example_wrapper .dataTables_filter,
-    [data-bs-theme="dark"] .usuario-index-card #example_wrapper .dataTables_length label,
-    [data-bs-theme="dark"] .usuario-index-card #example_wrapper .dataTables_filter label,
-    [data-bs-theme="dark"] .usuario-index-card #example_wrapper .dataTables_info {
-        color: #cbd5e1;
-    }
-
-    [data-bs-theme="dark"] .usuario-index-card #example_wrapper .dataTables_length select,
-    [data-bs-theme="dark"] .usuario-index-card #example_wrapper .dataTables_filter input {
-        background: #273449;
-        color: #e2e8f0;
-        border-color: #475569;
-    }
-</style>
-
-<style id="fix-all-tables-dark">
-  html.home-dark table.dataTable thead th,
-  html.home-dark table thead th,
-  body.dark-mode table.dataTable thead th,
-  body.dark table.dataTable thead th,
-  [data-bs-theme="dark"] table.dataTable thead th,
-  [data-theme="dark"] table.dataTable thead th {
-    background-color: #1e293b !important;
-    color: #f8fafc !important;
-    border-color: #334155 !important;
-  }
-
-  html.home-dark .dataTables_wrapper .dataTables_length select,
-  html.home-dark .dataTables_wrapper .dataTables_filter input,
-  body.dark-mode .dataTables_wrapper .dataTables_length select,
-  body.dark-mode .dataTables_wrapper .dataTables_filter input,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_length select,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_filter input {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
-    border: 1px solid #334155 !important;
-  }
-</style>
+        }}</style>

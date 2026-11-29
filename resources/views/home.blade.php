@@ -2,40 +2,22 @@
 
  @section('content')
  <style>
-     .dashboard-titulo {
-         color: #212529;
-         font-weight: 700;
-     }
+     .dashboard-titulo {color: var(--brand-900); font-weight: 800;}
 
-     .dashboard-subtitulo {
-         color: #6c757d;
-     }
+     .dashboard-subtitulo {color: var(--muted);}
 
-     .dashboard-tarjeta {
-         background: #d1fae5;
-         border: 1px solid #dee2e6;
-         border-radius: 8px;
-         box-shadow: 0 2px 5px rgba(0, 0, 0, .06);
-         height: 100%;
-         color: #212529;
-         text-decoration: none;
-         display: block;
-         transition: border-color .2s, box-shadow .2s;
-     }
+     .dashboard-tarjeta {background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--tono, var(--brand-600)); border-radius: 12px; box-shadow: var(--shadow-sm); height: 100%; color: var(--ink); text-decoration: none; display: block; transition: transform .2s, box-shadow .2s, border-color .2s;}
 
-     .dashboard-tarjeta:hover {
-         border-color: #198754;
-         box-shadow: 0 4px 10px rgba(0, 0, 0, .10);
-         color: #212529;
-     }
+     .dashboard-tarjeta.tono-azul { --tono: var(--brand-600); }
+     .dashboard-tarjeta.tono-ok { --tono: var(--ok-500); }
+     .dashboard-tarjeta.tono-warn { --tono: var(--warn-500); }
+     .dashboard-tarjeta.tono-danger { --tono: var(--red-500); }
+     .dashboard-tarjeta.tono-gris { --tono: #64748B; }
+     .dashboard-tarjeta.tono-info { --tono: var(--info-500); }
 
-     .dashboard-cabecera {
-         background: #90ee90;
-         color: #212529;
-         font-weight: 700;
-         padding: 13px 16px;
-         border-bottom: 1px solid #c8e6c9;
-     }
+     .dashboard-tarjeta:hover {border-color: var(--tono, var(--brand-600)); box-shadow: var(--shadow-md); transform: translateY(-2px); color: var(--ink);}
+
+     .dashboard-cabecera {background: var(--brand-50); color: var(--brand-900); font-weight: 800; padding: 13px 16px; border-bottom: 1px solid var(--line); letter-spacing: .02em;}
 
      .dashboard-numero {
          font-size: 2rem;
@@ -44,15 +26,10 @@
          margin: 12px 0;
      }
 
-     .dashboard-etiqueta {
-         color: #495057;
-         font-size: .82rem;
-         font-weight: 700;
-         text-transform: uppercase;
-     }
+     .dashboard-etiqueta {color: var(--muted); font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;}
 
      .dashboard-tabla th {
-         background: #e9f7e9;
+         background: #E1E9FA;
          color: #212529;
          white-space: nowrap;
          font-size: .8rem;
@@ -87,16 +64,14 @@
      @media (max-width: 576px) {
          .dashboard-numero {
              font-size: 1.7rem;
-         }
-     }
- </style>
+         }}</style>
 
  <div class="container-fluid py-4">
 
      {{-- ENCABEZADO --}}
      <div class="mb-4">
          <h1 class="dashboard-titulo h3 mb-1">
-             <i class="fas fa-chart-pie text-success me-2"></i>
+             <i class="fas fa-chart-pie text-primary me-2"></i>
              PANEL DE CONTROL
          </h1>
          <p class="dashboard-subtitulo mb-0">
@@ -104,14 +79,14 @@
          </p>
      </div>
 
-        
+
     {{-- TARJETAS PRINCIPALES --}}
     <div class="row g-3 mb-4">
 
         {{-- TOTAL EQUIPOS EN INVENTARIO --}}
         <div class="col-12 col-sm-6 col-xl">
             <a href="{{ route('equipos.index', ['situacion' => 'EN_INVENTARIO', 'desde_dashboard' => 1]) }}"
-                class="dashboard-tarjeta p-3">
+                class="dashboard-tarjeta tono-azul p-3">
                 <div class="d-flex justify-content-between align-items-center">
                     <span class="dashboard-etiqueta">Total equipos</span>
                     <i class="fas fa-laptop text-primary"></i>
@@ -126,7 +101,7 @@
         {{-- EQUIPOS BUENOS --}}
         <div class="col-12 col-sm-6 col-xl">
             <a href="{{ route('equipos.index', ['situacion' => 'EN_INVENTARIO', 'estado' => 'BUENO', 'desde_dashboard' => 1]) }}"
-                class="dashboard-tarjeta p-3">
+                class="dashboard-tarjeta tono-ok p-3">
                 <div class="d-flex justify-content-between align-items-center">
                     <span class="dashboard-etiqueta">En buen estado</span>
                     <i class="fas fa-check-circle text-success"></i>
@@ -141,7 +116,7 @@
         {{-- EQUIPOS REGULARES --}}
         <div class="col-12 col-sm-6 col-xl">
             <a href="{{ route('equipos.index', ['situacion' => 'EN_INVENTARIO', 'estado' => 'REGULAR', 'desde_dashboard' => 1]) }}"
-                class="dashboard-tarjeta p-3">
+                class="dashboard-tarjeta tono-warn p-3">
                 <div class="d-flex justify-content-between align-items-center">
                     <span class="dashboard-etiqueta">Estado regular</span>
                     <i class="fas fa-exclamation-circle text-warning"></i>
@@ -156,7 +131,7 @@
     {{-- EQUIPOS MALOGRADOS --}}
     <div class="col-12 col-sm-6 col-xl">
             <a href="{{ route('equipos.index', ['situacion' => 'EN_INVENTARIO', 'estado' => 'MALOGRADO', 'desde_dashboard' => 1]) }}"
-                class="dashboard-tarjeta p-3">
+                class="dashboard-tarjeta tono-danger p-3">
                 <div class="d-flex justify-content-between align-items-center">
                     <span class="dashboard-etiqueta">Equipos malogrados</span>
                     <i class="fas fa-times-circle text-danger"></i>
@@ -171,7 +146,7 @@
         {{-- EQUIPOS DADOS DE BAJA --}}
         <div class="col-12 col-sm-6 col-xl">
             <a href="{{ route('equipos.index', ['situacion' => 'DE_BAJA', 'desde_dashboard' => 1]) }}"
-                class="dashboard-tarjeta p-3">
+                class="dashboard-tarjeta tono-gris p-3">
                 <div class="d-flex justify-content-between align-items-center">
                     <span class="dashboard-etiqueta">Equipos dados de baja</span>
                     <i class="fas fa-box-archive text-secondary"></i>
@@ -186,20 +161,19 @@
         {{-- PRÉSTAMOS ACTIVOS --}}
         <div class="col-12 col-sm-6 col-xl">
             <a href="{{ route('prestamos.index', ['estado' => 'ACTIVO', 'desde_dashboard' => 1]) }}"
-                class="dashboard-tarjeta p-3">
+                class="dashboard-tarjeta tono-info p-3">
                 <div class="d-flex justify-content-between align-items-center">
                     <span class="dashboard-etiqueta">Préstamos activos</span>
-                    <i class="fas fa-clipboard-list text-warning"></i>
+                    <i class="fas fa-clipboard-list text-info"></i>
                 </div>
-                <div class="dashboard-numero text-warning">{{ number_format($prestamosActivos) }}</div>
-                <span class="small text-warning">
+                <div class="dashboard-numero text-info">{{ number_format($prestamosActivos) }}</div>
+                <span class="small text-info">
                     Ver préstamos ACTIVOS <i class="fas fa-arrow-right"></i>
                 </span>
             </a>
         </div>
 
     </div>
-
 
      {{-- RESUMEN ADICIONAL --}}
      <div class="row g-3 mb-4">
@@ -208,7 +182,7 @@
                 $totalTiposDashboard = $totalTiposEquipos
                     ?? (isset($tiposEquipos) ? (is_countable($tiposEquipos) ? count($tiposEquipos) : $tiposEquipos->count()) : \App\Models\TiposEquipo::count());
             @endphp
-            <a href="{{ route('tipos-equipo.index') }}" class="dashboard-tarjeta p-3">
+            <a href="{{ route('tipos-equipo.index') }}" class="dashboard-tarjeta tono-azul p-3">
                 <div class="dashboard-etiqueta">Tipos de equipos</div>
                 <div class="dashboard-numero">{{ number_format($totalTiposDashboard) }}</div>
                 <span class="small text-primary">Consultar tipos de equipos <i class="fas fa-arrow-right"></i></span>
@@ -216,10 +190,10 @@
         </div>
 
          <div class="col-12 col-md-6">
-             <a href="{{ route('ubicaciones.index') }}" class="dashboard-tarjeta p-3">
+             <a href="{{ route('ubicaciones.index') }}" class="dashboard-tarjeta tono-azul p-3">
                  <div class="dashboard-etiqueta">Ubicaciones registradas</div>
                  <div class="dashboard-numero">{{ number_format($totalUbicaciones) }}</div>
-                 <span class="small text-success">Consultar ubicaciones <i class="fas fa-arrow-right"></i></span>
+                 <span class="small text-primary">Consultar ubicaciones <i class="fas fa-arrow-right"></i></span>
              </a>
          </div>
      </div>
@@ -232,7 +206,7 @@
              <div class="dashboard-tarjeta overflow-hidden">
                  <div class="dashboard-cabecera d-flex justify-content-between align-items-center flex-wrap gap-2">
                      <span><i class="fas fa-laptop me-2"></i>EQUIPOS POR TIPO</span>
-                     <a href="{{ route('tipos-equipo.index') }}" class="btn btn-sm btn-outline-dark">
+                     <a href="{{ route('tipos-equipo.index') }}" class="btn btn-sm btn-outline-primary">
                          VER TIPOS
                      </a>
                  </div>
@@ -279,7 +253,7 @@
                  @if ($tiposEquipoResumen->count() > 3)
                  <div class="text-center px-3 pb-3">
                      <button type="button"
-                         class="btn btn-sm btn-outline-success"
+                         class="btn btn-sm btn-outline-primary"
                          onclick="alternarFilasDashboard('tabla_equipos_tipo', this)"
                          aria-expanded="false">
                          VER MÁS <i class="fas fa-chevron-down ms-1"></i>
@@ -294,7 +268,7 @@
              <div class="dashboard-tarjeta overflow-hidden">
                  <div class="dashboard-cabecera d-flex justify-content-between align-items-center flex-wrap gap-2">
                      <span><i class="fas fa-map-marker-alt me-2"></i>EQUIPOS POR UBICACIÓN</span>
-                     <a href="{{ route('ubicaciones.index') }}" class="btn btn-sm btn-outline-dark">
+                     <a href="{{ route('ubicaciones.index') }}" class="btn btn-sm btn-outline-primary">
                          VER UBICACIONES
                      </a>
                  </div>
@@ -339,7 +313,7 @@
                      @if ($ubicacionesResumen->count() > 3)
                      <div class="text-center px-3 pb-3">
                          <button type="button"
-                             class="btn btn-sm btn-outline-success"
+                             class="btn btn-sm btn-outline-primary"
                              onclick="alternarFilasDashboard('tabla_equipos_ubicacion', this)"
                              aria-expanded="false">
                              VER MÁS <i class="fas fa-chevron-down ms-1"></i>
@@ -607,7 +581,6 @@
 
              </div>
 
-
              {{-- MANUAL DEL USUARIO --}}
              <div class="col-12 col-sm-6">
                  <div class="dashboard-modulo dashboard-modulo-pendiente">
@@ -696,7 +669,7 @@
          height: 100%;
          min-height: 145px;
          padding: 15px;
-         background: #d1fae5;
+         background: #E1E9FA;
          border: 1px solid #dee2e6;
          border-radius: 8px;
          color: #212529;
@@ -705,7 +678,7 @@
      }
 
      .dashboard-modulo:hover {
-         border-color: #198754;
+         border-color: #2B54C4;
          box-shadow: 0 3px 9px rgba(0, 0, 0, .08);
          color: #212529;
          transform: translateY(-2px);
@@ -718,8 +691,8 @@
          flex: 0 0 40px;
          width: 40px;
          height: 40px;
-         background: #e9f7e9;
-         color: #198754;
+         background: #E1E9FA;
+         color: #2B54C4;
          border-radius: 8px;
          font-size: 1.1rem;
      }
@@ -744,7 +717,7 @@
 
      .dashboard-modulo-contenido>span {
          display: inline-block;
-         color: #198754;
+         color: #2B54C4;
          font-size: .72rem;
          font-weight: 700;
      }
@@ -762,12 +735,10 @@
      @media (max-width: 576px) {
          .dashboard-modulo {
              min-height: 0;
-         }
-     }
+         }}
 
      .dashboard-fila-oculta {
          display: none;
-
 
          /* Módulo restringido para roles sin autorización */
          .dashboard-modulo-bloqueado {
@@ -796,8 +767,7 @@
              color: #6c757d;
          }
 
-     }
- </style>
+     }</style>
 
  <script>
      function alternarFilasDashboard(idTabla, boton) {
@@ -825,331 +795,3 @@
      }
  </script>
  @endsection
-
-
-
-<style id="fix-dark-kpi-cards">
-  /* MODO OSCURO */
-  html.home-dark .dashboard-tarjeta,
-  html.home-dark .card,
-  html.home-dark .bg-success-subtle,
-  html.home-dark [class*="tarjeta"],
-  html.home-dark [class*="modulo"] {
-    background-color: #162032 !important;
-    border-color: #283852 !important;
-    color: #f8fafc !important;
-  }
-  html.home-dark .dashboard-tarjeta .dashboard-numero,
-  html.home-dark .card h1, html.home-dark .card h2, html.home-dark .card h3,
-  html.home-dark .card h4, html.home-dark .card h5, html.home-dark .card h6,
-  html.home-dark [class*="tarjeta"] h5, html.home-dark [class*="tarjeta"] h6,
-  html.home-dark [class*="tarjeta"] .fw-bold {
-    color: #ffffff !important;
-  }
-  html.home-dark .dashboard-tarjeta .dashboard-etiqueta,
-  html.home-dark .dashboard-tarjeta span.small,
-  html.home-dark .card p, html.home-dark .card small,
-  html.home-dark [class*="tarjeta"] p, html.home-dark [class*="tarjeta"] small {
-    color: #cbd5e1 !important;
-  }
-  html.home-dark .card a,
-  html.home-dark [class*="tarjeta"] a {
-    color: #38bdf8 !important;
-  }
-
-  /* MODO CLARO */
-  html.home-light .dashboard-tarjeta,
-  html.home-light .card,
-  html.home-light .bg-success-subtle,
-  html.home-light [class*="tarjeta"],
-  html.home-light [class*="modulo"] {
-    background-color: #d1fae5 !important;
-    border-color: #6ee7b7 !important;
-    color: #0f172a !important;
-  }
-  html.home-light .dashboard-tarjeta .dashboard-numero,
-  html.home-light .card h1, html.home-light .card h2, html.home-light .card h3,
-  html.home-light .card h4, html.home-light .card h5, html.home-light .card h6,
-  html.home-light [class*="tarjeta"] h5, html.home-light [class*="tarjeta"] h6,
-  html.home-light [class*="tarjeta"] .fw-bold {
-    color: #0f172a !important;
-  }
-  html.home-light .dashboard-tarjeta .dashboard-etiqueta,
-  html.home-light .dashboard-tarjeta span.small,
-  html.home-light .card p, html.home-light .card small,
-  html.home-light [class*="tarjeta"] p, html.home-light [class*="tarjeta"] small {
-    color: #475569 !important;
-  }
-</style>
-<script id="fix-dark-kpi-js">
-document.addEventListener("DOMContentLoaded", function() {
-  function syncHomeTheme() {
-    const isDark = document.body.innerText.includes("Modo Claro") ||
-                   document.documentElement.classList.contains("dark") ||
-                   document.body.classList.contains("dark-mode") ||
-                   document.body.classList.contains("dark") ||
-                   document.documentElement.getAttribute("data-bs-theme") === "dark" ||
-                   document.documentElement.getAttribute("data-theme") === "dark";
-
-    document.documentElement.classList.toggle("home-dark", isDark);
-    document.documentElement.classList.toggle("home-light", !isDark);
-
-    const targets = document.querySelectorAll(
-      ".dashboard-tarjeta, .card, .bg-success-subtle, [class*=\"tarjeta\"], [class*=\"modulo\"]"
-    );
-
-    targets.forEach(el => {
-      if (isDark) {
-        el.style.setProperty("background-color", "#162032", "important");
-        el.style.setProperty("border-color", "#283852", "important");
-        el.querySelectorAll("h1, h2, h3, h4, h5, h6, .dashboard-numero, .fw-bold").forEach(t => {
-          t.style.setProperty("color", "#ffffff", "important");
-        });
-        el.querySelectorAll("p, span, small, .dashboard-etiqueta").forEach(t => {
-          if (!t.classList.contains("dashboard-numero") && !t.classList.contains("fw-bold") && !t.closest("a")) {
-            t.style.setProperty("color", "#cbd5e1", "important");
-          }
-        });
-        el.querySelectorAll("a").forEach(a => {
-          a.style.setProperty("color", "#38bdf8", "important");
-        });
-      } else {
-        el.style.setProperty("background-color", "#d1fae5", "important");
-        el.style.setProperty("border-color", "#6ee7b7", "important");
-        el.querySelectorAll("h1, h2, h3, h4, h5, h6, .dashboard-numero, .fw-bold").forEach(t => {
-          t.style.setProperty("color", "#0f172a", "important");
-        });
-        el.querySelectorAll("p, span, small, .dashboard-etiqueta").forEach(t => {
-          if (!t.classList.contains("dashboard-numero") && !t.classList.contains("fw-bold") && !t.closest("a")) {
-            t.style.setProperty("color", "#475569", "important");
-          }
-        });
-      }
-    });
-  }
-
-  syncHomeTheme();
-  new MutationObserver(syncHomeTheme).observe(document.documentElement, {
-    attributes: true,
-    subtree: true,
-    childList: true
-  });
-});
-</script>
-<style id="fix-all-tables-dark">
-  html.home-dark table.dataTable thead th,
-  html.home-dark table thead th,
-  body.dark-mode table.dataTable thead th,
-  body.dark table.dataTable thead th,
-  [data-bs-theme="dark"] table.dataTable thead th,
-  [data-theme="dark"] table.dataTable thead th {
-    background-color: #1e293b !important;
-    color: #f8fafc !important;
-    border-color: #334155 !important;
-  }
-
-  html.home-dark .dataTables_wrapper .dataTables_length select,
-  html.home-dark .dataTables_wrapper .dataTables_filter input,
-  body.dark-mode .dataTables_wrapper .dataTables_length select,
-  body.dark-mode .dataTables_wrapper .dataTables_filter input,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_length select,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_filter input {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
-    border: 1px solid #334155 !important;
-  }
-</style>
-
-
-
-
-<style id="colores-tarjetas-resumen">
-  /* Base estilística para letras y números en tarjetas del dashboard */
-  a.dashboard-tarjeta {
-    border-radius: 12px !important;
-    text-decoration: none !important;
-    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
-  }
-
-  /* 1. TOTAL EQUIPOS - Azul zafiro */
-  a.dashboard-tarjeta[href*="equipos"]:not([href*="estado="]):not([href*="bajas"]) {
-    border-left: 4px solid #2563eb !important;
-  }
-  a.dashboard-tarjeta[href*="equipos"]:not([href*="estado="]):not([href*="bajas"]) * {
-    color: #1d4ed8 !important;
-    -webkit-text-fill-color: #1d4ed8 !important;
-  }
-
-  /* 2. EN BUEN ESTADO - Verde esmeralda */
-  a.dashboard-tarjeta[href*="BUENO"] {
-    border-left: 4px solid #10b981 !important;
-  }
-  a.dashboard-tarjeta[href*="BUENO"] * {
-    color: #047857 !important;
-    -webkit-text-fill-color: #047857 !important;
-  }
-
-  /* 3. ESTADO REGULAR - Ámbar cálido */
-  a.dashboard-tarjeta[href*="REGULAR"] {
-    border-left: 4px solid #f59e0b !important;
-  }
-  a.dashboard-tarjeta[href*="REGULAR"] * {
-    color: #b45309 !important;
-    -webkit-text-fill-color: #b45309 !important;
-  }
-
-  /* 4. EQUIPOS MALOGRADOS - Rojo coral */
-  a.dashboard-tarjeta[href*="MALOGRADO"] {
-    border-left: 4px solid #ef4444 !important;
-  }
-  a.dashboard-tarjeta[href*="MALOGRADO"] * {
-    color: #b91c1c !important;
-    -webkit-text-fill-color: #b91c1c !important;
-  }
-
-  /* 5. EQUIPOS DADOS DE BAJA - Gris pizarra */
-  a.dashboard-tarjeta[href*="bajas"] {
-    border-left: 4px solid #64748b !important;
-  }
-  a.dashboard-tarjeta[href*="bajas"] * {
-    color: #334155 !important;
-    -webkit-text-fill-color: #334155 !important;
-  }
-
-  /* 6. PRÉSTAMOS ACTIVOS - Cian */
-  a.dashboard-tarjeta[href*="prestamos"] {
-    border-left: 4px solid #06b6d4 !important;
-  }
-  a.dashboard-tarjeta[href*="prestamos"] * {
-    color: #0e7490 !important;
-    -webkit-text-fill-color: #0e7490 !important;
-  }
-</style>
-
-
-
-
-<style id="fix-parches-blancos-home">
-  html.home-light .row,
-  html.home-light .container,
-  html.home-light .container-fluid,
-  html.home-light [class*="encabezado"],
-  html.home-light [class*="header"],
-  html.home-light [class*="banner"] {
-    background-color: #dcfce7 !important;
-  }
-  html.home-light .dashboard-tarjeta,
-  html.home-light .card,
-  html.home-light .card-body {
-    background-color: #d1fae5 !important;
-    border-color: #6ee7b7 !important;
-  }
-  html.home-light .dashboard-tarjeta *,
-  html.home-light .card-body * {
-    background-color: transparent !important;
-  }
-  html.home-dark .dashboard-tarjeta,
-  html.home-dark .card,
-  html.home-dark .card-body {
-    background-color: #113020 !important;
-    border-color: #1f5136 !important;
-  }
-  html.home-dark .dashboard-tarjeta *,
-  html.home-dark .card-body * {
-    background-color: transparent !important;
-  }
-</style>
-<script id="fix-parches-blancos-home-js">
-document.addEventListener("DOMContentLoaded", function() {
-  function pintarTodoVerde() {
-    const isDark = document.documentElement.classList.contains("home-dark") ||
-                   document.documentElement.getAttribute("data-bs-theme") === "dark";
-    const bgCard = isDark ? "#113020" : "#d1fae5";
-    const bgWrap = isDark ? "#091e13" : "#dcfce7";
-
-    document.querySelectorAll("div, section, header, nav, aside, main").forEach(el => {
-      if (el.classList.contains("btn") || el.classList.contains("badge") || el.closest("button") || el.closest(".badge")) return;
-      const comp = getComputedStyle(el).backgroundColor;
-      if (comp === "rgb(255, 255, 255)" || comp === "rgb(248, 249, 250)") {
-        const esTarjeta = el.classList.contains("dashboard-tarjeta") || el.classList.contains("card") || el.classList.contains("card-body");
-        el.style.setProperty("background-color", esTarjeta ? bgCard : bgWrap, "important");
-      }
-    });
-  }
-  pintarTodoVerde();
-  setTimeout(pintarTodoVerde, 250);
-});
-</script>
-
-<style id="fix-encabezado-verde-home">
-  /* Eliminar franjas blancas detrás de PANEL DE CONTROL y su subtítulo */
-  html.home-light h1,
-  html.home-light h2,
-  html.home-light .dashboard-subtitulo,
-  html.home-light [class*="titulo"],
-  html.home-light [class*="subtitulo"],
-  html.home-light [class*="encabezado"],
-  html.home-light .d-flex.justify-content-between,
-  html.home-light .mb-4 > div,
-  html.home-light .mb-3 > div {
-    background-color: transparent !important;
-  }
-
-  /* Asegurar contraste nítido en título y subtítulo sobre el verde menta */
-  html.home-light h1,
-  html.home-light h2 {
-    color: #052e16 !important;
-    -webkit-text-fill-color: #052e16 !important;
-  }
-
-  html.home-light .dashboard-subtitulo {
-    color: #14532d !important;
-    -webkit-text-fill-color: #14532d !important;
-  }
-</style>
-<script id="fix-encabezado-verde-home-js">
-document.addEventListener("DOMContentLoaded", function() {
-  function limpiarFranjasHeader() {
-    const isDark = document.documentElement.classList.contains("home-dark") ||
-                   document.documentElement.getAttribute("data-bs-theme") === "dark";
-    const bg = isDark ? "#091e13" : "#dcfce7";
-
-    document.querySelectorAll("h1, h2, h3, p, span, div").forEach(el => {
-      if (el.closest(".dashboard-tarjeta") || el.closest(".card") || el.classList.contains("btn") || el.classList.contains("badge")) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top < 260 && rect.height > 0 && rect.height < 120) {
-        const bgComp = getComputedStyle(el).backgroundColor;
-        if (bgComp === "rgb(255, 255, 255)" || bgComp === "rgb(248, 249, 250)") {
-          el.style.setProperty("background-color", bg, "important");
-        }
-      }
-    });
-  }
-  limpiarFranjasHeader();
-  setTimeout(limpiarFranjasHeader, 200);
-});
-</script>
-
-<script id="fix-tablas-verde-js">
-document.addEventListener("DOMContentLoaded", function() {
-  function aplicarVerdeTablas() {
-    const isDark = document.documentElement.classList.contains("home-dark") ||
-                   document.documentElement.getAttribute("data-bs-theme") === "dark";
-    const bgCelda = isDark ? "#113020" : "#ecfdf5";
-    const bgHead  = isDark ? "#17422c" : "#bbf7d0";
-    const txtColor = isDark ? "#f1f5f9" : "#0f172a";
-
-    document.querySelectorAll("table tbody tr, table tbody td").forEach(el => {
-      el.style.setProperty("background-color", bgCelda, "important");
-      el.style.setProperty("color", txtColor, "important");
-    });
-
-    document.querySelectorAll("table thead th").forEach(th => {
-      th.style.setProperty("background-color", bgHead, "important");
-      th.style.setProperty("color", isDark ? "#ffffff" : "#052e16", "important");
-    });
-  }
-  aplicarVerdeTablas();
-  setTimeout(aplicarVerdeTablas, 300);
-});
-</script>

@@ -15,9 +15,9 @@
   }
 
   .manual-blanco-hero {
-    background: #d1fae5;
+    background: #E1E9FA;
     border: 1px solid #e2e8f0;
-    border-left: 6px solid #16a34a;
+    border-left: 6px solid #2B54C4;
     border-radius: 12px;
     padding: 20px 24px;
     margin-bottom: 14px;
@@ -30,7 +30,7 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #15803d;
+    color: #2347A8;
     margin-bottom: 6px;
   }
 
@@ -60,7 +60,7 @@
     padding: 9px 13px;
     border-radius: 8px;
     border: 1px solid #cbd5e1;
-    background-color: #ecfdf5;
+    background-color: #F1F5FD;
     color: #0f172a;
     font-size: 14px;
     outline: none;
@@ -81,7 +81,7 @@
     padding: 8px 13px;
     border-radius: 8px;
     border: 1px solid #cbd5e1;
-    background-color: #ecfdf5;
+    background-color: #F1F5FD;
     color: #0f172a;
     font-size: 13px;
     font-weight: 600;
@@ -90,13 +90,13 @@
 
   .manual-blanco-btn.activa,
   .manual-blanco-btn:hover {
-    background-color: #16a34a;
-    border-color: #16a34a;
+    background-color: #2B54C4;
+    border-color: #2B54C4;
     color: #ffffff;
   }
 
   .manual-blanco-card {
-    background-color: #ecfdf5;
+    background-color: #F1F5FD;
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     padding: 20px 24px;
@@ -118,7 +118,7 @@
     margin: 14px 0 6px 0;
     font-size: 15px;
     font-weight: 700;
-    color: #15803d;
+    color: #2347A8;
   }
 
   .manual-blanco-card p,
@@ -154,7 +154,7 @@
   }
 
   .manual-blanco-table td {
-    background-color: #ecfdf5;
+    background-color: #F1F5FD;
     color: #1e293b;
     padding: 8px 12px;
     border: 1px solid #e2e8f0;
@@ -170,10 +170,9 @@
     height: 760px;
     border-radius: 10px;
     border: 1px solid #cbd5e1;
-    background-color: #ecfdf5;
+    background-color: #F1F5FD;
     display: block;
-  }
-</style>
+  }</style>
 
 <div class="manual-blanco-wrap">
   <div class="manual-blanco-hero">
@@ -357,7 +356,7 @@
     }
     body.light-mode .meq-shell,
     body[data-theme="light"] .meq-shell {
-      background: #d1fae5;
+      background: #E1E9FA;
       color: #0f172a;
       border-color: #cbd5e1;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
@@ -382,18 +381,18 @@
       font-weight: 800;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #4A6FD0;
+      background: rgba(43, 84, 196, 0.14);
+      border: 1px solid rgba(43, 84, 196, 0.35);
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
       margin-bottom: 0.45rem;
     }
     body.light-mode .meq-kicker,
     body[data-theme="light"] .meq-kicker {
-      color: #047857;
-      background: #ecfdf5;
-      border-color: #a7f3d0;
+      color: #1B3A8A;
+      background: #F1F5FD;
+      border-color: #C3D2F3;
     }
     .meq-title {
       margin: 0;
@@ -447,12 +446,12 @@
       transition: all 0.15s ease;
     }
     .meq-btn:hover {
-      border-color: #10b981;
+      border-color: #2B54C4;
       color: #ffffff;
     }
     .meq-btn.is-active {
-      background: #059669;
-      border-color: #10b981;
+      background: #2347A8;
+      border-color: #2B54C4;
       color: #ffffff;
     }
     body.light-mode .meq-btn,
@@ -463,9 +462,9 @@
     }
     body.light-mode .meq-btn.is-active,
     body[data-theme="light"] .meq-btn.is-active {
-      background: #059669;
+      background: #2347A8;
       color: #ffffff;
-      border-color: #059669;
+      border-color: #2347A8;
     }
     .meq-tabs {
       display: flex;
@@ -534,12 +533,12 @@
     }
     .meq-table th {
       background: #1e293b;
-      color: #34d399;
+      color: #4A6FD0;
     }
     body.light-mode .meq-table th,
     body[data-theme="light"] .meq-table th {
       background: #e2e8f0;
-      color: #065f46;
+      color: #1B3A8A;
     }
     body.light-mode .meq-table td,
     body.light-mode .meq-table th,
@@ -550,14 +549,14 @@
     .meq-sim {
       margin-top: 1.25rem;
       background: #0b1322;
-      border: 1px solid #10b981;
+      border: 1px solid #2B54C4;
       border-radius: 14px;
       padding: 1.15rem;
     }
     body.light-mode .meq-sim,
     body[data-theme="light"] .meq-sim {
-      background: #f0fdf4;
-      border-color: #10b981;
+      background: #F1F5FD;
+      border-color: #2B54C4;
     }
     .meq-sim-grid {
       display: grid;
@@ -570,11 +569,11 @@
       font-size: 0.8rem;
       font-weight: 700;
       margin-bottom: 0.3rem;
-      color: #a7f3d0;
+      color: #C3D2F3;
     }
     body.light-mode .meq-field label,
     body[data-theme="light"] .meq-field label {
-      color: #065f46;
+      color: #1B3A8A;
     }
     .meq-field select,
     .meq-field input {
@@ -590,7 +589,7 @@
     body.light-mode .meq-field input,
     body[data-theme="light"] .meq-field select,
     body[data-theme="light"] .meq-field input {
-      background: #d1fae5;
+      background: #E1E9FA;
       color: #0f172a;
       border-color: #cbd5e1;
     }
@@ -598,8 +597,8 @@
       margin-top: 0.6rem;
       padding: 0.7rem 0.85rem;
       border-radius: 8px;
-      background: rgba(16, 185, 129, 0.12);
-      border-left: 3px solid #10b981;
+      background: rgba(43, 84, 196, 0.12);
+      border-left: 3px solid #2B54C4;
       font-size: 0.85rem;
     }
     kbd {
@@ -608,9 +607,8 @@
       border-radius: 5px;
       padding: 0.1rem 0.4rem;
       font-size: 0.8rem;
-      color: #34d399;
-    }
-  </style>
+      color: #4A6FD0;
+    }</style>
 
   <div class="meq-header">
     <div>
@@ -783,7 +781,7 @@
   </div>
 
   <div class="meq-sim">
-    <strong style="color:#34d399;">Simulador rápido de Parte 2 (Especificaciones según Tipo de Equipo)</strong>
+    <strong style="color:#4A6FD0;">Simulador rápido de Parte 2 (Especificaciones según Tipo de Equipo)</strong>
     <div class="meq-sim-grid">
       <div class="meq-field">
         <label for="meqSimTipo">Simular Tipo de Equipo</label>
@@ -910,193 +908,3 @@
 })();
 </script>
 <!-- MANUAL_EQUIPOS_INTERACTIVO_END -->@endsection
-
-<style id="fix-all-tables-dark">
-  html.home-dark table.dataTable thead th,
-  html.home-dark table thead th,
-  body.dark-mode table.dataTable thead th,
-  body.dark table.dataTable thead th,
-  [data-bs-theme="dark"] table.dataTable thead th,
-  [data-theme="dark"] table.dataTable thead th {
-    background-color: #1e293b !important;
-    color: #f8fafc !important;
-    border-color: #334155 !important;
-  }
-
-  html.home-dark .dataTables_wrapper .dataTables_length select,
-  html.home-dark .dataTables_wrapper .dataTables_filter input,
-  body.dark-mode .dataTables_wrapper .dataTables_length select,
-  body.dark-mode .dataTables_wrapper .dataTables_filter input,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_length select,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_filter input {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
-    border: 1px solid #334155 !important;
-  }
-</style>
-<style id="manual-tema-verde-completo">
-  /* Fondo general del manual en verde menta */
-  body,
-  main,
-  .container,
-  .container-fluid,
-  .manual-wrapper,
-  .manual-container {
-    background-color: #dcfce7 !important;
-    color: #052e16 !important;
-  }
-
-  /* Barra de búsqueda y botón Limpiar en verde */
-  input[placeholder*="Buscar en el manual"],
-  .manual-search input,
-  .manual-buscador input,
-  input.form-control[type="search"],
-  input.form-control[type="text"] {
-    background-color: #ecfdf5 !important;
-    color: #052e16 !important;
-    -webkit-text-fill-color: #052e16 !important;
-    border: 1px solid #34d399 !important;
-  }
-
-  input[placeholder*="Buscar en el manual"]::placeholder {
-    color: #166534 !important;
-    opacity: 1 !important;
-  }
-
-  /* Botones / píldoras de navegación rápida (1. Objetivo, 2.1 Registro, etc.) y botón Limpiar */
-  main button:not(.btn-primary):not(.btn-danger),
-  main .btn:not(.btn-primary):not(.btn-danger),
-  main a.badge,
-  main span.badge,
-  .filtro-seccion,
-  .nav-pill-manual,
-  .btn-filtro-manual {
-    background-color: #bbf7d0 !important;
-    color: #052e16 !important;
-    -webkit-text-fill-color: #052e16 !important;
-    border: 1px solid #22c55e !important;
-  }
-
-  main button:not(.btn-primary):not(.btn-danger):hover,
-  main .btn:not(.btn-primary):not(.btn-danger):hover,
-  .filtro-seccion:hover,
-  .filtro-seccion.active,
-  .nav-pill-manual.active {
-    background-color: #059669 !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    border-color: #047857 !important;
-  }
-
-  /* Acordeones, tarjetas y secciones del manual (1. Objetivo del módulo, 2.1, 2.2...) */
-  main .card,
-  main .card-header,
-  main .card-body,
-  main .accordion,
-  main .accordion-item,
-  main .accordion-header,
-  main .accordion-button,
-  main .accordion-collapse,
-  main .accordion-body,
-  main .alert,
-  main .callout,
-  main .nota-importantes,
-  main [class*="simulador"],
-  main [class*="seccion"],
-  main [class*="bloque"] {
-    background-color: #d1fae5 !important;
-    background: #d1fae5 !important;
-    color: #052e16 !important;
-    -webkit-text-fill-color: #052e16 !important;
-    border-color: #4ade80 !important;
-  }
-
-  /* Encabezados de acordeones / secciones con un tono verde ligeramente más marcado para distinguirlos */
-  main .accordion-button,
-  main .accordion-button:not(.collapsed),
-  main .card-header {
-    background-color: #a7f3d0 !important;
-    background: #a7f3d0 !important;
-    color: #052e16 !important;
-    -webkit-text-fill-color: #052e16 !important;
-  }
-
-  main .accordion-button::after {
-    filter: none !important;
-  }
-
-  /* Textos, listas, strong y párrafos dentro de las secciones del manual */
-  main .card-body *,
-  main .accordion-body *,
-  main .alert *,
-  main [class*="simulador"] * {
-    color: #052e16 !important;
-    -webkit-text-fill-color: #052e16 !important;
-  }
-
-  /* Selects dentro del simulador rápido */
-  main select,
-  main .form-select {
-    background-color: #ecfdf5 !important;
-    color: #052e16 !important;
-    -webkit-text-fill-color: #052e16 !important;
-    border: 1px solid #22c55e !important;
-  }
-
-  /* Tabla dentro del manual */
-  main table thead th {
-    background-color: #a7f3d0 !important;
-    color: #052e16 !important;
-    -webkit-text-fill-color: #052e16 !important;
-    border-color: #4ade80 !important;
-  }
-
-  main table tbody td {
-    background-color: #ecfdf5 !important;
-    color: #052e16 !important;
-    -webkit-text-fill-color: #052e16 !important;
-    border-color: #86efac !important;
-  }
-
-  /* Impresión en blanco limpio */
-  @media print {
-    html, body, main, .card, .card-body, .accordion-item, .accordion-button, .accordion-body, table, table td, table th, .btn {
-      background-color: #ffffff !important;
-      background: #ffffff !important;
-      box-shadow: none !important;
-      color: #0f172a !important;
-      -webkit-text-fill-color: #0f172a !important;
-      border-color: #cbd5e1 !important;
-    }
-  }
-</style>
-<script id="manual-tema-verde-js">
-(function() {
-  function pintarManualVerde() {
-    document.querySelectorAll("main div, main section, main article, main button, main a, main input, main select").forEach(el => {
-      if (el.closest("#sidebar") || el.closest("aside") || el.closest(".navbar")) return;
-      const bg = getComputedStyle(el).backgroundColor;
-      const m = bg && bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
-      if (!m) return;
-      const r = parseInt(m[1], 10), g = parseInt(m[2], 10), b = parseInt(m[3], 10);
-      if (r + g + b < 130) {
-        const esBoton = (el.tagName === "BUTTON" || el.classList.contains("btn"));
-        const nuevoBg = esBoton ? "#bbf7d0" : "#d1fae5";
-        el.style.setProperty("background-color", nuevoBg, "important");
-        el.style.setProperty("background", nuevoBg, "important");
-        el.style.setProperty("color", "#052e16", "important");
-        el.style.setProperty("-webkit-text-fill-color", "#052e16", "important");
-        el.style.setProperty("border-color", "#34d399", "important");
-      }
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", pintarManualVerde);
-  } else {
-    pintarManualVerde();
-  }
-  setTimeout(pintarManualVerde, 150);
-  setTimeout(pintarManualVerde, 500);
-})();
-</script>

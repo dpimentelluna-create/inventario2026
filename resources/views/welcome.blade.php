@@ -10,14 +10,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <!-- Script inicial para evitar parpadeo blanco al cargar -->
-    <script>
-        (function() {
-            const theme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-bs-theme', theme);
-        })();
-    </script>
-
     <style>
         * {
             margin: 0;
@@ -29,17 +21,17 @@
             font-family: Arial, Helvetica, sans-serif;
             min-height: 100vh;
             background:
-                radial-gradient(circle at 10% 20%, rgba(25, 135, 84, 0.18), transparent 30%),
+                radial-gradient(circle at 10% 20%, rgba(43, 84, 196, 0.18), transparent 30%),
                 radial-gradient(circle at 90% 80%, rgba(13, 110, 253, 0.15), transparent 30%),
-                linear-gradient(135deg, #f5fff8 0%, #eef7f2 50%, #f8fbff 100%);
+                linear-gradient(135deg, #F5F8FF 0%, #EEF3FC 50%, #f8fbff 100%);
             color: #1f2937;
             overflow-x: hidden;
             transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        /* =====================================================
+        }/* =====================================================
             BARRA SUPERIOR
         ===================================================== */
+
+
         .topbar {
             width: 100%;
             padding: 18px 6%;
@@ -64,19 +56,19 @@
             width: 46px;
             height: 46px;
             border-radius: 12px;
-            background: #198754;
+            background: #2B54C4;
             color: white;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 22px;
-            box-shadow: 0 8px 20px rgba(25, 135, 84, 0.25);
+            box-shadow: 0 8px 20px rgba(43, 84, 196, 0.25);
         }
 
         .institution-text strong {
             display: block;
             font-size: 15px;
-            color: #123d2b;
+            color: #14275F;
             letter-spacing: .04em;
         }
 
@@ -88,36 +80,21 @@
         .area-label {
             padding: 9px 15px;
             border-radius: 30px;
-            background: #e8f7ef;
-            color: #198754;
+            background: #E1E9FA;
+            color: #2B54C4;
             font-size: 12px;
             font-weight: bold;
             letter-spacing: .04em;
-        }
+        }/* Botón de cambio de tema */
 
-        /* Botón de cambio de tema */
-        .btn-theme-toggle {
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            color: #334155;
-            padding: 8px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-        }
 
-        .btn-theme-toggle:hover {
-            background: #e2e8f0;
-        }
+
 
         /* =====================================================
             CONTENEDOR PRINCIPAL / PRESENTACIÓN
         ===================================================== */
+
+
         .hero {
             width: 88%;
             max-width: 1250px;
@@ -138,8 +115,8 @@
             gap: 8px;
             padding: 8px 14px;
             border-radius: 30px;
-            background: #e8f7ef;
-            color: #198754;
+            background: #E1E9FA;
+            color: #2B54C4;
             font-size: 12px;
             font-weight: bold;
             letter-spacing: .05em;
@@ -149,12 +126,12 @@
         .hero h1 {
             font-size: clamp(38px, 5vw, 68px);
             line-height: 1.03;
-            color: #123d2b;
+            color: #14275F;
             margin-bottom: 22px;
         }
 
         .hero h1 span {
-            color: #198754;
+            color: #2B54C4;
         }
 
         .hero-description {
@@ -163,11 +140,11 @@
             font-size: 17px;
             line-height: 1.7;
             margin-bottom: 30px;
-        }
-
-        /* =====================================================
+        }/* =====================================================
             BOTONES
         ===================================================== */
+
+
         .buttons {
             display: flex;
             gap: 12px;
@@ -187,30 +164,30 @@
         }
 
         .btn-primary {
-            background: #198754;
+            background: #2B54C4;
             color: white;
-            box-shadow: 0 8px 20px rgba(25, 135, 84, .22);
+            box-shadow: 0 8px 20px rgba(43, 84, 196, .22);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            background: #157347;
+            background: #2347A8;
         }
 
         .btn-secondary {
             background: white;
-            color: #198754;
-            border: 1px solid #d7e8df;
+            color: #2B54C4;
+            border: 1px solid #C3D2F3;
         }
 
         .btn-secondary:hover {
             transform: translateY(-2px);
-            background: #f5faf7;
-        }
-
-        /* =====================================================
+            background: #F1F5FD;
+        }/* =====================================================
             LOGO / PANEL DERECHO
         ===================================================== */
+
+
         .visual {
             position: relative;
             display: flex;
@@ -223,8 +200,8 @@
             min-height: 390px;
             border-radius: 35px;
             background: rgba(255, 255, 255, .82);
-            border: 1px solid rgba(25, 135, 84, .14);
-            box-shadow: 0 25px 70px rgba(30, 70, 50, .12);
+            border: 1px solid rgba(43, 84, 196, .14);
+            box-shadow: 0 25px 70px rgba(20, 39, 95, .12);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -243,7 +220,7 @@
         }
 
         .logo-card h2 {
-            color: #123d2b;
+            color: #14275F;
             font-size: 18px;
             text-align: center;
             letter-spacing: .02em;
@@ -255,11 +232,11 @@
             margin-top: 8px;
             text-align: center;
             line-height: 1.4;
-        }
-
-        /* =====================================================
+        }/* =====================================================
             ELEMENTOS DECORATIVOS
         ===================================================== */
+
+
         .circle {
             position: absolute;
             border-radius: 50%;
@@ -269,7 +246,7 @@
         .circle-one {
             width: 110px;
             height: 110px;
-            background: rgba(25, 135, 84, .12);
+            background: rgba(43, 84, 196, .12);
             top: -30px;
             right: -25px;
         }
@@ -280,11 +257,11 @@
             background: rgba(13, 110, 253, .10);
             bottom: -25px;
             left: -30px;
-        }
-
-        /* =====================================================
+        }/* =====================================================
             TARJETAS DE MÓDULOS
         ===================================================== */
+
+
         .modules {
             width: 88%;
             max-width: 1250px;
@@ -314,15 +291,15 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #e8f7ef;
-            color: #198754;
+            background: #E1E9FA;
+            color: #2B54C4;
             font-size: 21px;
             margin-bottom: 15px;
         }
 
         .module h3 {
             font-size: 16px;
-            color: #123d2b;
+            color: #14275F;
             margin-bottom: 7px;
         }
 
@@ -330,11 +307,11 @@
             color: #7a8694;
             font-size: 12px;
             line-height: 1.5;
-        }
-
-        /* =====================================================
+        }/* =====================================================
             PIE DE PÁGINA
         ===================================================== */
+
+
         footer {
             width: 88%;
             max-width: 1250px;
@@ -347,111 +324,13 @@
             color: #8a939d;
             font-size: 11px;
             transition: border-color 0.3s ease;
-        }
-
-        /* =====================================================
+        }/* =====================================================
             MODO OSCURO (DARK MODE) ADAPTADO
-        ===================================================== */
-        [data-bs-theme="dark"] body {
-            background: #0f172a !important;
-            color: #e2e8f0 !important;
-        }
-
-        [data-bs-theme="dark"] .topbar {
-            background: rgba(30, 41, 59, 0.85) !important;
-            border-bottom: 1px solid #334155 !important;
-        }
-
-        [data-bs-theme="dark"] .institution-text strong {
-            color: #f8fafc !important;
-        }
-
-        [data-bs-theme="dark"] .institution-text span {
-            color: #94a3b8 !important;
-        }
-
-        [data-bs-theme="dark"] .area-label {
-            background: rgba(16, 185, 129, 0.15) !important;
-            color: #34d399 !important;
-        }
-
-        [data-bs-theme="dark"] .btn-theme-toggle {
-            background: #1e293b !important;
-            border-color: #334155 !important;
-            color: #f8fafc !important;
-        }
-
-        [data-bs-theme="dark"] .btn-theme-toggle:hover {
-            background: #334155 !important;
-        }
-
-        [data-bs-theme="dark"] .tag {
-            background: rgba(16, 185, 129, 0.15) !important;
-            color: #34d399 !important;
-        }
-
-        [data-bs-theme="dark"] .hero h1 {
-            color: #f8fafc !important;
-        }
-
-        [data-bs-theme="dark"] .hero h1 span {
-            color: #34d399 !important;
-        }
-
-        [data-bs-theme="dark"] .hero-description {
-            color: #94a3b8 !important;
-        }
-
-        [data-bs-theme="dark"] .btn-secondary {
-            background: #1e293b !important;
-            color: #34d399 !important;
-            border-color: #334155 !important;
-        }
-
-        [data-bs-theme="dark"] .btn-secondary:hover {
-            background: #334155 !important;
-        }
-
-        [data-bs-theme="dark"] .logo-card {
-            background: rgba(30, 41, 59, 0.85) !important;
-            border-color: #334155 !important;
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4) !important;
-        }
-
-        [data-bs-theme="dark"] .logo-card h2 {
-            color: #f8fafc !important;
-        }
-
-        [data-bs-theme="dark"] .logo-card p {
-            color: #94a3b8 !important;
-        }
-
-        [data-bs-theme="dark"] .module {
-            background: rgba(30, 41, 59, 0.85) !important;
-            border-color: #334155 !important;
-        }
-
-        [data-bs-theme="dark"] .module-icon {
-            background: rgba(16, 185, 129, 0.15) !important;
-            color: #34d399 !important;
-        }
-
-        [data-bs-theme="dark"] .module h3 {
-            color: #f8fafc !important;
-        }
-
-        [data-bs-theme="dark"] .module p {
-            color: #94a3b8 !important;
-        }
-
-        [data-bs-theme="dark"] footer {
-            border-top: 1px solid #334155 !important;
-            color: #94a3b8 !important;
-        }
-
-        /* =====================================================
+        ===================================================== *//* =====================================================
             ANIMACIONES
         ===================================================== */
+
+
         @keyframes aparecer {
             from {
                 opacity: 0;
@@ -470,11 +349,11 @@
             50% {
                 transform: translateY(-8px);
             }
-        }
-
-        /* =====================================================
+        }/* =====================================================
             RESPONSIVE
         ===================================================== */
+
+
         @media (max-width: 900px) {
             .hero {
                 grid-template-columns: 1fr;
@@ -502,8 +381,7 @@
             .logo-card {
                 width: 330px;
                 min-height: 330px;
-            }
-        }
+            }}
 
         @media (max-width: 600px) {
             .topbar {
@@ -533,9 +411,7 @@
             footer {
                 width: 90%;
                 flex-direction: column;
-            }
-        }
-    </style></head>
+            }}</style></head>
 
 <body>
 
@@ -554,11 +430,6 @@
         </div>
 
         <div style="display: flex; align-items: center; gap: 15px;">
-            <!-- BOTÓN MODO OSCURO / CLARO -->
-            <button type="button" onclick="toggleTheme()" class="btn-theme-toggle" id="themeBtnText" title="Cambiar Tema">
-                <i id="themeIcon" class="fas fa-moon"></i>
-                <span id="themeLabel">Modo Oscuro</span>
-            </button>
 
             <div class="area-label">
                 COORDINACIÓN EN INNOVACIÓN Y SOPORTE TECNÓLOGICO
@@ -672,38 +543,6 @@
             Sistema de Gestión de Inventario
         </div>
     </footer>
-
-    <!-- SCRIPT DE CAMBIO DE TEMA Y PERSISTENCIA -->
-    <script>
-        function updateThemeUI(theme) {
-            const icon = document.getElementById('themeIcon');
-            const label = document.getElementById('themeLabel');
-            if (!icon || !label) return;
-
-            if (theme === 'dark') {
-                icon.className = 'fas fa-sun text-warning';
-                label.textContent = 'Modo Claro';
-            } else {
-                icon.className = 'fas fa-moon';
-                label.textContent = 'Modo Oscuro';
-            }
-        }
-
-        function toggleTheme() {
-            const html = document.documentElement;
-            const current = html.getAttribute('data-bs-theme') || 'light';
-            const next = current === 'dark' ? 'light' : 'dark';
-
-            html.setAttribute('data-bs-theme', next);
-            localStorage.setItem('theme', next);
-            updateThemeUI(next);
-        }
-
-        document.addEventListener('DOMContentLoaded', function() {
-            const savedTheme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-bs-theme', savedTheme);
-            updateThemeUI(savedTheme);
-        });
-    </script></body>
+</body>
 
 </html>

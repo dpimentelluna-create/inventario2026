@@ -415,7 +415,7 @@
             flex-wrap: wrap;
             gap: 1rem;
             padding: 1.25rem 1.5rem;
-            background: #d1fae5;
+            background: #E1E9FA;
             border-bottom: 1px solid #e9ecef;
         }
 
@@ -460,7 +460,7 @@
 
         .cuerpo-show {
             padding: 1.5rem;
-            background: #d1fae5;
+            background: #E1E9FA;
         }
 
         .etiqueta {
@@ -518,7 +518,7 @@
 
         .bloque-especificaciones {
             padding: 1.1rem;
-            background: #d1fae5;
+            background: #E1E9FA;
             border: 1px solid #e3e7eb;
             border-radius: 9px;
         }
@@ -533,9 +533,9 @@
             margin: 0;
             padding: 0.75rem 1rem;
             display: block;
-        }
+        }/* TABLA RESPONSABLES */
 
-        /* TABLA RESPONSABLES */
+
         .tabla-responsables {
             width: 100%;
             overflow-x: auto;
@@ -619,9 +619,9 @@
             padding: .6rem .9rem;
             font-size: .82rem;
             font-weight: 650;
-        }
+        }/* ===== IMPRESIÓN: conservar diseño de pantalla ===== */
 
-        /* ===== IMPRESIÓN: conservar diseño de pantalla ===== */
+
         @page {
             size: A4 portrait;
             margin: 8mm 10mm;
@@ -632,12 +632,12 @@
                 width: 100% !important;
                 margin: 0 !important;
                 padding: 0 !important;
-                background: #d1fae5 !important;
+                background: #E1E9FA !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
-            }
+            }/* Ocultar UI del layout */
 
-            /* Ocultar UI del layout */
+
             #sidebar, .sidebar, .main-sidebar, .main-header, .navbar, nav,
             .dot-spinner-container, footer, .main-footer, .content-header,
             .breadcrumb, .control-sidebar {
@@ -653,9 +653,9 @@
                 float: none !important;
                 position: static !important;
                 overflow: visible !important;
-            }
+            }/* Mantener el card tal cual, solo sin sombras ni acciones */
 
-            /* Mantener el card tal cual, solo sin sombras ni acciones */
+
             #baja-ficha-print {
                 position: static !important;
                 width: 100% !important;
@@ -677,7 +677,7 @@
             #baja-ficha-print .card-body,
             #baja-ficha-print .bloque-dato,
             #baja-ficha-print .bloque-especificaciones {
-                background: #d1fae5 !important;
+                background: #E1E9FA !important;
                 box-shadow: none !important;
             }
 
@@ -702,7 +702,7 @@
             #baja-ficha-print .tabla-responsables-moderna td {
                 padding: 5px 7px !important;
                 font-size: 9pt !important;
-                background: #d1fae5 !important;
+                background: #E1E9FA !important;
             }
 
             #baja-ficha-print .tabla-responsables-moderna .fila-grupo td {
@@ -722,17 +722,16 @@
             #baja-ficha-print .badge {
                 border: 1px solid #adb5bd !important;
                 color: #212529 !important;
-                background: #d1fae5 !important;
+                background: #E1E9FA !important;
             }
 
             #baja-ficha-print .icono-encabezado {
                 color: #212529 !important;
-                background: #d1fae5 !important;
+                background: #E1E9FA !important;
                 border: 1px solid #adb5bd !important;
             }
 
-            #baja-ficha-print .mb-4 { margin-bottom: .6rem !important; }
-        }
+            #baja-ficha-print .mb-4 { margin-bottom: .6rem !important; }}
 
         @media (max-width: 576px) {
             .encabezado-show, .cuerpo-show { padding: 1rem; }
@@ -742,9 +741,7 @@
             .encabezado-show > .no-print, .boton-imprimir { width: 100%; }
             .acciones-inferiores { align-items: stretch; }
             .botones-inferiores { width: 100%; }
-            .botones-inferiores .btn { flex: 1; }
-        }
-    </style>
+            .botones-inferiores .btn { flex: 1; }}</style>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -783,26 +780,3 @@
             }
         });
     </script>@endsection
-<style id="fix-all-tables-dark">
-  html.home-dark table.dataTable thead th,
-  html.home-dark table thead th,
-  body.dark-mode table.dataTable thead th,
-  body.dark table.dataTable thead th,
-  [data-bs-theme="dark"] table.dataTable thead th,
-  [data-theme="dark"] table.dataTable thead th {
-    background-color: #1e293b !important;
-    color: #f8fafc !important;
-    border-color: #334155 !important;
-  }
-
-  html.home-dark .dataTables_wrapper .dataTables_length select,
-  html.home-dark .dataTables_wrapper .dataTables_filter input,
-  body.dark-mode .dataTables_wrapper .dataTables_length select,
-  body.dark-mode .dataTables_wrapper .dataTables_filter input,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_length select,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_filter input {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
-    border: 1px solid #334155 !important;
-  }
-</style>

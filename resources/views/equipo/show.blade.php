@@ -408,8 +408,8 @@
 
     </section>
 
-    <style>
-        /* CONTENEDOR */
+    <style>/* CONTENEDOR */
+
         .equipo-show {
             padding-bottom: 1.5rem;
         }
@@ -423,7 +423,7 @@
         }
 
         .borde-bueno {
-            border-left-color: #198754;
+            border-left-color: #2B54C4;
         }
 
         .borde-regular {
@@ -436,9 +436,9 @@
 
         .borde-neutro {
             border-left-color: #adb5bd;
-        }
+        }/* ENCABEZADO */
 
-        /* ENCABEZADO */
+
         .encabezado-show {
             display: flex;
             align-items: center;
@@ -446,7 +446,7 @@
             flex-wrap: wrap;
             gap: 1rem;
             padding: 1.25rem 1.5rem;
-            background: #d1fae5;
+            background: #E1E9FA;
             border-bottom: 1px solid #e9ecef;
         }
 
@@ -487,12 +487,12 @@
             padding: .6rem 1rem;
             font-weight: 650;
             white-space: nowrap;
-        }
+        }/* CUERPO */
 
-        /* CUERPO */
+
         .cuerpo-show {
             padding: 1.5rem;
-            background: #d1fae5;
+            background: #E1E9FA;
         }
 
         .etiqueta {
@@ -524,9 +524,9 @@
             background: #f8f9fa;
             border: 1px solid #edf0f2;
             border-radius: 9px;
-        }
+        }/* RESUMEN Y SECCIONES */
 
-        /* RESUMEN Y SECCIONES */
+
         .seccion-resumen {
             padding: 1.1rem 1.2rem;
             background: #fafbfc;
@@ -574,7 +574,7 @@
 
         .bloque-especificaciones {
             padding: 1.2rem;
-            background: #d1fae5;
+            background: #E1E9FA;
             border: 1px solid #e3e7eb;
             border-radius: 9px;
         }
@@ -583,9 +583,9 @@
             color: #495057;
             overflow-wrap: anywhere;
             white-space: pre-line;
-        }
+        }/* TABLA DE ACCESORIOS */
 
-        /* TABLA DE ACCESORIOS */
+
         .contador-equipos {
             display: inline-flex;
             align-items: center;
@@ -654,9 +654,9 @@
             margin: 0;
             color: #6c757d;
             font-size: .85rem;
-        }
+        }/* ACCIONES INFERIORES */
 
-        /* ACCIONES INFERIORES */
+
         .acciones-inferiores {
             display: flex;
             align-items: center;
@@ -694,9 +694,9 @@
             padding: .6rem .9rem;
             font-size: .85rem;
             font-weight: 650;
-        }
+        }/* IMPRESIÓN: IMPRIMIR SOLO LA FICHA */
 
-        /* IMPRESIÓN: IMPRIMIR SOLO LA FICHA */
+
         @page {
             size: A4 portrait;
             margin: 12mm;
@@ -708,7 +708,7 @@
                 width: 100% !important;
                 margin: 0 !important;
                 padding: 0 !important;
-                background: #d1fae5 !important;
+                background: #E1E9FA !important;
             }
 
             body * {
@@ -740,7 +740,7 @@
 
             #equipo-ficha-print .card-header,
             #equipo-ficha-print .card-body {
-                background: #d1fae5 !important;
+                background: #E1E9FA !important;
             }
 
             #equipo-ficha-print .card-header {
@@ -755,7 +755,7 @@
             #equipo-ficha-print .seccion-resumen,
             #equipo-ficha-print .bloque-especificaciones,
             #equipo-ficha-print .sin-accesorios {
-                background: #d1fae5 !important;
+                background: #E1E9FA !important;
                 box-shadow: none !important;
                 break-inside: avoid;
             }
@@ -789,13 +789,13 @@
             #equipo-ficha-print .chip {
                 border: 1px solid #adb5bd !important;
                 color: #212529 !important;
-                background: #d1fae5 !important;
+                background: #E1E9FA !important;
             }
 
             #equipo-ficha-print .icono-encabezado,
             #equipo-ficha-print .numero-equipo {
                 color: #212529 !important;
-                background: #d1fae5 !important;
+                background: #E1E9FA !important;
                 border: 1px solid #adb5bd !important;
             }
 
@@ -812,10 +812,9 @@
             * {
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
-            }
-        }
+            }}/* MÓVILES */
 
-        /* MÓVILES */
+
         @media (max-width: 576px) {
             .encabezado-show,
             .cuerpo-show {
@@ -851,11 +850,9 @@
 
             .botones-inferiores .btn {
                 flex: 1;
-            }
-        }
-    </style>
+            }}</style>
 
-    
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const boton = document.getElementById('btn_imprimir_equipo');
@@ -909,189 +906,3 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>@endsection
-<style id="fix-all-tables-dark">
-  html.home-dark table.dataTable thead th,
-  html.home-dark table thead th,
-  body.dark-mode table.dataTable thead th,
-  body.dark table.dataTable thead th,
-  [data-bs-theme="dark"] table.dataTable thead th,
-  [data-theme="dark"] table.dataTable thead th {
-    background-color: #1e293b !important;
-    color: #f8fafc !important;
-    border-color: #334155 !important;
-  }
-
-  html.home-dark .dataTables_wrapper .dataTables_length select,
-  html.home-dark .dataTables_wrapper .dataTables_filter input,
-  body.dark-mode .dataTables_wrapper .dataTables_length select,
-  body.dark-mode .dataTables_wrapper .dataTables_filter input,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_length select,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_filter input {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
-    border: 1px solid #334155 !important;
-  }
-</style>
-<!-- FIX_EQUIPOS_SHOW_DARK_START -->
-<style id="equipos-show-dark-style">
-  /* SOLO MODO OSCURO en /equipos/{id} */
-  html.dark .card,
-  html.dark .card-body,
-  html.dark .card-header,
-  html.dark .bg-success-subtle,
-  html.dark .bg-light,
-  html.dark [class*="bg-success-subtle"],
-  html.dark [class*="bg-light"],
-  html[data-bs-theme="dark"] .card,
-  html[data-bs-theme="dark"] .card-body,
-  html[data-bs-theme="dark"] .card-header,
-  html[data-bs-theme="dark"] .bg-success-subtle,
-  html[data-bs-theme="dark"] .bg-light,
-  html[data-bs-theme="dark"] [class*="bg-success-subtle"],
-  html[data-bs-theme="dark"] [class*="bg-light"],
-  body.dark .card,
-  body.dark .card-body,
-  body.dark .card-header,
-  body.dark .bg-success-subtle,
-  body.dark .bg-light,
-  body.dark [class*="bg-success-subtle"],
-  body.dark [class*="bg-light"],
-  body.dark-mode .card,
-  body.dark-mode .card-body,
-  body.dark-mode .card-header,
-  body.dark-mode .bg-success-subtle,
-  body.dark-mode .bg-light,
-  body.dark-mode [class*="bg-success-subtle"],
-  body.dark-mode [class*="bg-light"],
-  body.tema-oscuro-activo .card,
-  body.tema-oscuro-activo .card-body,
-  body.tema-oscuro-activo .card-header,
-  body.tema-oscuro-activo .bg-success-subtle,
-  body.tema-oscuro-activo .bg-light,
-  body.tema-oscuro-activo [class*="bg-success-subtle"],
-  body.tema-oscuro-activo [class*="bg-light"] {
-    background-color: #111827 !important;
-    border-color: #1f2937 !important;
-    color: #f8fafc !important;
-  }
-
-  html.dark .text-muted,
-  html.dark small,
-  html[data-bs-theme="dark"] .text-muted,
-  html[data-bs-theme="dark"] small,
-  body.dark .text-muted,
-  body.dark small,
-  body.dark-mode .text-muted,
-  body.dark-mode small,
-  body.tema-oscuro-activo .text-muted,
-  body.tema-oscuro-activo small {
-    color: #cbd5e1 !important;
-    -webkit-text-fill-color: #cbd5e1 !important;
-    opacity: 1 !important;
-  }
-</style>
-<script id="equipos-show-dark-script">
-(function () {
-  function esOscuroEqShow() {
-    var h = document.documentElement;
-    var b = document.body;
-    if (!b) return false;
-    var txt = b.innerText || "";
-    if (
-      h.classList.contains("dark") ||
-      h.getAttribute("data-bs-theme") === "dark" ||
-      b.classList.contains("dark") ||
-      b.classList.contains("dark-mode") ||
-      b.classList.contains("tema-oscuro-activo") ||
-      b.getAttribute("data-bs-theme") === "dark"
-    ) {
-      return true;
-    }
-    return txt.indexOf("Modo Claro") !== -1;
-  }
-
-  function fijarEqShowDark() {
-    var oscuro = esOscuroEqShow();
-    var body = document.body;
-    if (!body) return;
-
-    body.querySelectorAll("div, section, article, button, a, span, p, small, label, h1, h2, h3, h4, h5, h6, strong, b, i, svg").forEach(function (el) {
-      if (el.closest("table, nav, aside, .sidebar")) return;
-      if (el === body || el.tagName === "HTML") return;
-      if (el.closest(".badge.bg-success, .badge.bg-warning")) return;
-
-      var cs = window.getComputedStyle(el);
-      var bg = cs.backgroundColor || "";
-      var m = bg.match(/\d+/g);
-      var esFondoClaro = false;
-      if (m && m.length >= 3) {
-        var r = parseInt(m[0], 10), g = parseInt(m[1], 10), bl = parseInt(m[2], 10);
-        var a = m.length >= 4 ? parseFloat(m[3]) : 1;
-        var lum = (r + g + bl) / 3;
-        if (a > 0.1 && lum > 150) {
-          esFondoClaro = true;
-        }
-      }
-
-      if (oscuro && esFondoClaro) {
-        el.dataset.eqShowBg = "1";
-        var isPill = el.tagName === "BUTTON" || el.classList.contains("btn") || el.classList.contains("badge") || el.closest("button, .btn");
-        el.style.setProperty("background-color", isPill ? "#1e293b" : "#111827", "important");
-        el.style.setProperty("border-color", "#334155", "important");
-        el.style.setProperty("color", "#f8fafc", "important");
-        el.style.setProperty("-webkit-text-fill-color", "#f8fafc", "important");
-      } else if (!oscuro && el.dataset.eqShowBg === "1") {
-        delete el.dataset.eqShowBg;
-        el.style.removeProperty("background-color");
-        el.style.removeProperty("border-color");
-        el.style.removeProperty("color");
-        el.style.removeProperty("-webkit-text-fill-color");
-      }
-
-      if (el.querySelector("div, p, h1, h2, h3, h4, h5, h6, table")) return;
-      var t = (el.textContent || "").trim();
-      if (!t && el.tagName !== "I" && el.tagName !== "SVG") return;
-
-      if (oscuro) {
-        el.dataset.eqShowFg = "1";
-        var esSubtitulo =
-          t.indexOf("Clasificación y estado") !== -1 ||
-          t.indexOf("Clasificacion y estado") !== -1 ||
-          t.indexOf("Características técnicas") !== -1 ||
-          t.indexOf("Caracteristicas tecnicas") !== -1 ||
-          el.classList.contains("text-muted");
-        var fg = esSubtitulo ? "#cbd5e1" : "#f8fafc";
-        el.style.setProperty("color", fg, "important");
-        el.style.setProperty("-webkit-text-fill-color", fg, "important");
-        el.style.setProperty("fill", fg, "important");
-        el.style.setProperty("opacity", "1", "important");
-        el.style.setProperty("visibility", "visible", "important");
-      } else if (el.dataset.eqShowFg === "1") {
-        delete el.dataset.eqShowFg;
-        el.style.removeProperty("color");
-        el.style.removeProperty("-webkit-text-fill-color");
-        el.style.removeProperty("fill");
-        el.style.removeProperty("opacity");
-        el.style.removeProperty("visibility");
-      }
-    });
-  }
-
-  fijarEqShowDark();
-  document.addEventListener("DOMContentLoaded", function () {
-    fijarEqShowDark();
-    setTimeout(fijarEqShowDark, 150);
-    setTimeout(fijarEqShowDark, 500);
-    setTimeout(fijarEqShowDark, 1000);
-  });
-  window.addEventListener("load", function () {
-    fijarEqShowDark();
-    setTimeout(fijarEqShowDark, 300);
-  });
-  document.addEventListener("click", function () {
-    setTimeout(fijarEqShowDark, 60);
-    setTimeout(fijarEqShowDark, 250);
-  });
-})();
-</script>
-<!-- FIX_EQUIPOS_SHOW_DARK_END -->

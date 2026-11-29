@@ -22,13 +22,11 @@
 
     </div>
 
-
     {{-- FORMULARIO --}}
     <div class="register-body">
 
         <form method="POST" action="{{ route('register') }}">
             @csrf
-
 
             {{-- NOMBRE --}}
             <div class="form-group">
@@ -58,7 +56,6 @@
 
             </div>
 
-
             {{-- CORREO --}}
             <div class="form-group">
 
@@ -85,7 +82,6 @@
                 @enderror
 
             </div>
-
 
             {{-- CONTRASEÑA --}}
             <div class="form-group">
@@ -125,7 +121,6 @@
 
             </div>
 
-
             {{-- CONFIRMAR CONTRASEÑA --}}
             <div class="form-group">
 
@@ -158,7 +153,6 @@
 
             </div>
 
-
             {{-- BOTÓN REGISTRAR --}}
             <button type="submit" class="btn-registrar">
 
@@ -168,12 +162,10 @@
 
             </button>
 
-
             {{-- SEPARADOR --}}
             <div class="separador">
                 <span>¿YA TIENE UNA CUENTA?</span>
             </div>
-
 
             {{-- VOLVER AL LOGIN --}}
             <a href="{{ route('login') }}" class="btn-login">
@@ -183,7 +175,6 @@
                 INICIAR SESIÓN
 
             </a>
-
 
             {{-- VOLVER A PORTADA --}}
             <div class="volver-portada">
@@ -230,7 +221,6 @@
 
     }
 
-
     // ESC = volver a la portada
     document.addEventListener('keydown', function (e) {
 
@@ -241,11 +231,11 @@
     });
 </script>
 
-<style>
-
-    /* =====================================================
+<style>/* =====================================================
        PÁGINA DE REGISTRO
        ===================================================== */
+
+
 
     .register-page {
 
@@ -260,17 +250,16 @@
         background:
             linear-gradient(
                 135deg,
-                #f1fff4 0%,
+                #F1F5FD 0%,
                 #ffffff 50%,
-                #e9f9ef 100%
+                #E1E9FA 100%
             );
 
-    }
-
-
-    /* =====================================================
+    }/* =====================================================
        TARJETA
        ===================================================== */
+
+
 
     .register-card {
 
@@ -283,17 +272,16 @@
 
         overflow: hidden;
 
-        border: 1px solid #d8e8dc;
+        border: 1px solid #C3D2F3;
 
         box-shadow:
             0 12px 35px rgba(0, 0, 0, 0.10);
 
-    }
-
-
-    /* =====================================================
+    }/* =====================================================
        ENCABEZADO
        ===================================================== */
+
+
 
     .register-header {
 
@@ -304,14 +292,13 @@
         background:
             linear-gradient(
                 135deg,
-                #198754,
-                #157347
+                #2B54C4,
+                #2347A8
             );
 
         color: white;
 
     }
-
 
     .logo-circle {
 
@@ -332,13 +319,11 @@
 
     }
 
-
     .logo-circle i {
 
         font-size: 32px;
 
     }
-
 
     .register-header h2 {
 
@@ -352,7 +337,6 @@
 
     }
 
-
     .register-header p {
 
         margin: 10px auto 0;
@@ -365,30 +349,27 @@
 
         opacity: .9;
 
-    }
-
-
-    /* =====================================================
+    }/* =====================================================
        CUERPO
        ===================================================== */
+
+
 
     .register-body {
 
         padding: 30px 35px 25px;
 
-    }
-
-
-    /* =====================================================
+    }/* =====================================================
        CAMPOS
        ===================================================== */
+
+
 
     .form-group {
 
         margin-bottom: 19px;
 
     }
-
 
     .form-group label {
 
@@ -402,17 +383,15 @@
 
         letter-spacing: .04em;
 
-        color: #198754;
+        color: #2B54C4;
 
     }
-
 
     .form-group label i {
 
         margin-right: 5px;
 
     }
-
 
     .form-control {
 
@@ -430,20 +409,18 @@
 
     }
 
-
     .form-control:focus {
 
-        border-color: #198754;
+        border-color: #2B54C4;
 
         box-shadow:
-            0 0 0 .20rem rgba(25,135,84,.12);
+            0 0 0 .20rem rgba(43, 84, 196,.12);
 
-    }
-
-
-    /* =====================================================
+    }/* =====================================================
        CONTRASEÑA
        ===================================================== */
+
+
 
     .password-wrapper {
 
@@ -451,13 +428,11 @@
 
     }
 
-
     .password-wrapper .form-control {
 
         padding-right: 48px;
 
     }
-
 
     .btn-show-password {
 
@@ -481,19 +456,17 @@
 
     }
 
-
     .btn-show-password:hover {
 
         background: #f1f3f5;
 
-        color: #198754;
+        color: #2B54C4;
 
-    }
-
-
-    /* =====================================================
+    }/* =====================================================
        BOTÓN REGISTRAR
        ===================================================== */
+
+
 
     .btn-registrar {
 
@@ -505,7 +478,7 @@
 
         border-radius: 9px;
 
-        background: #198754;
+        background: #2B54C4;
 
         color: white;
 
@@ -519,29 +492,26 @@
 
     }
 
-
     .btn-registrar:hover {
 
-        background: #157347;
+        background: #2347A8;
 
         transform: translateY(-1px);
 
         box-shadow:
-            0 5px 12px rgba(25,135,84,.20);
+            0 5px 12px rgba(43, 84, 196,.20);
 
     }
-
 
     .btn-registrar i {
 
         margin-right: 6px;
 
-    }
-
-
-    /* =====================================================
+    }/* =====================================================
        SEPARADOR
        ===================================================== */
+
+
 
     .separador {
 
@@ -563,7 +533,6 @@
 
     }
 
-
     .separador::before,
     .separador::after {
 
@@ -575,12 +544,11 @@
 
         background: #e5e5e5;
 
-    }
-
-
-    /* =====================================================
+    }/* =====================================================
        BOTÓN LOGIN
        ===================================================== */
+
+
 
     .btn-login {
 
@@ -598,9 +566,9 @@
 
         border-radius: 9px;
 
-        border: 1px solid #198754;
+        border: 1px solid #2B54C4;
 
-        color: #198754;
+        color: #2B54C4;
 
         background: white;
 
@@ -614,19 +582,17 @@
 
     }
 
-
     .btn-login:hover {
 
-        background: #f1fff5;
+        background: #F1F5FD;
 
-        color: #157347;
+        color: #2347A8;
 
-    }
-
-
-    /* =====================================================
+    }/* =====================================================
        VOLVER
        ===================================================== */
+
+
 
     .volver-portada {
 
@@ -635,7 +601,6 @@
         margin-top: 20px;
 
     }
-
 
     .volver-portada a {
 
@@ -647,17 +612,15 @@
 
     }
 
-
     .volver-portada a:hover {
 
-        color: #198754;
+        color: #2B54C4;
 
-    }
-
-
-    /* =====================================================
+    }/* =====================================================
        RESPONSIVE
        ===================================================== */
+
+
 
     @media (max-width: 576px) {
 
@@ -677,8 +640,4 @@
 
             padding: 28px 20px 22px;
 
-        }
-
-    }
-
-</style>
+        }}</style>

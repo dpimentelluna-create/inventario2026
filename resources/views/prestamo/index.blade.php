@@ -79,8 +79,6 @@
                             </div>
                         </div>
 
-
-
                         <div id="panel_filtros" class="panel-filtros-prestamos mb-3" style="display:none;">
 
                             {{-- ENCABEZADO --}}
@@ -279,7 +277,6 @@
                             </div>
                         </div>
 
-
                         <div class="table-responsive">
                             <table id="example"
                                 class="table table-bordered table-hover table-striped align-middle prestamo-datatable"
@@ -392,7 +389,6 @@
         </div>
     </div>
 
-
     {{-- PANEL PERSONALIZADO DE DESCARGA DE EXPORTACIONES --}}
     <div id="exportacion_overlay" class="exportacion-overlay" style="display: none;">
         <div class="exportacion-panel">
@@ -436,12 +432,12 @@
 
         </div>
     </div>@endsection
-<style>
-    /* =========================================
+<style>/* =========================================
        TARJETA PRINCIPAL
     ========================================= */
+
     .prestamo-index-card {
-        background: #d1fae5;
+        background: #E1E9FA;
         border: 1px solid #dee2e6;
         border-radius: 10px;
         box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
@@ -449,9 +445,9 @@
     }
 
     .prestamo-index-header {
-        background: #e9f7e9;
+        background: #E1E9FA;
         color: #212529;
-        border-bottom: 1px solid #c8e6c9;
+        border-bottom: 1px solid #C3D2F3;
         padding: 15px 18px;
     }
 
@@ -462,11 +458,11 @@
 
     .prestamo-index-body {
         padding: 18px;
-    }
-
-    /* =========================================
+    }/* =========================================
        BOTONES DEL ENCABEZADO
     ========================================= */
+
+
     #btn_nuevo_prestamo {
         font-weight: 600;
     }
@@ -474,11 +470,11 @@
     .prestamo-index-header .btn,
     .prestamo-index-body .btn {
         border-radius: 6px;
-    }
-
-    /* =========================================
+    }/* =========================================
        PANEL DE FILTROS
     ========================================= */
+
+
     #panel_filtros {
         background: #f8f9fa !important;
         border-color: #dee2e6 !important;
@@ -499,13 +495,13 @@
 
     #panel_filtros .form-control:focus,
     #panel_filtros .form-select:focus {
-        border-color: #86b7a0;
-        box-shadow: 0 0 0 .15rem rgba(25, 135, 84, .12);
-    }
-
-    /* =========================================
+        border-color: #9DB5EC;
+        box-shadow: 0 0 0 .15rem rgba(43, 84, 196, .12);
+    }/* =========================================
        CONTROLES DEL DATATABLE
     ========================================= */
+
+
     #example_wrapper {
         width: 100%;
         color: #343a40;
@@ -528,7 +524,7 @@
         border: 1px solid #ced4da;
         border-radius: 6px;
         padding: 5px 9px;
-        background: #d1fae5;
+        background: #E1E9FA;
         color: #212529;
     }
 
@@ -540,13 +536,13 @@
     #example_wrapper .dataTables_length select:focus,
     #example_wrapper .dataTables_filter input:focus {
         outline: none;
-        border-color: #86b7a0;
-        box-shadow: 0 0 0 .15rem rgba(25, 135, 84, .12);
-    }
-
-    /* =========================================
+        border-color: #9DB5EC;
+        box-shadow: 0 0 0 .15rem rgba(43, 84, 196, .12);
+    }/* =========================================
        TABLA
     ========================================= */
+
+
     #example {
         width: 100% !important;
         margin-bottom: 0 !important;
@@ -554,7 +550,7 @@
     }
 
     #example thead th {
-        background-color: #e9f7e9 !important;
+        background-color: #E1E9FA !important;
         color: #212529 !important;
         text-align: center;
         vertical-align: middle;
@@ -564,7 +560,7 @@
         letter-spacing: .2px;
         white-space: nowrap;
         padding: 12px 10px;
-        border-color: #d5e5d7;
+        border-color: #C3D2F3;
     }
 
     #example tbody td {
@@ -575,11 +571,11 @@
     }
 
     #example tbody tr:nth-child(even) td {
-        background-color: #f8faf9;
+        background-color: #F8FAFE;
     }
 
     #example tbody tr:hover td {
-        background-color: #eef7f0;
+        background-color: #F1F5FD;
     }
 
     #example tbody td:nth-child(1),
@@ -589,10 +585,10 @@
     #example tbody td:nth-child(8),
     #example tbody td:last-child {
         text-align: center;
-    }
-
-    /* Columna de equipos: permitir leer varios equipos sin
+    }/* Columna de equipos: permitir leer varios equipos sin
        que la tabla se vuelva excesivamente ancha. */
+
+
     #example tbody td:nth-child(4) {
         min-width: 200px;
         max-width: 340px;
@@ -606,22 +602,22 @@
 
     #example tbody td:nth-child(4) .mb-1:last-child {
         border-bottom: 0;
-    }
-
-    /* =========================================
+    }/* =========================================
        ESTADOS
     ========================================= */
+
+
     #example .badge {
         font-size: .72rem;
         font-weight: 700;
         padding: 6px 9px;
         border-radius: 5px;
         letter-spacing: .2px;
-    }
-
-    /* =========================================
+    }/* =========================================
        BOTONES DE ACCIONES
     ========================================= */
+
+
     #example .columna-acciones {
         min-width: 125px;
         white-space: nowrap;
@@ -658,11 +654,11 @@
     #example .btn-danger.btn-accion {
         background-color: #f8d7da;
         color: #842029;
-    }
-
-    /* =========================================
+    }/* =========================================
        PAGINACIÓN
     ========================================= */
+
+
     #example_wrapper .dataTables_info {
         padding-top: 10px;
         color: #6c757d;
@@ -674,24 +670,24 @@
     }
 
     #example_wrapper .page-link {
-        color: #198754;
+        color: #2B54C4;
         border-color: #dee2e6;
     }
 
     #example_wrapper .page-item.active .page-link {
-        background-color: #198754;
-        border-color: #198754;
+        background-color: #2B54C4;
+        border-color: #2B54C4;
         color: #fff;
     }
 
     #example_wrapper .page-link:focus {
-        box-shadow: 0 0 0 .15rem rgba(25, 135, 84, .15);
-    }
-
-    /* =========================================
+        box-shadow: 0 0 0 .15rem rgba(43, 84, 196, .15);
+    }/* =========================================
        FILAS RESALTADAS DESPUÉS DE UNA ACCIÓN
        Se conservan los colores de tu lógica actual.
     ========================================= */
+
+
     .fila-crear td {
         background-color: #d4edda !important;
     }
@@ -702,11 +698,11 @@
 
     .fila-ver td {
         background-color: #cfe2ff !important;
-    }
-
-    /* =========================================
+    }/* =========================================
        RESPONSIVE
     ========================================= */
+
+
     @media (max-width: 768px) {
         .prestamo-index-body {
             padding: 12px;
@@ -732,30 +728,29 @@
         #example_wrapper .dataTables_paginate {
             overflow-x: auto;
             white-space: nowrap;
-        }
-    }
-
-    /* =========================================
+        }}/* =========================================
    PANEL DE FILTROS - PRESTAMOS
 ========================================= */
 
+
+
     .panel-filtros-prestamos {
-        background: #d1fae5;
-        border: 1px solid #dce5dd;
+        background: #E1E9FA;
+        border: 1px solid #DCE3F1;
         border-radius: 10px;
         overflow: hidden;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-    }
+    }/* Encabezado verde claro */
 
-    /* Encabezado verde claro */
+
     .panel-filtros-header {
         padding: 14px 18px;
-        background: #e9f7e9;
-        border-bottom: 1px solid #d4e8d5;
+        background: #E1E9FA;
+        border-bottom: 1px solid #D3DEF6;
     }
 
     .panel-filtros-header h6 {
-        color: #245c38;
+        color: #1B3A8A;
         font-size: 0.88rem;
         letter-spacing: 0.3px;
     }
@@ -772,13 +767,13 @@
         width: 38px;
         height: 38px;
         flex-shrink: 0;
-        background: #d3ebd5;
-        color: #198754;
+        background: #D3DEF6;
+        color: #2B54C4;
         border-radius: 8px;
         font-size: 1rem;
-    }
+    }/* Contenido del panel */
 
-    /* Contenido del panel */
+
     .panel-filtros-body {
         padding: 18px;
     }
@@ -793,7 +788,7 @@
     }
 
     .panel-filtros-prestamos .form-label i {
-        color: #198754;
+        color: #2B54C4;
         font-size: 0.76rem;
     }
 
@@ -804,7 +799,7 @@
         border-radius: 5px;
         color: #343a40;
         font-size: 0.82rem;
-        background-color: #ecfdf5;
+        background-color: #F1F5FD;
     }
 
     .panel-filtros-prestamos .input-group>.form-control,
@@ -819,11 +814,11 @@
 
     .panel-filtros-prestamos .form-control:focus,
     .panel-filtros-prestamos .form-select:focus {
-        border-color: #86b7a0;
-        box-shadow: 0 0 0 0.15rem rgba(25, 135, 84, 0.12);
-    }
+        border-color: #9DB5EC;
+        box-shadow: 0 0 0 0.15rem rgba(43, 84, 196, 0.12);
+    }/* Botones para limpiar cada campo */
 
-    /* Botones para limpiar cada campo */
+
     .panel-filtros-prestamos .btn-limpiar-filtro {
         min-width: 34px;
         border: 1px solid #d6dce1;
@@ -836,25 +831,25 @@
         background: #f8d7da;
         border-color: #f1b9bf;
         color: #842029;
-    }
+    }/* Botón HOY */
 
-    /* Botón HOY */
+
     .panel-filtros-prestamos .btn-hoy-filtro {
         padding-right: 10px;
         padding-left: 10px;
-        border: 1px solid #198754;
-        background: #e9f7e9;
-        color: #198754;
+        border: 1px solid #2B54C4;
+        background: #E1E9FA;
+        color: #2B54C4;
         font-size: 0.75rem;
         font-weight: 700;
     }
 
     .panel-filtros-prestamos .btn-hoy-filtro:hover {
-        background: #198754;
+        background: #2B54C4;
         color: #fff;
-    }
+    }/* Separación de la zona de acciones */
 
-    /* Separación de la zona de acciones */
+
     .panel-filtros-acciones {
         display: flex;
         align-items: center;
@@ -872,15 +867,15 @@
     }
 
     .texto-ayuda-filtros i {
-        color: #198754;
-    }
+        color: #2B54C4;
+    }/* Botón para limpiar todos los filtros */
 
-    /* Botón para limpiar todos los filtros */
+
     .panel-filtros-prestamos .btn-limpiar-todos {
         padding: 7px 12px;
         border: 1px solid #ced4da;
         border-radius: 6px;
-        background: #d1fae5;
+        background: #E1E9FA;
         color: #495057;
         font-weight: 600;
         font-size: 0.76rem;
@@ -889,14 +884,14 @@
     .panel-filtros-prestamos .btn-limpiar-todos:hover {
         background: #f1f3f5;
         border-color: #adb5bd;
-    }
+    }/* Botón principal */
 
-    /* Botón principal */
+
     .panel-filtros-prestamos .btn-aplicar-filtros {
         padding: 7px 14px;
-        border: 1px solid #198754;
+        border: 1px solid #2B54C4;
         border-radius: 6px;
-        background: #198754;
+        background: #2B54C4;
         color: #fff;
         font-weight: 600;
         font-size: 0.76rem;
@@ -904,12 +899,12 @@
     }
 
     .panel-filtros-prestamos .btn-aplicar-filtros:hover {
-        background: #146c43;
-        border-color: #146c43;
+        background: #1B3A8A;
+        border-color: #1B3A8A;
         color: #fff;
-    }
+    }/* Adaptación para pantallas pequeñas */
 
-    /* Adaptación para pantallas pequeñas */
+
     @media (max-width: 768px) {
         .panel-filtros-header {
             padding: 12px;
@@ -934,13 +929,11 @@
 
         .texto-ayuda-filtros {
             font-size: 0.75rem;
-        }
-    }
-
-
-    /* =========================================
+        }}/* =========================================
    BOTON FILTROS Y MENSAJE DE COINCIDENCIAS
 ========================================= */
+
+
 
     .barra-filtros-prestamos {
         width: 100%;
@@ -952,10 +945,10 @@
         justify-content: center;
         min-height: 36px;
         padding: 7px 13px;
-        border: 1px solid #198754;
+        border: 1px solid #2B54C4;
         border-radius: 7px;
-        background: #d1fae5;
-        color: #198754;
+        background: #E1E9FA;
+        color: #2B54C4;
         font-size: 0.78rem;
         font-weight: 700;
         letter-spacing: 0.25px;
@@ -966,14 +959,14 @@
 
     .btn-filtros-prestamos:hover,
     .btn-filtros-prestamos.filtros-abiertos {
-        background: #198754;
+        background: #2B54C4;
         color: #fff;
-        box-shadow: 0 2px 5px rgba(25, 135, 84, 0.15);
+        box-shadow: 0 2px 5px rgba(43, 84, 196, 0.15);
     }
 
     .btn-filtros-prestamos:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.18);
+        box-shadow: 0 0 0 3px rgba(43, 84, 196, 0.18);
     }
 
     .icono-boton-filtros {
@@ -987,9 +980,9 @@
 
     .btn-filtros-prestamos.filtros-abiertos .flecha-filtros {
         transform: rotate(180deg);
-    }
+    }/* Contador de filtros activos */
 
-    /* Contador de filtros activos */
+
     .btn-filtros-prestamos .badge-filtros-contador {
         display: inline-flex;
         align-items: center;
@@ -998,10 +991,10 @@
         height: 22px;
         margin-left: 9px !important;
         padding: 0 6px;
-        border: 1px solid #c5e7d3;
+        border: 1px solid #D3DEF6;
         border-radius: 6px;
-        background: #d1e7dd;
-        color: #146c43;
+        background: #E1E9FA;
+        color: #1B3A8A;
         font-size: 0.72rem;
         font-weight: 800;
     }
@@ -1009,21 +1002,21 @@
     .btn-filtros-prestamos:hover .badge-filtros-contador,
     .btn-filtros-prestamos.filtros-abiertos .badge-filtros-contador {
         border-color: rgba(255, 255, 255, 0.45);
-        background: #d1fae5;
-        color: #198754;
-    }
+        background: #E1E9FA;
+        color: #2B54C4;
+    }/* Mensaje de coincidencias */
 
-    /* Mensaje de coincidencias */
+
     .mensaje-coincidencias {
         display: inline-flex;
         align-items: center;
         gap: 10px;
         min-height: 36px;
         padding: 5px 11px;
-        border: 1px solid #cde5d5;
+        border: 1px solid #D3DEF6;
         border-radius: 7px;
-        background: #f0f8f2;
-        color: #245c38;
+        background: #F1F5FD;
+        color: #1B3A8A;
         font-size: 0.78rem;
         line-height: 1.3;
         animation: aparecerMensajeFiltros 0.2s ease;
@@ -1046,14 +1039,14 @@
         min-height: 25px;
         padding: 3px 7px;
         border-radius: 5px;
-        background: #d1e7dd;
-        color: #146c43;
+        background: #E1E9FA;
+        color: #1B3A8A;
         font-size: 0.85rem;
         font-weight: 800;
         font-variant-numeric: tabular-nums;
-    }
+    }/* Estado sin resultados */
 
-    /* Estado sin resultados */
+
     .mensaje-coincidencias.sin-resultados {
         border-color: #e5d8bd;
         background: #fffaf0;
@@ -1090,13 +1083,11 @@
             max-width: 100%;
             flex-wrap: wrap;
             font-size: 0.75rem;
-        }
-    }
-
-    
-/* ==========================================
+        }}/* ==========================================
    PANEL DE DESCARGA DE EXPORTACIONES
 ========================================== */
+
+
 
 .exportacion-overlay {
     position: fixed;
@@ -1116,7 +1107,7 @@
     padding: 30px 28px;
     border: 1px solid #e2e8f0;
     border-radius: 16px;
-    background: #d1fae5;
+    background: #E1E9FA;
     color: #334155;
     text-align: center;
     box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25);
@@ -1180,33 +1171,10 @@
     font-weight: 600;
 }
 
-[data-bs-theme="dark"] .exportacion-panel {
-    background: #1e293b;
-    color: #e2e8f0;
-    border-color: #334155;
-}
-
-[data-bs-theme="dark"] .exportacion-panel p,
-[data-bs-theme="dark"] .exportacion-detalles {
-    color: #cbd5e1;
-}
-
-[data-bs-theme="dark"] .exportacion-icono {
-    background: #1e3a5f;
-    color: #93c5fd;
-}
-
-[data-bs-theme="dark"] .exportacion-barra-contenedor {
-    background: #334155;
-}
-
 @media (max-width: 480px) {
     .exportacion-panel {
         padding: 25px 20px;
-    }
-}
-
-</style>
+    }}</style>
 
 {{-- INICIO SCRIPT --}}
 <script>
@@ -1233,7 +1201,7 @@
             [5, 'desc']
         ]).draw();
 
-        
+
 /* ==========================================
    EXPORTACIÓN DE PRÉSTAMOS: PDF Y EXCEL
    Descarga en la misma página con progreso
@@ -1532,9 +1500,6 @@ $('#btn_cancelar_exportacion')
             controladorExportacion.abort();
         }
     });
-
-
-
 
         const STORAGE_KEY = 'prestamos_filtros_estado';
         const panel = document.getElementById('panel_filtros');
@@ -1961,493 +1926,27 @@ $('#btn_cancelar_exportacion')
         if (typeof pintarFilaPrestamo === 'function') setTimeout(pintarFilaPrestamo, 200);
     });
 </script>
-<style id="fix-all-tables-dark">
-  html.home-dark table.dataTable thead th,
-  html.home-dark table thead th,
-  body.dark-mode table.dataTable thead th,
-  body.dark table.dataTable thead th,
-  [data-bs-theme="dark"] table.dataTable thead th,
-  [data-theme="dark"] table.dataTable thead th {
-    background-color: #1e293b !important;
-    color: #f8fafc !important;
-    border-color: #334155 !important;
-  }
 
-  html.home-dark .dataTables_wrapper .dataTables_length select,
-  html.home-dark .dataTables_wrapper .dataTables_filter input,
-  body.dark-mode .dataTables_wrapper .dataTables_length select,
-  body.dark-mode .dataTables_wrapper .dataTables_filter input,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_length select,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_filter input {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
-    border: 1px solid #334155 !important;
-  }
-</style>
-<!-- FIX_PRESTAMOS_DARK_START -->
-<style id="prestamos-dark-fix-style">
-  /* MODO OSCURO */
-  html.dark #card_title,
-  html[data-bs-theme="dark"] #card_title,
-  body.dark #card_title,
-  body.dark-mode #card_title,
-  body.tema-oscuro-activo #card_title,
-  html.dark #card_title .prestamos-titulo-txt,
-  html[data-bs-theme="dark"] #card_title .prestamos-titulo-txt,
-  body.dark #card_title .prestamos-titulo-txt,
-  body.dark-mode #card_title .prestamos-titulo-txt,
-  body.tema-oscuro-activo #card_title .prestamos-titulo-txt {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    opacity: 1 !important;
-  }
+<style id="fix-tabla-prestamos">/* Evitar que las flechas de ordenamiento pisen o corten los encabezados */
 
-  html.dark #card_title small,
-  html.dark #card_title .text-muted,
-  html[data-bs-theme="dark"] #card_title small,
-  html[data-bs-theme="dark"] #card_title .text-muted,
-  body.dark #card_title small,
-  body.dark #card_title .text-muted,
-  body.dark-mode #card_title small,
-  body.dark-mode #card_title .text-muted,
-  body.tema-oscuro-activo #card_title small,
-  body.tema-oscuro-activo #card_title .text-muted {
-    color: #cbd5e1 !important;
-    -webkit-text-fill-color: #cbd5e1 !important;
-    opacity: 1 !important;
-  }
-
-  /* MODO CLARO */
-  html:not(.dark):not([data-bs-theme="dark"]) body:not(.dark):not(.dark-mode):not(.tema-oscuro-activo) #card_title,
-  html:not(.dark):not([data-bs-theme="dark"]) body:not(.dark):not(.dark-mode):not(.tema-oscuro-activo) #card_title .prestamos-titulo-txt {
-    color: #0f172a !important;
-    -webkit-text-fill-color: #0f172a !important;
-    opacity: 1 !important;
-  }
-
-  html:not(.dark):not([data-bs-theme="dark"]) body:not(.dark):not(.dark-mode):not(.tema-oscuro-activo) #card_title small,
-  html:not(.dark):not([data-bs-theme="dark"]) body:not(.dark):not(.dark-mode):not(.tema-oscuro-activo) #card_title .text-muted {
-    color: #475569 !important;
-    -webkit-text-fill-color: #475569 !important;
-    opacity: 1 !important;
-  }
-
-  /* Iconos de .btn-accion siempre nitidos */
-  .btn-accion i,
-  .btn-accion svg {
-    color: #0f172a !important;
-    -webkit-text-fill-color: #0f172a !important;
-    fill: #0f172a !important;
-    stroke: #0f172a !important;
-    opacity: 1 !important;
-  }
-</style>
-<script id="prestamos-dark-fix-script">
-(function () {
-  function esOscuro() {
-    var h = document.documentElement;
-    var b = document.body;
-    if (!b) return false;
-    var txt = b.innerText || "";
-    if (
-      h.classList.contains("dark") ||
-      h.getAttribute("data-bs-theme") === "dark" ||
-      b.classList.contains("dark") ||
-      b.classList.contains("dark-mode") ||
-      b.classList.contains("tema-oscuro-activo") ||
-      b.getAttribute("data-bs-theme") === "dark"
-    ) {
-      return true;
-    }
-    if (txt.indexOf("Modo Claro") !== -1) return true;
-    if (txt.indexOf("Modo Oscuro") !== -1) return false;
-
-    // Fallback por color de fondo del body si el texto del boton no coincide
-    var bg = window.getComputedStyle(b).backgroundColor || "";
-    var m = bg.match(/\d+/g);
-    if (m && m.length >= 3) {
-      var lum = (parseInt(m[0], 10) + parseInt(m[1], 10) + parseInt(m[2], 10)) / 3;
-      if (lum < 90) return true;
-    }
-    return false;
-  }
-
-  function prepararTitulo(titleEl) {
-    if (!titleEl) return;
-    Array.prototype.forEach.call(titleEl.childNodes, function (node) {
-      if (node.nodeType === 3 && node.textContent.trim().length > 0) {
-        var sp = document.createElement("span");
-        sp.className = "prestamos-titulo-txt";
-        sp.textContent = node.textContent;
-        node.parentNode.replaceChild(sp, node);
-      }
-    });
-  }
-
-  function aplicarAmbosModos() {
-    var titleEl = document.getElementById("card_title");
-    if (!titleEl) return;
-    prepararTitulo(titleEl);
-
-    var oscuro = esOscuro();
-    var colorTitulo = oscuro ? "#ffffff" : "#0f172a";
-    var colorSub = oscuro ? "#cbd5e1" : "#475569";
-
-    titleEl.style.setProperty("color", colorTitulo, "important");
-    titleEl.style.setProperty("-webkit-text-fill-color", colorTitulo, "important");
-    titleEl.style.setProperty("opacity", "1", "important");
-
-    titleEl.querySelectorAll(".prestamos-titulo-txt").forEach(function (sp) {
-      sp.style.setProperty("color", colorTitulo, "important");
-      sp.style.setProperty("-webkit-text-fill-color", colorTitulo, "important");
-      sp.style.setProperty("opacity", "1", "important");
-    });
-
-    titleEl.querySelectorAll("small, .text-muted").forEach(function (sm) {
-      sm.style.setProperty("color", colorSub, "important");
-      sm.style.setProperty("-webkit-text-fill-color", colorSub, "important");
-      sm.style.setProperty("opacity", "1", "important");
-    });
-
-    document.querySelectorAll(".btn-accion").forEach(function (btn) {
-      btn.style.setProperty("opacity", "1", "important");
-      btn.querySelectorAll("i, svg, path").forEach(function (ic) {
-        ic.style.setProperty("color", "#0f172a", "important");
-        ic.style.setProperty("-webkit-text-fill-color", "#0f172a", "important");
-        ic.style.setProperty("fill", "#0f172a", "important");
-        ic.style.setProperty("stroke", "#0f172a", "important");
-        ic.style.setProperty("opacity", "1", "important");
-      });
-    });
-  }
-
-  aplicarAmbosModos();
-  document.addEventListener("DOMContentLoaded", function () {
-    aplicarAmbosModos();
-    setTimeout(aplicarAmbosModos, 150);
-    setTimeout(aplicarAmbosModos, 500);
-  });
-  window.addEventListener("load", aplicarAmbosModos);
-  document.addEventListener("click", function () {
-    setTimeout(aplicarAmbosModos, 50);
-    setTimeout(aplicarAmbosModos, 200);
-  });
-})();
-</script>
-<!-- FIX_PRESTAMOS_DARK_END -->
-
-<!-- FIX_FILTROS_DARK_START -->
-<style id="prestamos-filtros-dark-style">
-  /* SOLO MODO OSCURO: panel de filtros y boton FILTROS visibles */
-  html.dark #panel_filtros,
-  html[data-bs-theme="dark"] #panel_filtros,
-  body.dark #panel_filtros,
-  body.dark-mode #panel_filtros,
-  body.tema-oscuro-activo #panel_filtros {
-    background-color: #0f172a !important;
-    border-color: #334155 !important;
-    color: #f8fafc !important;
-  }
-
-  html.dark #panel_filtros .card,
-  html.dark #panel_filtros .card-body,
-  html.dark #panel_filtros .card-header,
-  html[data-bs-theme="dark"] #panel_filtros .card,
-  html[data-bs-theme="dark"] #panel_filtros .card-body,
-  html[data-bs-theme="dark"] #panel_filtros .card-header,
-  body.dark #panel_filtros .card,
-  body.dark #panel_filtros .card-body,
-  body.dark #panel_filtros .card-header,
-  body.dark-mode #panel_filtros .card,
-  body.dark-mode #panel_filtros .card-body,
-  body.dark-mode #panel_filtros .card-header,
-  body.tema-oscuro-activo #panel_filtros .card,
-  body.tema-oscuro-activo #panel_filtros .card-body,
-  body.tema-oscuro-activo #panel_filtros .card-header {
-    background-color: #111827 !important;
-    border-color: #1f2937 !important;
-    color: #f8fafc !important;
-  }
-
-  html.dark #panel_filtros label,
-  html.dark #panel_filtros .form-label,
-  html.dark #panel_filtros .form-check-label,
-  html.dark #panel_filtros small,
-  html.dark #panel_filtros .text-muted,
-  html[data-bs-theme="dark"] #panel_filtros label,
-  html[data-bs-theme="dark"] #panel_filtros .form-label,
-  html[data-bs-theme="dark"] #panel_filtros .form-check-label,
-  html[data-bs-theme="dark"] #panel_filtros small,
-  html[data-bs-theme="dark"] #panel_filtros .text-muted,
-  body.dark #panel_filtros label,
-  body.dark #panel_filtros .form-label,
-  body.dark #panel_filtros .form-check-label,
-  body.dark #panel_filtros small,
-  body.dark #panel_filtros .text-muted,
-  body.dark-mode #panel_filtros label,
-  body.dark-mode #panel_filtros .form-label,
-  body.dark-mode #panel_filtros .form-check-label,
-  body.dark-mode #panel_filtros small,
-  body.dark-mode #panel_filtros .text-muted,
-  body.tema-oscuro-activo #panel_filtros label,
-  body.tema-oscuro-activo #panel_filtros .form-label,
-  body.tema-oscuro-activo #panel_filtros .form-check-label,
-  body.tema-oscuro-activo #panel_filtros small,
-  body.tema-oscuro-activo #panel_filtros .text-muted {
-    color: #e2e8f0 !important;
-    -webkit-text-fill-color: #e2e8f0 !important;
-    opacity: 1 !important;
-  }
-
-  html.dark #panel_filtros .input-group-text,
-  html.dark #panel_filtros .input-group > button:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  html.dark #panel_filtros .input-group > .btn:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  html[data-bs-theme="dark"] #panel_filtros .input-group-text,
-  html[data-bs-theme="dark"] #panel_filtros .input-group > button:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  html[data-bs-theme="dark"] #panel_filtros .input-group > .btn:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  body.dark #panel_filtros .input-group-text,
-  body.dark #panel_filtros .input-group > button:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  body.dark #panel_filtros .input-group > .btn:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  body.dark-mode #panel_filtros .input-group-text,
-  body.dark-mode #panel_filtros .input-group > button:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  body.dark-mode #panel_filtros .input-group > .btn:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  body.tema-oscuro-activo #panel_filtros .input-group-text,
-  body.tema-oscuro-activo #panel_filtros .input-group > button:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  body.tema-oscuro-activo #panel_filtros .input-group > .btn:not(.btn-success):not(.btn-primary):not(.btn-danger) {
-    background-color: #1e293b !important;
-    border-color: #334155 !important;
-    color: #cbd5e1 !important;
-    -webkit-text-fill-color: #cbd5e1 !important;
-  }
-</style>
-<script id="prestamos-filtros-dark-script">
-(function () {
-  function esOscuroFiltros() {
-    var h = document.documentElement;
-    var b = document.body;
-    if (!b) return false;
-    var txt = b.innerText || "";
-    if (
-      h.classList.contains("dark") ||
-      h.getAttribute("data-bs-theme") === "dark" ||
-      b.classList.contains("dark") ||
-      b.classList.contains("dark-mode") ||
-      b.classList.contains("tema-oscuro-activo") ||
-      b.getAttribute("data-bs-theme") === "dark"
-    ) {
-      return true;
-    }
-    return txt.indexOf("Modo Claro") !== -1;
-  }
-
-  function fijarFiltrosDark() {
-    var oscuro = esOscuroFiltros();
-
-    // Solo boton toggle que dice FILTROS en Modo Oscuro
-    document.querySelectorAll("button, a, .btn").forEach(function (el) {
-      if (el.closest("#panel_filtros, table, .modal")) return;
-      var t = (el.textContent || "").trim().toUpperCase();
-      if (t === "FILTROS" || t.indexOf("FILTROS") !== -1 && el.getAttribute("data-bs-toggle") === "collapse") {
-        if (oscuro) {
-          el.dataset.btnFiltroDark = "1";
-          el.style.setProperty("color", "#f8fafc", "important");
-          el.style.setProperty("-webkit-text-fill-color", "#f8fafc", "important");
-          el.style.setProperty("opacity", "1", "important");
-          el.querySelectorAll("i, svg, span").forEach(function (ch) {
-            ch.style.setProperty("color", "#f8fafc", "important");
-            ch.style.setProperty("-webkit-text-fill-color", "#f8fafc", "important");
-            ch.style.setProperty("fill", "#f8fafc", "important");
-            ch.style.setProperty("opacity", "1", "important");
-          });
-        } else if (el.dataset.btnFiltroDark === "1") {
-          delete el.dataset.btnFiltroDark;
-          el.style.removeProperty("color");
-          el.style.removeProperty("-webkit-text-fill-color");
-          el.style.removeProperty("opacity");
-          el.querySelectorAll("i, svg, span").forEach(function (ch) {
-            ch.style.removeProperty("color");
-            ch.style.removeProperty("-webkit-text-fill-color");
-            ch.style.removeProperty("fill");
-            ch.style.removeProperty("opacity");
-          });
-        }
-      }
-    });
-
-    var panel = document.getElementById("panel_filtros");
-    if (!panel) return;
-
-    var targets = [panel].concat(Array.prototype.slice.call(panel.querySelectorAll(".card, .card-body, .card-header, div")));
-    targets.forEach(function (el) {
-      if (el.closest("select, input, textarea, .select2-container")) return;
-      if (el.closest("button, .btn") && !el.classList.contains("input-group")) return;
-      var bg = window.getComputedStyle(el).backgroundColor || "";
-      var m = bg.match(/\d+/g);
-      var esClaro = false;
-      if (m && m.length >= 3) {
-        var lum = (parseInt(m[0], 10) + parseInt(m[1], 10) + parseInt(m[2], 10)) / 3;
-        if (lum > 185) esClaro = true;
-      }
-
-      if (oscuro && (el === panel || el.classList.contains("card") || el.classList.contains("card-body") || el.classList.contains("card-header") || esClaro)) {
-        el.dataset.filtroDarkApplied = "1";
-        el.style.setProperty("background-color", "#111827", "important");
-        el.style.setProperty("border-color", "#1f2937", "important");
-      } else if (!oscuro && el.dataset.filtroDarkApplied === "1") {
-        delete el.dataset.filtroDarkApplied;
-        el.style.removeProperty("background-color");
-        el.style.removeProperty("border-color");
-      }
-    });
-
-    panel.querySelectorAll("button, .btn, .input-group-text").forEach(function (btn) {
-      var txt = (btn.textContent || "").trim();
-      if (txt === "HOY" || btn.classList.contains("btn-success") || btn.classList.contains("btn-primary") || btn.classList.contains("btn-danger")) return;
-      var bg = window.getComputedStyle(btn).backgroundColor || "";
-      var m = bg.match(/\d+/g);
-      var esClaro = false;
-      if (m && m.length >= 3) {
-        var lum = (parseInt(m[0], 10) + parseInt(m[1], 10) + parseInt(m[2], 10)) / 3;
-        if (lum > 170) esClaro = true;
-      }
-      if (oscuro && (esClaro || btn.closest(".input-group"))) {
-        btn.dataset.filtroAddonDark = "1";
-        btn.style.setProperty("background-color", "#1e293b", "important");
-        btn.style.setProperty("border-color", "#334155", "important");
-        btn.style.setProperty("color", "#cbd5e1", "important");
-        btn.style.setProperty("-webkit-text-fill-color", "#cbd5e1", "important");
-      } else if (!oscuro && btn.dataset.filtroAddonDark === "1") {
-        delete btn.dataset.filtroAddonDark;
-        btn.style.removeProperty("background-color");
-        btn.style.removeProperty("border-color");
-        btn.style.removeProperty("color");
-        btn.style.removeProperty("-webkit-text-fill-color");
-      }
-    });
-
-    panel.querySelectorAll("h1, h2, h3, h4, h5, h6, p, label, small, .form-label, .form-check-label, .text-muted, span").forEach(function (el) {
-      if (el.closest("select, input, textarea, .select2-container")) return;
-      if (el.closest("button, .btn, .input-group-text")) return;
-      if (oscuro) {
-        el.dataset.filtroTxtDark = "1";
-        el.style.setProperty("color", "#f8fafc", "important");
-        el.style.setProperty("-webkit-text-fill-color", "#f8fafc", "important");
-        el.style.setProperty("opacity", "1", "important");
-      } else if (el.dataset.filtroTxtDark === "1") {
-        delete el.dataset.filtroTxtDark;
-        el.style.removeProperty("color");
-        el.style.removeProperty("-webkit-text-fill-color");
-        el.style.removeProperty("opacity");
-      }
-    });
-  }
-
-  fijarFiltrosDark();
-  document.addEventListener("DOMContentLoaded", function () {
-    fijarFiltrosDark();
-    setTimeout(fijarFiltrosDark, 200);
-  });
-  window.addEventListener("load", fijarFiltrosDark);
-  document.addEventListener("click", function () {
-    setTimeout(fijarFiltrosDark, 80);
-    setTimeout(fijarFiltrosDark, 220);
-  });
-})();
-</script>
-<!-- FIX_FILTROS_DARK_END -->
-
-<style id="fix-tabla-prestamos">
-  /* Evitar que las flechas de ordenamiento pisen o corten los encabezados */
   table.dataTable thead th {
     padding-right: 22px !important;
     white-space: nowrap !important;
     vertical-align: middle !important;
-  }
+  }/* Mantener la fecha en una sola línea sin partirse */
 
-  /* Mantener la fecha en una sola línea sin partirse */
+
   table.dataTable tbody td:nth-child(5),
   table.dataTable tbody td:nth-child(6),
   table.dataTable tbody td:nth-child(7) {
     white-space: nowrap !important;
-  }
+  }/* Quitar fondo blanco encajonado detrás de los botones de acciones */
 
-  /* Quitar fondo blanco encajonado detrás de los botones de acciones */
+
   table.dataTable tbody td:last-child > div,
   table.dataTable tbody td:last-child .btn-group,
   table.dataTable tbody td:last-child .d-flex {
     background-color: transparent !important;
     box-shadow: none !important;
     border: none !important;
-  }
-</style>
-
-<style id="todo-verde-forzado-final">
-  /* Forzar verde menta en fondos de página, tarjetas, tablas y contenedores */
-  html, body, #app, main, main > div, main > section,
-  .container, .container-fluid, .content-wrapper, .page-content,
-  .card, .card-header, .card-body, .card-footer,
-  .table-responsive, .dataTables_wrapper {
-    background-color: #dcfce7 !important;
-    background: #dcfce7 !important;
-    color: #052e16 !important;
-  }
-
-  /* Cabeceras de tabla en verde menta medio y celdas en verde menta claro */
-  table thead th, .table thead th {
-    background-color: #a7f3d0 !important;
-    background: #a7f3d0 !important;
-    box-shadow: inset 0 0 0 9999px #a7f3d0 !important;
-    color: #052e16 !important;
-    border-color: #4ade80 !important;
-  }
-
-  table tbody td, .table tbody td {
-    background-color: #ecfdf5 !important;
-    background: #ecfdf5 !important;
-    box-shadow: inset 0 0 0 9999px #ecfdf5 !important;
-    color: #052e16 !important;
-    border-color: #86efac !important;
-  }
-
-  table tbody tr:hover > td, .table tbody tr:hover > td {
-    background-color: #bbf7d0 !important;
-    background: #bbf7d0 !important;
-    box-shadow: inset 0 0 0 9999px #bbf7d0 !important;
-    color: #052e16 !important;
-  }
-
-  /* Inputs, selects, botones secundarios y paginación en verde */
-  .form-control, .form-select, .dataTables_filter input, .dataTables_length select,
-  .page-link, .pagination .page-link {
-    background-color: #ecfdf5 !important;
-    color: #052e16 !important;
-    -webkit-text-fill-color: #052e16 !important;
-    border-color: #34d399 !important;
-  }
-
-  table tbody td .btn, table tbody td a.btn, table tbody td button, table tbody td a {
-    background-color: #bbf7d0 !important;
-    color: #052e16 !important;
-    -webkit-text-fill-color: #052e16 !important;
-    border-color: #34d399 !important;
-  }
-
-  .pagination .page-item.active .page-link, .page-item.active .page-link {
-    background-color: #059669 !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    border-color: #059669 !important;
-  }
-
-  /* Impresión en blanco */
-  @media print {
-    html, body, #app, main, main > div, .card, .card-body, .table-responsive, table, table td, table th, .btn, .page-link {
-      background-color: #ffffff !important;
-      background: #ffffff !important;
-      box-shadow: none !important;
-      color: #0f172a !important;
-      -webkit-text-fill-color: #0f172a !important;
-      border-color: #cbd5e1 !important;
-    }
-  }
-</style>
+  }</style>

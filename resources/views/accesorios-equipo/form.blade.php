@@ -84,7 +84,7 @@
 
                                 <div id="resultados_equipos"
                                     class="list-group position-absolute w-100 shadow-sm"
-                                    style="z-index: 1000; display: none; max-height: 220px; overflow-y: auto; background: #d1fae5;">
+                                    style="z-index: 1000; display: none; max-height: 220px; overflow-y: auto; background: #E1E9FA;">
                                 </div>
                             </div>
                         </div>
@@ -108,7 +108,6 @@
                 </div>
             </div>
         </div>
-
 
 {{-- ================================================= --}}
 {{-- UBICACIÓN DEL ACCESORIO INDEPENDIENTE --}}
@@ -269,7 +268,6 @@
                             @enderror
                         </div>
 
-
                         {{-- MARCA --}}
                         <div class="col-md-6">
                             <label for="marca" class="form-label fw-semibold">
@@ -293,7 +291,6 @@
                                 </div>
                             @enderror
                         </div>
-
 
                         {{-- NÚMERO DE SERIE --}}
                         <div class="col-md-6">
@@ -321,7 +318,6 @@
                 </div>
             </div>
         </div>
-
 
         {{-- ================================================= --}}
         {{-- 3. ESTADO Y OBSERVACIONES --}}
@@ -384,7 +380,6 @@
                             @enderror
                         </div>
 
-
                         {{-- OBSERVACIONES --}}
                         <div class="col-md-8">
                             <label for="observaciones" class="form-label fw-semibold">
@@ -408,7 +403,6 @@
                 </div>
             </div>
         </div>
-
 
         {{-- ================================================= --}}
         {{-- 4. BOTONES DE ACCIÓN --}}

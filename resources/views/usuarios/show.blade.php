@@ -230,7 +230,7 @@ Usuario {{ $usuario->name }}
                             </span>
                         </div>
 
-                        
+
 {{-- FILTROS DE AUDITORÍA --}}
 {{-- FILTROS DE AUDITORÍA --}}
 <div class="usuario-auditoria-filtros mb-4">
@@ -332,7 +332,6 @@ Usuario {{ $usuario->name }}
 
 @if ($auditorias->count() > 0)
 
-
                         <div class="usuario-timeline">
 
                             @foreach ($auditorias as $auditoria)
@@ -402,7 +401,6 @@ Usuario {{ $usuario->name }}
                                         @endif
 
                                     </div>
-
 
                                     @if (is_array($auditoria->cambios) && count($auditoria->cambios))
 
@@ -479,8 +477,6 @@ Usuario {{ $usuario->name }}
 
                                     $esLista = array_is_list($datos);
 
-
-
                                     if ($esLista) {
                                     $totalRegistros = count($datos);
                                     $idLista = 'auditoria-lista-' . uniqid();
@@ -531,8 +527,6 @@ Usuario {{ $usuario->name }}
 
                                         return $html;
                                         }
-
-
 
                                         $html = '<div class="auditoria-datos-anidados">';
 
@@ -1028,7 +1022,6 @@ Usuario {{ $usuario->name }}
 
                                         @endif
 
-
                                     </div>
                             </article>
                             @endforeach
@@ -1095,7 +1088,6 @@ Usuario {{ $usuario->name }}
     </div>
 </div>
 
-
 <script>
 
     document.addEventListener('DOMContentLoaded', function () {
@@ -1145,7 +1137,6 @@ Usuario {{ $usuario->name }}
         }
     });
 
-
     document.addEventListener('click', function(event) {
         const boton = event.target.closest('.btn-auditoria-lista');
 
@@ -1179,17 +1170,17 @@ Usuario {{ $usuario->name }}
 
 </script>
 
-<style>
-    /* =========================================
+<style>/* =========================================
        TARJETA PRINCIPAL
     ========================================= */
+
 
     .usuario-show-container {
         padding-bottom: 20px;
     }
 
     .usuario-show-card {
-        background: #d1fae5;
+        background: #E1E9FA;
         border: 1px solid #dee2e6;
         border-radius: 10px;
         box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
@@ -1197,9 +1188,9 @@ Usuario {{ $usuario->name }}
     }
 
     .usuario-show-header {
-        background: #e9f7e9;
+        background: #E1E9FA;
         color: #212529;
-        border-bottom: 1px solid #c8e6c9;
+        border-bottom: 1px solid #C3D2F3;
         padding: 16px 20px;
     }
 
@@ -1221,17 +1212,17 @@ Usuario {{ $usuario->name }}
     }
 
     .usuario-show-icono {
-        color: #198754;
+        color: #2B54C4;
         font-size: 1.3rem;
     }
 
     .usuario-show-body {
         padding: 20px;
-    }
-
-    /* =========================================
+    }/* =========================================
        ESTADO Y ROLES
     ========================================= */
+
+
 
     .usuario-estado-badge,
     .usuario-rol-badge {
@@ -1254,8 +1245,8 @@ Usuario {{ $usuario->name }}
     }
 
     .estado-activo {
-        color: #146c43;
-        background: #d1e7dd;
+        color: #1B3A8A;
+        background: #E1E9FA;
     }
 
     .estado-inactivo {
@@ -1276,11 +1267,11 @@ Usuario {{ $usuario->name }}
     .rol-consulta {
         color: #ffffff;
         background: #6c757d;
-    }
-
-    /* =========================================
+    }/* =========================================
        TARJETAS DE RESUMEN
     ========================================= */
+
+
 
     .usuario-metrica {
         display: flex;
@@ -1289,7 +1280,7 @@ Usuario {{ $usuario->name }}
         height: 100%;
         min-height: 112px;
         padding: 16px;
-        background: #d1fae5;
+        background: #E1E9FA;
         border: 1px solid #e2e8f0;
         border-radius: 9px;
     }
@@ -1306,8 +1297,8 @@ Usuario {{ $usuario->name }}
     }
 
     .metrica-verde {
-        background: #e2f3e8;
-        color: #198754;
+        background: #E1E9FA;
+        color: #2B54C4;
     }
 
     .metrica-azul {
@@ -1343,15 +1334,15 @@ Usuario {{ $usuario->name }}
         margin-top: 3px;
         color: #64748b;
         font-size: .77rem;
-    }
-
-    /* =========================================
+    }/* =========================================
        SECCIONES Y DATOS
     ========================================= */
 
+
+
     .usuario-seccion {
         padding: 18px;
-        background: #d1fae5;
+        background: #E1E9FA;
         border: 1px solid #e2e8f0;
         border-radius: 10px;
     }
@@ -1370,15 +1361,15 @@ Usuario {{ $usuario->name }}
         width: 39px;
         height: 39px;
         flex-shrink: 0;
-        background: #e9f7e9;
-        color: #198754;
+        background: #E1E9FA;
+        color: #2B54C4;
         border-radius: 8px;
         font-size: 1.1rem;
     }
 
     .usuario-seccion-header h5 {
         margin: 0;
-        color: #245c38;
+        color: #1B3A8A;
         font-size: .92rem;
         font-weight: 700;
     }
@@ -1411,11 +1402,11 @@ Usuario {{ $usuario->name }}
         font-size: .91rem;
         font-weight: 600;
         overflow-wrap: anywhere;
-    }
-
-    /* =========================================
+    }/* =========================================
        HISTORIAL Y CRONOLOGÍA
     ========================================= */
+
+
 
     .usuario-auditoria-seccion {
         padding-bottom: 8px;
@@ -1428,10 +1419,10 @@ Usuario {{ $usuario->name }}
     .usuario-auditoria-contador {
         margin-left: auto;
         padding: 6px 10px;
-        border: 1px solid #c8e6c9;
+        border: 1px solid #C3D2F3;
         border-radius: 6px;
-        background: #e9f7e9;
-        color: #146c43;
+        background: #E1E9FA;
+        color: #1B3A8A;
         font-size: .76rem;
         font-weight: 700;
         white-space: nowrap;
@@ -1476,7 +1467,7 @@ Usuario {{ $usuario->name }}
         min-width: 0;
         flex: 1;
         padding: 14px 15px;
-        background: #d1fae5;
+        background: #E1E9FA;
         border: 1px solid #e2e8f0;
         border-radius: 9px;
     }
@@ -1515,8 +1506,8 @@ Usuario {{ $usuario->name }}
 
     .accion-crear,
     .accion-activar {
-        background: #d1e7dd;
-        color: #146c43;
+        background: #E1E9FA;
+        color: #1B3A8A;
     }
 
     .accion-actualizar {
@@ -1620,13 +1611,13 @@ Usuario {{ $usuario->name }}
     }
 
     .valor-nuevo {
-        color: #146c43;
+        color: #1B3A8A;
         font-weight: 600;
-    }
-
-    /* =========================================
+    }/* =========================================
        SIN ACTIVIDAD
     ========================================= */
+
+
 
     .usuario-auditoria-vacia {
         padding: 38px 20px;
@@ -1658,11 +1649,11 @@ Usuario {{ $usuario->name }}
         color: #64748b;
         font-size: .84rem;
         line-height: 1.6;
-    }
-
-    /* =========================================
+    }/* =========================================
        PAGINACIÓN
     ========================================= */
+
+
 
     .usuario-paginacion {
         display: flex;
@@ -1686,11 +1677,11 @@ Usuario {{ $usuario->name }}
     .usuario-paginacion nav svg {
         width: 18px;
         height: 18px;
-    }
-
-    /* =========================================
+    }/* =========================================
        ACCIONES INFERIORES
     ========================================= */
+
+
 
     .usuario-show-footer {
         display: flex;
@@ -1727,11 +1718,11 @@ Usuario {{ $usuario->name }}
         border-radius: 6px;
         font-size: .82rem;
         font-weight: 600;
-    }
-
-    /* =========================================
+    }/* =========================================
        RESPONSIVE
     ========================================= */
+
+
 
     @media (max-width: 768px) {
         .usuario-show-header {
@@ -1777,88 +1768,11 @@ Usuario {{ $usuario->name }}
 
         .usuario-btn-footer {
             flex: 1;
-        }
-    }
-
-    /* =========================================
-       TEMA OSCURO
-    ========================================= */
-
-    [data-bs-theme="dark"] .usuario-show-card,
-    [data-bs-theme="dark"] .usuario-seccion,
-    [data-bs-theme="dark"] .usuario-metrica,
-    [data-bs-theme="dark"] .usuario-evento-contenido {
-        background: #1e293b;
-        border-color: #334155;
-        color: #e2e8f0;
-    }
-
-    [data-bs-theme="dark"] .usuario-show-header {
-        background: #1b382d;
-        border-color: #315442;
-        color: #e2e8f0;
-    }
-
-    [data-bs-theme="dark"] .usuario-show-titulo small,
-    [data-bs-theme="dark"] .usuario-seccion-header p,
-    [data-bs-theme="dark"] .usuario-metrica-etiqueta,
-    [data-bs-theme="dark"] .usuario-metrica-detalle,
-    [data-bs-theme="dark"] .usuario-evento-fecha,
-    [data-bs-theme="dark"] .usuario-evento-metadatos,
-    [data-bs-theme="dark"] .usuario-paginacion-info {
-        color: #b0becb;
-    }
-
-    [data-bs-theme="dark"] .usuario-seccion-header h5,
-    [data-bs-theme="dark"] .usuario-metrica-valor,
-    [data-bs-theme="dark"] .usuario-dato-valor,
-    [data-bs-theme="dark"] .usuario-evento-descripcion,
-    [data-bs-theme="dark"] .usuario-footer-texto strong {
-        color: #e2e8f0;
-    }
-
-    [data-bs-theme="dark"] .usuario-dato,
-    [data-bs-theme="dark"] .usuario-evento-detalles {
-        background: #273449;
-        border-color: #3b4a60;
-    }
-
-    [data-bs-theme="dark"] .usuario-dato-etiqueta,
-    [data-bs-theme="dark"] .usuario-evento-detalles summary,
-    [data-bs-theme="dark"] .usuario-cambio-campo {
-        color: #cbd5e1;
-    }
-
-    [data-bs-theme="dark"] .usuario-modulo-badge {
-        background: #334155;
-        color: #e2e8f0;
-    }
-
-    [data-bs-theme="dark"] .usuario-evento:not(:last-child)::before,
-    [data-bs-theme="dark"] .usuario-evento-metadatos,
-    [data-bs-theme="dark"] .usuario-cambio-fila,
-    [data-bs-theme="dark"] .usuario-show-footer,
-    [data-bs-theme="dark"] .usuario-paginacion {
-        border-color: #334155;
-    }
-
-    [data-bs-theme="dark"] .usuario-vacio-icono {
-        background: #273449;
-        color: #cbd5e1;
-    }
-
-    [data-bs-theme="dark"] .usuario-auditoria-vacia h6 {
-        color: #e2e8f0;
-    }
-
-    [data-bs-theme="dark"] .usuario-auditoria-vacia p,
-    [data-bs-theme="dark"] .usuario-footer-texto span {
-        color: #b0becb;
-    }
-
-    /* =========================================
+        }}/* =========================================
    AUDITORÍA DETALLADA DE PRÉSTAMOS
 ========================================= */
+
+
 
     .auditoria-tipo-operacion {
         display: flex;
@@ -1866,10 +1780,10 @@ Usuario {{ $usuario->name }}
         gap: 12px;
         margin-bottom: 14px;
         padding: 13px;
-        background: #e9f7e9;
-        border: 1px solid #c8e6c9;
+        background: #E1E9FA;
+        border: 1px solid #C3D2F3;
         border-radius: 8px;
-        color: #245c38;
+        color: #1B3A8A;
         font-size: .82rem;
         overflow-wrap: anywhere;
     }
@@ -1898,14 +1812,14 @@ Usuario {{ $usuario->name }}
     .auditoria-registro-anidado {
         min-width: 0;
         padding: 12px;
-        background: #d1fae5;
+        background: #E1E9FA;
         border: 1px solid #dee2e6;
         border-radius: 8px;
     }
 
     .auditoria-registro-titulo {
         margin-bottom: 8px;
-        color: #245c38;
+        color: #1B3A8A;
         font-size: .76rem;
         font-weight: 800;
         letter-spacing: .25px;
@@ -1937,39 +1851,12 @@ Usuario {{ $usuario->name }}
     }
 
     .auditoria-seccion-nuevo {
-        background: #f0faf4;
-        border-color: #c8e6c9;
+        background: #F1F5FD;
+        border-color: #C3D2F3;
     }
 
     .auditoria-seccion-anidada {
         background: #f8fafc;
-    }
-
-    [data-bs-theme="dark"] .auditoria-tipo-operacion {
-        background: #1b382d;
-        border-color: #315442;
-        color: #d8f3df;
-    }
-
-    [data-bs-theme="dark"] .auditoria-registro-anidado,
-    [data-bs-theme="dark"] .auditoria-seccion-anidada {
-        background: #1e293b;
-        border-color: #475569;
-    }
-
-    [data-bs-theme="dark"] .auditoria-registro-titulo,
-    [data-bs-theme="dark"] .auditoria-bloque-titulo {
-        color: #d8e5f2;
-    }
-
-    [data-bs-theme="dark"] .auditoria-seccion-anterior {
-        background: #3b252c;
-        border-color: #75404a;
-    }
-
-    [data-bs-theme="dark"] .auditoria-seccion-nuevo {
-        background: #1b382d;
-        border-color: #315442;
     }
 
     @media (max-width: 768px) {
@@ -1979,8 +1866,7 @@ Usuario {{ $usuario->name }}
 
         .auditoria-bloque-anidado {
             padding: 8px;
-        }
-    }
+        }}
 
     .auditoria-registro-oculto[hidden] {
         display: none !important;
@@ -1990,10 +1876,10 @@ Usuario {{ $usuario->name }}
         font-size: .75rem;
         font-weight: 700;
         letter-spacing: .2px;
-    }
+    }/* FILTROS DE AUDITORÍA */
 
-    
-/* FILTROS DE AUDITORÍA */
+
+
 .usuario-auditoria-filtros {
     padding: 18px;
     background: #f8f9fa;
@@ -2002,9 +1888,9 @@ Usuario {{ $usuario->name }}
 }
 
 .usuario-auditoria-filtros-toggle {
-    background: #e8f5e9;
-    color: #216e39;
-    border: 1px solid #b7dfc0;
+    background: #E1E9FA;
+    color: #2347A8;
+    border: 1px solid #C3D2F3;
     border-radius: 7px;
     padding: 10px 15px;
     font-weight: 700;
@@ -2013,8 +1899,8 @@ Usuario {{ $usuario->name }}
 }
 
 .usuario-auditoria-filtros-toggle:hover {
-    background: #d9efde;
-    color: #18572d;
+    background: #E1E9FA;
+    color: #1B3A8A;
 }
 
 .usuario-auditoria-formulario .form-label {
@@ -2044,7 +1930,7 @@ Usuario {{ $usuario->name }}
     align-items: center;
     gap: 7px;
     padding: 8px 11px;
-    background: #d1fae5;
+    background: #E1E9FA;
     border: 1px solid #dee2e6;
     border-radius: 7px;
     color: #495057;
@@ -2054,7 +1940,7 @@ Usuario {{ $usuario->name }}
 }
 
 .usuario-auditoria-operacion input {
-    accent-color: #198754;
+    accent-color: #2B54C4;
 }
 
 .usuario-auditoria-btn-limpiar,
@@ -2067,13 +1953,13 @@ Usuario {{ $usuario->name }}
 }
 
 .usuario-auditoria-btn-aplicar {
-    background: #198754;
+    background: #2B54C4;
     color: #fff;
-    border: 1px solid #198754;
+    border: 1px solid #2B54C4;
 }
 
 .usuario-auditoria-btn-aplicar:hover {
-    background: #157347;
+    background: #2347A8;
     color: #fff;
 }
 
@@ -2084,30 +1970,4 @@ Usuario {{ $usuario->name }}
 
     .usuario-auditoria-operacion {
         flex: 1 1 100%;
-    }
-}
-
-</style>@endsection
-<style id="fix-all-tables-dark">
-  html.home-dark table.dataTable thead th,
-  html.home-dark table thead th,
-  body.dark-mode table.dataTable thead th,
-  body.dark table.dataTable thead th,
-  [data-bs-theme="dark"] table.dataTable thead th,
-  [data-theme="dark"] table.dataTable thead th {
-    background-color: #1e293b !important;
-    color: #f8fafc !important;
-    border-color: #334155 !important;
-  }
-
-  html.home-dark .dataTables_wrapper .dataTables_length select,
-  html.home-dark .dataTables_wrapper .dataTables_filter input,
-  body.dark-mode .dataTables_wrapper .dataTables_length select,
-  body.dark-mode .dataTables_wrapper .dataTables_filter input,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_length select,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_filter input {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
-    border: 1px solid #334155 !important;
-  }
-</style>
+    }}</style>@endsection

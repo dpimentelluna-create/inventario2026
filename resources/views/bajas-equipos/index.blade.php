@@ -281,7 +281,6 @@
                             </div>
                         </div>
 
-
                         <div class="table-responsive">
                             <table id="example" class="table table-hover table-bordered align-middle w-100">
                                 <thead class="table-light">
@@ -452,7 +451,6 @@ function confirmarAnularBaja(form) {
     }
 }
 
-
 // ===================== DATATABLES Y FILTROS =====================
 
 window.addEventListener('load', function () {
@@ -494,7 +492,6 @@ window.addEventListener('load', function () {
     let controladorExportacion = null;
     let exportacionEnCurso = false;
 
-
     // Obtener los ID de las bajas visibles según los filtros y el orden de DataTables.
     function obtenerIdsParaExportar() {
 
@@ -518,7 +515,6 @@ window.addEventListener('load', function () {
 
         return ids;
     }
-
 
     // ===================== ELEMENTOS DE EXPORTACIÓN =====================
     const exportacionOverlay = document.getElementById('exportacion_overlay');
@@ -558,7 +554,6 @@ window.addEventListener('load', function () {
         exportacionTamano.textContent = '0 MB';
     }
 
-
     // Actualizar el avance de la descarga.
     function actualizarProgresoExportacion(porcentaje, descargado, total) {
 
@@ -578,7 +573,6 @@ window.addEventListener('load', function () {
                 : 'Descargando archivo, por favor espera...';
     }
 
-
     // Cerrar la ventana de exportación.
     function cerrarVentanaExportacion() {
 
@@ -590,7 +584,6 @@ window.addEventListener('load', function () {
         exportacionPorcentaje.textContent = 'PREPARANDO...';
         exportacionTamano.textContent = '0 MB';
     }
-
 
     // ===================== DESCARGA DE ARCHIVOS =====================
 
@@ -686,7 +679,6 @@ window.addEventListener('load', function () {
             if (!contenido.toLowerCase().includes(tipoMime)) {
                 throw new Error('El servidor devolvió un archivo con formato inesperado.');
             }
-
 
         // Leer el tamaño total del archivo informado por Laravel.
         const total = Number(respuesta.headers.get('Content-Length')) || 0;
@@ -824,8 +816,6 @@ window.addEventListener('load', function () {
         }
     }
 
-
-
     // Elementos del panel.
     const STORAGE_KEY = 'bajas_filtros_estado';
     const FILTRO_BAJAS_ID = 'filtroPersonalizadoBajas';
@@ -885,7 +875,6 @@ window.addEventListener('load', function () {
             .length;
     }
 
-
     // Guardar filtros y visibilidad del panel.
     function guardarEstado() {
         const estado = {
@@ -899,7 +888,6 @@ window.addEventListener('load', function () {
             console.warn('No se pudieron guardar los filtros de bajas:', error);
         }
     }
-
 
     // Actualizar contador.
     function actualizarBadge() {
@@ -972,7 +960,6 @@ window.addEventListener('load', function () {
         $.fn.dataTable.ext.search.push(filtroBajas);
     }
 
-
     // Aplicar filtros inmediatamente.
     function aplicarFiltros() {
         tabla.draw();
@@ -990,7 +977,6 @@ window.addEventListener('load', function () {
             aplicarFiltros();
         }, 300);
     }
-
 
     // Mostrar u ocultar el panel.
     btnToggle.addEventListener('click', function () {
@@ -1058,7 +1044,6 @@ window.addEventListener('load', function () {
 
     });
 
-
     // Restaurar filtros guardados.
     function restaurarFiltros() {
 
@@ -1113,10 +1098,8 @@ window.addEventListener('load', function () {
         }
     }
 
-
     // Actualizar coincidencias después de cada redibujado.
     tabla.on('draw.dt', actualizarCoincidencias);
-
 
     // ===================== EVENTOS DE EXPORTACIÓN =====================
 
@@ -1140,7 +1123,6 @@ window.addEventListener('load', function () {
         });
     }
 
-
     // Recuperar estado anterior y aplicar filtros.
     restaurarFiltros();
     aplicarFiltros();
@@ -1148,11 +1130,10 @@ window.addEventListener('load', function () {
 });
 </script>
 
-
-<style>
-    /* =========================================
+<style>/* =========================================
        PANEL DE FILTROS - BAJAS
     ========================================= */
+
 
     .panel-filtros-equipos {
         background: #f8f9fa;
@@ -1164,12 +1145,12 @@ window.addEventListener('load', function () {
 
     .panel-filtros-header {
         padding: 14px 18px;
-        background: #e9f7e9;
-        border-bottom: 1px solid #d4e8d5;
+        background: #E1E9FA;
+        border-bottom: 1px solid #D3DEF6;
     }
 
     .panel-filtros-header h6 {
-        color: #245c38;
+        color: #1B3A8A;
         font-size: 0.88rem;
         letter-spacing: 0.3px;
     }
@@ -1186,8 +1167,8 @@ window.addEventListener('load', function () {
         width: 38px;
         height: 38px;
         flex-shrink: 0;
-        background: #d3ebd5;
-        color: #198754;
+        background: #D3DEF6;
+        color: #2B54C4;
         border-radius: 8px;
         font-size: 1rem;
     }
@@ -1206,7 +1187,7 @@ window.addEventListener('load', function () {
     }
 
     .panel-filtros-equipos .form-label i {
-        color: #198754;
+        color: #2B54C4;
         font-size: 0.76rem;
     }
 
@@ -1217,13 +1198,13 @@ window.addEventListener('load', function () {
         border-radius: 5px;
         color: #343a40;
         font-size: 0.82rem;
-        background-color: #ecfdf5;
+        background-color: #F1F5FD;
     }
 
     .panel-filtros-equipos .form-control:focus,
     .panel-filtros-equipos .form-select:focus {
-        border-color: #86b7a0;
-        box-shadow: 0 0 0 0.15rem rgba(25, 135, 84, 0.12);
+        border-color: #9DB5EC;
+        box-shadow: 0 0 0 0.15rem rgba(43, 84, 196, 0.12);
     }
 
     .panel-filtros-equipos .btn-limpiar-filtro {
@@ -1243,15 +1224,15 @@ window.addEventListener('load', function () {
     .panel-filtros-equipos .btn-hoy-filtro {
         padding-right: 10px;
         padding-left: 10px;
-        border: 1px solid #198754;
-        background: #e9f7e9;
-        color: #198754;
+        border: 1px solid #2B54C4;
+        background: #E1E9FA;
+        color: #2B54C4;
         font-size: 0.75rem;
         font-weight: 700;
     }
 
     .panel-filtros-equipos .btn-hoy-filtro:hover {
-        background: #198754;
+        background: #2B54C4;
         color: #fff;
     }
 
@@ -1275,7 +1256,7 @@ window.addEventListener('load', function () {
         padding: 7px 12px;
         border: 1px solid #ced4da;
         border-radius: 6px;
-        background: #d1fae5;
+        background: #E1E9FA;
         color: #495057;
         font-weight: 600;
         font-size: 0.76rem;
@@ -1288,24 +1269,23 @@ window.addEventListener('load', function () {
 
     .panel-filtros-equipos .btn-aplicar-filtros {
         padding: 7px 14px;
-        border: 1px solid #198754;
+        border: 1px solid #2B54C4;
         border-radius: 6px;
-        background: #198754;
+        background: #2B54C4;
         color: #fff;
         font-weight: 600;
         font-size: 0.76rem;
     }
 
     .panel-filtros-equipos .btn-aplicar-filtros:hover {
-        background: #146c43;
-        border-color: #146c43;
+        background: #1B3A8A;
+        border-color: #1B3A8A;
         color: #fff;
-    }
-
-
-    /* =========================================
+    }/* =========================================
        BARRA DE FILTROS Y MENSAJE
     ========================================= */
+
+
 
     .barra-filtros-equipos {
         width: 100%;
@@ -1317,10 +1297,10 @@ window.addEventListener('load', function () {
         justify-content: center;
         min-height: 36px;
         padding: 7px 13px;
-        border: 1px solid #198754;
+        border: 1px solid #2B54C4;
         border-radius: 7px;
-        background: #d1fae5;
-        color: #198754;
+        background: #E1E9FA;
+        color: #2B54C4;
         font-size: 0.78rem;
         font-weight: 700;
         letter-spacing: 0.25px;
@@ -1329,14 +1309,14 @@ window.addEventListener('load', function () {
 
     .btn-filtros-equipos:hover,
     .btn-filtros-equipos.filtros-abiertos {
-        background: #198754;
+        background: #2B54C4;
         color: #fff;
-        box-shadow: 0 2px 5px rgba(25, 135, 84, 0.15);
+        box-shadow: 0 2px 5px rgba(43, 84, 196, 0.15);
     }
 
     .btn-filtros-equipos:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.18);
+        box-shadow: 0 0 0 3px rgba(43, 84, 196, 0.18);
     }
 
     .icono-boton-filtros {
@@ -1360,10 +1340,10 @@ window.addEventListener('load', function () {
         height: 22px;
         margin-left: 9px !important;
         padding: 0 6px;
-        border: 1px solid #c5e7d3;
+        border: 1px solid #D3DEF6;
         border-radius: 6px;
-        background: #d1e7dd;
-        color: #146c43;
+        background: #E1E9FA;
+        color: #1B3A8A;
         font-size: 0.72rem;
         font-weight: 800;
     }
@@ -1371,8 +1351,8 @@ window.addEventListener('load', function () {
     .btn-filtros-equipos:hover .badge-filtros-contador,
     .btn-filtros-equipos.filtros-abiertos .badge-filtros-contador {
         border-color: rgba(255, 255, 255, 0.45);
-        background: #d1fae5;
-        color: #198754;
+        background: #E1E9FA;
+        color: #2B54C4;
     }
 
     .mensaje-coincidencias {
@@ -1381,10 +1361,10 @@ window.addEventListener('load', function () {
         gap: 10px;
         min-height: 36px;
         padding: 5px 11px;
-        border: 1px solid #cde5d5;
+        border: 1px solid #D3DEF6;
         border-radius: 7px;
-        background: #f0f8f2;
-        color: #245c38;
+        background: #F1F5FD;
+        color: #1B3A8A;
         font-size: 0.78rem;
         line-height: 1.3;
         animation: aparecerMensajeFiltros 0.2s ease;
@@ -1407,8 +1387,8 @@ window.addEventListener('load', function () {
         min-height: 25px;
         padding: 3px 7px;
         border-radius: 5px;
-        background: #d1e7dd;
-        color: #146c43;
+        background: #E1E9FA;
+        color: #1B3A8A;
         font-size: 0.85rem;
         font-weight: 800;
         font-variant-numeric: tabular-nums;
@@ -1434,12 +1414,11 @@ window.addEventListener('load', function () {
             opacity: 1;
             transform: translateY(0);
         }
-    }
-
-
-    /* =========================================
+    }/* =========================================
        DATATABLE - BAJAS ADMINISTRATIVAS
     ========================================= */
+
+
 
     #example_wrapper {
         width: 100%;
@@ -1463,7 +1442,7 @@ window.addEventListener('load', function () {
         border: 1px solid #ced4da;
         border-radius: 6px;
         padding: 5px 9px;
-        background: #d1fae5;
+        background: #E1E9FA;
         color: #212529;
     }
 
@@ -1475,8 +1454,8 @@ window.addEventListener('load', function () {
     #example_wrapper .dataTables_length select:focus,
     #example_wrapper .dataTables_filter input:focus {
         outline: none;
-        border-color: #86b7a0;
-        box-shadow: 0 0 0 .15rem rgba(25, 135, 84, .12);
+        border-color: #9DB5EC;
+        box-shadow: 0 0 0 .15rem rgba(43, 84, 196, .12);
     }
 
     #example {
@@ -1486,7 +1465,7 @@ window.addEventListener('load', function () {
     }
 
     #example thead th {
-        background-color: #e9f7e9 !important;
+        background-color: #E1E9FA !important;
         color: #212529 !important;
         text-align: center;
         vertical-align: middle;
@@ -1496,7 +1475,7 @@ window.addEventListener('load', function () {
         letter-spacing: .2px;
         white-space: nowrap;
         padding: 12px 10px;
-        border-color: #d5e5d7;
+        border-color: #C3D2F3;
     }
 
     #example tbody td {
@@ -1507,11 +1486,11 @@ window.addEventListener('load', function () {
     }
 
     #example tbody tr:nth-child(even) td {
-        background-color: #f8faf9;
+        background-color: #F8FAFE;
     }
 
     #example tbody tr:hover td {
-        background-color: #eef7f0;
+        background-color: #F1F5FD;
     }
 
     #example tbody td:first-child,
@@ -1586,27 +1565,26 @@ window.addEventListener('load', function () {
     }
 
     #example_wrapper .page-link {
-        color: #198754;
+        color: #2B54C4;
         border-color: #dee2e6;
     }
 
     #example_wrapper .page-item.active .page-link {
-        background-color: #198754;
-        border-color: #198754;
+        background-color: #2B54C4;
+        border-color: #2B54C4;
         color: #fff;
     }
 
     #example_wrapper .page-link:focus {
-        box-shadow: 0 0 0 .15rem rgba(25, 135, 84, .15);
-    }
-
-
-    /* =========================================
+        box-shadow: 0 0 0 .15rem rgba(43, 84, 196, .15);
+    }/* =========================================
        TARJETA PRINCIPAL - BAJAS
     ========================================= */
 
+
+
     .baja-index-card {
-        background: #d1fae5;
+        background: #E1E9FA;
         border: 1px solid #dee2e6;
         border-radius: 10px;
         box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
@@ -1614,9 +1592,9 @@ window.addEventListener('load', function () {
     }
 
     .baja-index-header {
-        background: #e9f7e9;
+        background: #E1E9FA;
         color: #212529;
-        border-bottom: 1px solid #c8e6c9;
+        border-bottom: 1px solid #C3D2F3;
         padding: 15px 18px;
     }
 
@@ -1632,11 +1610,11 @@ window.addEventListener('load', function () {
     .baja-index-header .btn,
     .baja-index-body .btn {
         border-radius: 6px;
-    }
-
-    /* =========================================
+    }/* =========================================
        ADAPTACIÓN DE ESPACIOS EN PANTALLAS PEQUEÑAS
     ========================================= */
+
+
 
     @media (max-width: 768px) {
         .baja-index-body {
@@ -1663,12 +1641,11 @@ window.addEventListener('load', function () {
 
         .panel-filtros-acciones > .d-flex .btn {
             flex: 1;
-        }
-    }
-
-    /* ==========================================
+        }}/* ==========================================
     VENTANA DE PROGRESO DE EXPORTACIÓN
     ========================================== */
+
+
 
     .exportacion-overlay {
         position: fixed;
@@ -1687,7 +1664,7 @@ window.addEventListener('load', function () {
         max-width: 440px;
         padding: 30px;
         text-align: center;
-        background: #d1fae5;
+        background: #E1E9FA;
         border-radius: 16px;
         box-shadow: 0 15px 45px rgba(0, 0, 0, 0.20);
     }
@@ -1699,9 +1676,9 @@ window.addEventListener('load', function () {
         width: 65px;
         height: 65px;
         margin: 0 auto 18px;
-        color: #198754;
+        color: #2B54C4;
         font-size: 30px;
-        background: #e8f5ed;
+        background: #E1E9FA;
         border-radius: 50%;
     }
 
@@ -1726,7 +1703,7 @@ window.addEventListener('load', function () {
     }
 
     .exportacion-barra-contenedor .progress-bar {
-        background: #198754;
+        background: #2B54C4;
         transition: width 0.25s ease;
     }
 
@@ -1752,30 +1729,4 @@ window.addEventListener('load', function () {
     @media (max-width: 576px) {
         .exportacion-panel {
             padding: 24px 18px;
-        }
-    }
-
-</style>@endsection
-<style id="fix-all-tables-dark">
-  html.home-dark table.dataTable thead th,
-  html.home-dark table thead th,
-  body.dark-mode table.dataTable thead th,
-  body.dark table.dataTable thead th,
-  [data-bs-theme="dark"] table.dataTable thead th,
-  [data-theme="dark"] table.dataTable thead th {
-    background-color: #1e293b !important;
-    color: #f8fafc !important;
-    border-color: #334155 !important;
-  }
-
-  html.home-dark .dataTables_wrapper .dataTables_length select,
-  html.home-dark .dataTables_wrapper .dataTables_filter input,
-  body.dark-mode .dataTables_wrapper .dataTables_length select,
-  body.dark-mode .dataTables_wrapper .dataTables_filter input,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_length select,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_filter input {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
-    border: 1px solid #334155 !important;
-  }
-</style>
+        }}</style>@endsection

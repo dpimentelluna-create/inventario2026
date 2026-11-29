@@ -281,7 +281,7 @@
                                             ? \Carbon\Carbon::parse($equipo->fecha_registro)->format('d-m-Y')
                                             : '-';
                                     @endphp
-                    
+
                                     <tr data-equipo-id="{{ $equipo->id }}"
                                         data-tipo="{{ strtoupper($equipo->tipoEquipo->nombre ?? '') }}"
                                         data-serie="{{ strtoupper($equipo->num_serie ?? '') }}"
@@ -398,12 +398,12 @@
 </div>@endsection
 
 {{-- CSS --}}
-<style>
-    /* =========================================
+<style>/* =========================================
        TARJETA PRINCIPAL
     ========================================= */
+
     .equipo-index-card {
-        background: #d1fae5;
+        background: #E1E9FA;
         border: 1px solid #dee2e6;
         border-radius: 10px;
         box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
@@ -411,9 +411,9 @@
     }
 
     .equipo-index-header {
-        background: #e9f7e9;
+        background: #E1E9FA;
         color: #212529;
-        border-bottom: 1px solid #c8e6c9;
+        border-bottom: 1px solid #C3D2F3;
         padding: 15px 18px;
     }
 
@@ -424,11 +424,11 @@
 
     .equipo-index-body {
         padding: 18px;
-    }
-
-    /* =========================================
+    }/* =========================================
        BOTONES DEL ENCABEZADO
     ========================================= */
+
+
     #btn_nuevo_equipo {
         font-weight: 600;
     }
@@ -436,11 +436,11 @@
     .equipo-index-header .btn,
     .equipo-index-body .btn {
         border-radius: 6px;
-    }
-
-    /* =========================================
+    }/* =========================================
        PANEL DE FILTROS
     ========================================= */
+
+
     .panel-filtros-equipos {
         background: #f8f9fa;
         border: 1px solid #dee2e6;
@@ -451,12 +451,12 @@
 
     .panel-filtros-header {
         padding: 14px 18px;
-        background: #e9f7e9;
-        border-bottom: 1px solid #d4e8d5;
+        background: #E1E9FA;
+        border-bottom: 1px solid #D3DEF6;
     }
 
     .panel-filtros-header h6 {
-        color: #245c38;
+        color: #1B3A8A;
         font-size: 0.88rem;
         letter-spacing: 0.3px;
     }
@@ -473,8 +473,8 @@
         width: 38px;
         height: 38px;
         flex-shrink: 0;
-        background: #d3ebd5;
-        color: #198754;
+        background: #D3DEF6;
+        color: #2B54C4;
         border-radius: 8px;
         font-size: 1rem;
     }
@@ -493,7 +493,7 @@
     }
 
     .panel-filtros-equipos .form-label i {
-        color: #198754;
+        color: #2B54C4;
         font-size: 0.76rem;
     }
 
@@ -504,7 +504,7 @@
         border-radius: 5px;
         color: #343a40;
         font-size: 0.82rem;
-        background-color: #ecfdf5;
+        background-color: #F1F5FD;
     }
 
     .panel-filtros-equipos .input-group > .form-control,
@@ -519,8 +519,8 @@
 
     .panel-filtros-equipos .form-control:focus,
     .panel-filtros-equipos .form-select:focus {
-        border-color: #86b7a0;
-        box-shadow: 0 0 0 0.15rem rgba(25, 135, 84, 0.12);
+        border-color: #9DB5EC;
+        box-shadow: 0 0 0 0.15rem rgba(43, 84, 196, 0.12);
     }
 
     .panel-filtros-equipos .btn-limpiar-filtro {
@@ -540,15 +540,15 @@
     .panel-filtros-equipos .btn-hoy-filtro {
         padding-right: 10px;
         padding-left: 10px;
-        border: 1px solid #198754;
-        background: #e9f7e9;
-        color: #198754;
+        border: 1px solid #2B54C4;
+        background: #E1E9FA;
+        color: #2B54C4;
         font-size: 0.75rem;
         font-weight: 700;
     }
 
     .panel-filtros-equipos .btn-hoy-filtro:hover {
-        background: #198754;
+        background: #2B54C4;
         color: #fff;
     }
 
@@ -569,14 +569,14 @@
     }
 
     .texto-ayuda-filtros i {
-        color: #198754;
+        color: #2B54C4;
     }
 
     .panel-filtros-equipos .btn-limpiar-todos {
         padding: 7px 12px;
         border: 1px solid #ced4da;
         border-radius: 6px;
-        background: #d1fae5;
+        background: #E1E9FA;
         color: #495057;
         font-weight: 600;
         font-size: 0.76rem;
@@ -589,9 +589,9 @@
 
     .panel-filtros-equipos .btn-aplicar-filtros {
         padding: 7px 14px;
-        border: 1px solid #198754;
+        border: 1px solid #2B54C4;
         border-radius: 6px;
-        background: #198754;
+        background: #2B54C4;
         color: #fff;
         font-weight: 600;
         font-size: 0.76rem;
@@ -599,14 +599,14 @@
     }
 
     .panel-filtros-equipos .btn-aplicar-filtros:hover {
-        background: #146c43;
-        border-color: #146c43;
+        background: #1B3A8A;
+        border-color: #1B3A8A;
         color: #fff;
-    }
-
-    /* =========================================
+    }/* =========================================
        BOTÓN FILTROS Y MENSAJE
     ========================================= */
+
+
     .barra-filtros-equipos {
         width: 100%;
     }
@@ -617,10 +617,10 @@
         justify-content: center;
         min-height: 36px;
         padding: 7px 13px;
-        border: 1px solid #198754;
+        border: 1px solid #2B54C4;
         border-radius: 7px;
-        background: #d1fae5;
-        color: #198754;
+        background: #E1E9FA;
+        color: #2B54C4;
         font-size: 0.78rem;
         font-weight: 700;
         letter-spacing: 0.25px;
@@ -629,14 +629,14 @@
 
     .btn-filtros-equipos:hover,
     .btn-filtros-equipos.filtros-abiertos {
-        background: #198754;
+        background: #2B54C4;
         color: #fff;
-        box-shadow: 0 2px 5px rgba(25, 135, 84, 0.15);
+        box-shadow: 0 2px 5px rgba(43, 84, 196, 0.15);
     }
 
     .btn-filtros-equipos:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.18);
+        box-shadow: 0 0 0 3px rgba(43, 84, 196, 0.18);
     }
 
     .icono-boton-filtros {
@@ -660,10 +660,10 @@
         height: 22px;
         margin-left: 9px !important;
         padding: 0 6px;
-        border: 1px solid #c5e7d3;
+        border: 1px solid #D3DEF6;
         border-radius: 6px;
-        background: #d1e7dd;
-        color: #146c43;
+        background: #E1E9FA;
+        color: #1B3A8A;
         font-size: 0.72rem;
         font-weight: 800;
     }
@@ -671,8 +671,8 @@
     .btn-filtros-equipos:hover .badge-filtros-contador,
     .btn-filtros-equipos.filtros-abiertos .badge-filtros-contador {
         border-color: rgba(255, 255, 255, 0.45);
-        background: #d1fae5;
-        color: #198754;
+        background: #E1E9FA;
+        color: #2B54C4;
     }
 
     .mensaje-coincidencias {
@@ -681,10 +681,10 @@
         gap: 10px;
         min-height: 36px;
         padding: 5px 11px;
-        border: 1px solid #cde5d5;
+        border: 1px solid #D3DEF6;
         border-radius: 7px;
-        background: #f0f8f2;
-        color: #245c38;
+        background: #F1F5FD;
+        color: #1B3A8A;
         font-size: 0.78rem;
         line-height: 1.3;
         animation: aparecerMensajeFiltros 0.2s ease;
@@ -707,8 +707,8 @@
         min-height: 25px;
         padding: 3px 7px;
         border-radius: 5px;
-        background: #d1e7dd;
-        color: #146c43;
+        background: #E1E9FA;
+        color: #1B3A8A;
         font-size: 0.85rem;
         font-weight: 800;
         font-variant-numeric: tabular-nums;
@@ -728,11 +728,11 @@
     @keyframes aparecerMensajeFiltros {
         from { opacity: 0; transform: translateY(-3px); }
         to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* =========================================
+    }/* =========================================
        DATATABLE
     ========================================= */
+
+
     #example_wrapper {
         width: 100%;
         color: #343a40;
@@ -755,7 +755,7 @@
         border: 1px solid #ced4da;
         border-radius: 6px;
         padding: 5px 9px;
-        background: #d1fae5;
+        background: #E1E9FA;
         color: #212529;
     }
 
@@ -767,8 +767,8 @@
     #example_wrapper .dataTables_length select:focus,
     #example_wrapper .dataTables_filter input:focus {
         outline: none;
-        border-color: #86b7a0;
-        box-shadow: 0 0 0 .15rem rgba(25, 135, 84, .12);
+        border-color: #9DB5EC;
+        box-shadow: 0 0 0 .15rem rgba(43, 84, 196, .12);
     }
 
     #example {
@@ -778,7 +778,7 @@
     }
 
     #example thead th {
-        background-color: #e9f7e9 !important;
+        background-color: #E1E9FA !important;
         color: #212529 !important;
         text-align: center;
         vertical-align: middle;
@@ -788,7 +788,7 @@
         letter-spacing: .2px;
         white-space: nowrap;
         padding: 12px 10px;
-        border-color: #d5e5d7;
+        border-color: #C3D2F3;
     }
 
     #example tbody td {
@@ -799,11 +799,11 @@
     }
 
     #example tbody tr:nth-child(even) td {
-        background-color: #f8faf9;
+        background-color: #F8FAFE;
     }
 
     #example tbody tr:hover td {
-        background-color: #eef7f0;
+        background-color: #F1F5FD;
     }
 
     #example tbody td:nth-child(1),
@@ -879,28 +879,28 @@
     }
 
     #example_wrapper .page-link {
-        color: #198754;
+        color: #2B54C4;
         border-color: #dee2e6;
     }
 
     #example_wrapper .page-item.active .page-link {
-        background-color: #198754;
-        border-color: #198754;
+        background-color: #2B54C4;
+        border-color: #2B54C4;
         color: #fff;
     }
 
     #example_wrapper .page-link:focus {
-        box-shadow: 0 0 0 .15rem rgba(25, 135, 84, .15);
-    }
+        box-shadow: 0 0 0 .15rem rgba(43, 84, 196, .15);
+    }/* Filas resaltadas */
 
-    /* Filas resaltadas */
+
     .fila-crear td  { background-color: #d4edda !important; }
     .fila-editar td { background-color: #fff3cd !important; }
-    .fila-ver td    { background-color: #cfe2ff !important; }
-
-    /* =========================================
+    .fila-ver td    { background-color: #cfe2ff !important; }/* =========================================
        RESPONSIVE
     ========================================= */
+
+
     @media (max-width: 768px) {
         .equipo-index-body { padding: 12px; }
         .equipo-index-header { padding: 12px; }
@@ -928,12 +928,10 @@
         #example_wrapper .dataTables_paginate {
             overflow-x: auto;
             white-space: nowrap;
-        }
-    }
-    
-/* ==========================================
+        }}/* ==========================================
    PANEL DE DESCARGA DE EXPORTACIONES
 ========================================== */
+
 
 .exportacion-overlay {
     position: fixed;
@@ -953,7 +951,7 @@
     padding: 30px 28px;
     border: 1px solid #e2e8f0;
     border-radius: 16px;
-    background: #d1fae5;
+    background: #E1E9FA;
     color: #334155;
     text-align: center;
     box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25);
@@ -1017,33 +1015,10 @@
     font-weight: 600;
 }
 
-[data-bs-theme="dark"] .exportacion-panel {
-    background: #1e293b;
-    color: #e2e8f0;
-    border-color: #334155;
-}
-
-[data-bs-theme="dark"] .exportacion-panel p,
-[data-bs-theme="dark"] .exportacion-detalles {
-    color: #cbd5e1;
-}
-
-[data-bs-theme="dark"] .exportacion-icono {
-    background: #1e3a5f;
-    color: #93c5fd;
-}
-
-[data-bs-theme="dark"] .exportacion-barra-contenedor {
-    background: #334155;
-}
-
 @media (max-width: 480px) {
     .exportacion-panel {
         padding: 25px 20px;
-    }
-}
-
-</style>
+    }}</style>
 
 {{-- SCRIPTS --}}
 <script>
@@ -1069,8 +1044,6 @@ window.addEventListener('load', function() {
     tabla.order([[7, 'desc']]).draw();
 
 
-
-    
     // ===================== EXPORTAR EQUIPOS =====================
 
     let controladorExportacionEquipo = null;
@@ -1428,7 +1401,7 @@ window.addEventListener('load', function() {
     }
 
     function guardarFiltros() {
-        const estado = { 
+        const estado = {
             panel: panel && panel.style.display !== 'none',
             pagina: tabla.page()
         };
@@ -1634,7 +1607,7 @@ window.addEventListener('load', function() {
         aplicarFiltros();
     });
 
-    
+
     document.querySelectorAll('.btn-limpiar-campo').forEach(btn => {
         btn.addEventListener('click', function() {
             const el = document.getElementById(btn.getAttribute('data-target'));
@@ -1650,7 +1623,6 @@ window.addEventListener('load', function() {
             aplicarFiltros();
         });
     });
-
 
     Object.values(campos).forEach(el => {
         if (!el) return;
@@ -1843,300 +1815,3 @@ window.addEventListener('pageshow', function() {
     if (typeof pintarFilaEquipo === 'function') setTimeout(pintarFilaEquipo, 200);
 });
 </script>
-<style id="fix-all-tables-dark">
-  html.home-dark table.dataTable thead th,
-  html.home-dark table thead th,
-  body.dark-mode table.dataTable thead th,
-  body.dark table.dataTable thead th,
-  [data-bs-theme="dark"] table.dataTable thead th,
-  [data-theme="dark"] table.dataTable thead th {
-    background-color: #1e293b !important;
-    color: #f8fafc !important;
-    border-color: #334155 !important;
-  }
-
-  html.home-dark .dataTables_wrapper .dataTables_length select,
-  html.home-dark .dataTables_wrapper .dataTables_filter input,
-  body.dark-mode .dataTables_wrapper .dataTables_length select,
-  body.dark-mode .dataTables_wrapper .dataTables_filter input,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_length select,
-  [data-bs-theme="dark"] .dataTables_wrapper .dataTables_filter input {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
-    border: 1px solid #334155 !important;
-  }
-</style>
-<!-- FIX_EQUIPOS_DARK_START -->
-<style id="equipos-dark-style">
-  /* SOLO MODO OSCURO en /equipos */
-  html.dark #panel_filtros,
-  html.dark #panel_filtros .card,
-  html.dark #panel_filtros .card-body,
-  html.dark #panel_filtros .card-header,
-  html[data-bs-theme="dark"] #panel_filtros,
-  html[data-bs-theme="dark"] #panel_filtros .card,
-  html[data-bs-theme="dark"] #panel_filtros .card-body,
-  html[data-bs-theme="dark"] #panel_filtros .card-header,
-  body.dark #panel_filtros,
-  body.dark #panel_filtros .card,
-  body.dark #panel_filtros .card-body,
-  body.dark #panel_filtros .card-header,
-  body.dark-mode #panel_filtros,
-  body.dark-mode #panel_filtros .card,
-  body.dark-mode #panel_filtros .card-body,
-  body.dark-mode #panel_filtros .card-header,
-  body.tema-oscuro-activo #panel_filtros,
-  body.tema-oscuro-activo #panel_filtros .card,
-  body.tema-oscuro-activo #panel_filtros .card-body,
-  body.tema-oscuro-activo #panel_filtros .card-header {
-    background-color: #111827 !important;
-    border-color: #1f2937 !important;
-    color: #f8fafc !important;
-  }
-
-  html.dark #panel_filtros label,
-  html.dark #panel_filtros .form-label,
-  html.dark #panel_filtros small,
-  html.dark #panel_filtros .text-muted,
-  html[data-bs-theme="dark"] #panel_filtros label,
-  html[data-bs-theme="dark"] #panel_filtros .form-label,
-  html[data-bs-theme="dark"] #panel_filtros small,
-  html[data-bs-theme="dark"] #panel_filtros .text-muted,
-  body.dark #panel_filtros label,
-  body.dark #panel_filtros .form-label,
-  body.dark #panel_filtros small,
-  body.dark #panel_filtros .text-muted,
-  body.dark-mode #panel_filtros label,
-  body.dark-mode #panel_filtros .form-label,
-  body.dark-mode #panel_filtros small,
-  body.dark-mode #panel_filtros .text-muted,
-  body.tema-oscuro-activo #panel_filtros label,
-  body.tema-oscuro-activo #panel_filtros .form-label,
-  body.tema-oscuro-activo #panel_filtros small,
-  body.tema-oscuro-activo #panel_filtros .text-muted {
-    color: #e2e8f0 !important;
-    -webkit-text-fill-color: #e2e8f0 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-  }
-
-  html.dark #panel_filtros .input-group-text,
-  html.dark #panel_filtros .input-group > button:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  html.dark #panel_filtros .input-group > .btn:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  html[data-bs-theme="dark"] #panel_filtros .input-group-text,
-  html[data-bs-theme="dark"] #panel_filtros .input-group > button:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  html[data-bs-theme="dark"] #panel_filtros .input-group > .btn:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  body.dark #panel_filtros .input-group-text,
-  body.dark #panel_filtros .input-group > button:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  body.dark #panel_filtros .input-group > .btn:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  body.dark-mode #panel_filtros .input-group-text,
-  body.dark-mode #panel_filtros .input-group > button:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  body.dark-mode #panel_filtros .input-group > .btn:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  body.tema-oscuro-activo #panel_filtros .input-group-text,
-  body.tema-oscuro-activo #panel_filtros .input-group > button:not(.btn-success):not(.btn-primary):not(.btn-danger),
-  body.tema-oscuro-activo #panel_filtros .input-group > .btn:not(.btn-success):not(.btn-primary):not(.btn-danger) {
-    background-color: #1e293b !important;
-    border-color: #334155 !important;
-    color: #cbd5e1 !important;
-    -webkit-text-fill-color: #cbd5e1 !important;
-  }
-
-  .btn-accion i,
-  .btn-accion svg {
-    color: #0f172a !important;
-    -webkit-text-fill-color: #0f172a !important;
-    fill: #0f172a !important;
-    stroke: #0f172a !important;
-    opacity: 1 !important;
-  }
-</style>
-<script id="equipos-dark-script">
-(function () {
-  function esOscuroEquipos() {
-    var h = document.documentElement;
-    var b = document.body;
-    if (!b) return false;
-    var txt = b.innerText || "";
-    if (
-      h.classList.contains("dark") ||
-      h.getAttribute("data-bs-theme") === "dark" ||
-      b.classList.contains("dark") ||
-      b.classList.contains("dark-mode") ||
-      b.classList.contains("tema-oscuro-activo") ||
-      b.getAttribute("data-bs-theme") === "dark"
-    ) {
-      return true;
-    }
-    return txt.indexOf("Modo Claro") !== -1;
-  }
-
-  function fijarEquiposDark() {
-    var oscuro = esOscuroEquipos();
-    var body = document.body;
-    if (!body) return;
-
-    // Caja/pill de coincidencias, boton FILTROS y su contador al lado
-    body.querySelectorAll("div, span, button, .btn, .badge, a").forEach(function (el) {
-      if (el.closest("nav, aside, .sidebar, table, #panel_filtros")) return;
-      var t = (el.textContent || "").trim().toUpperCase();
-      var enBotonFiltro = false;
-      var cur = el;
-      for (var i = 0; i < 4 && cur; i++) {
-        var ct = (cur.textContent || "").trim().toUpperCase();
-        if (ct.indexOf("FILTROS") !== -1 && ct.length <= 25) {
-          enBotonFiltro = true;
-          break;
-        }
-        cur = cur.parentElement;
-      }
-
-      if (t.indexOf("COINCIDENCIA") !== -1 || enBotonFiltro) {
-        var bg = window.getComputedStyle(el).backgroundColor || "";
-        var m = bg.match(/\d+/g);
-        var esClaro = false;
-        if (m && m.length >= 3) {
-          var a = m.length >= 4 ? parseFloat(m[3]) : 1;
-          var lum = (parseInt(m[0], 10) + parseInt(m[1], 10) + parseInt(m[2], 10)) / 3;
-          if (a > 0.1 && lum > 140) esClaro = true;
-        }
-
-        if (oscuro) {
-          if (esClaro || t.indexOf("COINCIDENCIA") !== -1) {
-            el.dataset.eqDarkPill = "1";
-            el.style.setProperty("background-color", "#334155", "important");
-            el.style.setProperty("border-color", "#475569", "important");
-            el.style.setProperty("color", "#f8fafc", "important");
-            el.style.setProperty("-webkit-text-fill-color", "#f8fafc", "important");
-            el.style.setProperty("opacity", "1", "important");
-            el.style.setProperty("visibility", "visible", "important");
-          } else {
-            el.dataset.eqDarkPill = "1";
-            el.style.setProperty("color", "#f8fafc", "important");
-            el.style.setProperty("-webkit-text-fill-color", "#f8fafc", "important");
-            el.style.setProperty("opacity", "1", "important");
-            el.style.setProperty("visibility", "visible", "important");
-          }
-          el.querySelectorAll("span, i, svg, path").forEach(function (ch) {
-            ch.style.setProperty("color", "#f8fafc", "important");
-            ch.style.setProperty("-webkit-text-fill-color", "#f8fafc", "important");
-            ch.style.setProperty("fill", "#f8fafc", "important");
-            ch.style.setProperty("opacity", "1", "important");
-            ch.style.setProperty("visibility", "visible", "important");
-          });
-        } else if (el.dataset.eqDarkPill === "1") {
-          delete el.dataset.eqDarkPill;
-          el.style.removeProperty("background-color");
-          el.style.removeProperty("border-color");
-          el.style.removeProperty("color");
-          el.style.removeProperty("-webkit-text-fill-color");
-          el.style.removeProperty("opacity");
-          el.style.removeProperty("visibility");
-          el.querySelectorAll("span, i, svg, path").forEach(function (ch) {
-            ch.style.removeProperty("color");
-            ch.style.removeProperty("-webkit-text-fill-color");
-            ch.style.removeProperty("fill");
-            ch.style.removeProperty("opacity");
-            ch.style.removeProperty("visibility");
-          });
-        }
-      }
-    });
-
-    var panel = document.getElementById("panel_filtros");
-    if (panel) {
-      var boxes = [panel].concat(Array.prototype.slice.call(panel.querySelectorAll(".card, .card-body, .card-header, div")));
-      boxes.forEach(function (el) {
-        if (el.closest("select, input, textarea, .select2-container")) return;
-        if (el.closest("button, .btn") && !el.classList.contains("input-group")) return;
-        var bg = window.getComputedStyle(el).backgroundColor || "";
-        var m = bg.match(/\d+/g);
-        var esClaro = false;
-        if (m && m.length >= 3) {
-          var a = m.length >= 4 ? parseFloat(m[3]) : 1;
-          var lum = (parseInt(m[0], 10) + parseInt(m[1], 10) + parseInt(m[2], 10)) / 3;
-          if (a > 0.1 && lum > 155) esClaro = true;
-        }
-        if (oscuro && (el === panel || el.classList.contains("card") || el.classList.contains("card-body") || el.classList.contains("card-header") || esClaro)) {
-          el.dataset.eqDarkBox = "1";
-          el.style.setProperty("background-color", "#111827", "important");
-          el.style.setProperty("border-color", "#1f2937", "important");
-        } else if (!oscuro && el.dataset.eqDarkBox === "1") {
-          delete el.dataset.eqDarkBox;
-          el.style.removeProperty("background-color");
-          el.style.removeProperty("border-color");
-        }
-      });
-
-      panel.querySelectorAll("button, .btn, .input-group-text").forEach(function (btn) {
-        var txt = (btn.textContent || "").trim();
-        if (txt === "HOY" || btn.classList.contains("btn-success") || btn.classList.contains("btn-primary") || btn.classList.contains("btn-danger")) return;
-        var bg = window.getComputedStyle(btn).backgroundColor || "";
-        var m = bg.match(/\d+/g);
-        var esClaro = false;
-        if (m && m.length >= 3) {
-          var lum = (parseInt(m[0], 10) + parseInt(m[1], 10) + parseInt(m[2], 10)) / 3;
-          if (lum > 160) esClaro = true;
-        }
-        if (oscuro && (esClaro || btn.closest(".input-group"))) {
-          btn.dataset.eqAddonDark = "1";
-          btn.style.setProperty("background-color", "#1e293b", "important");
-          btn.style.setProperty("border-color", "#334155", "important");
-          btn.style.setProperty("color", "#cbd5e1", "important");
-          btn.style.setProperty("-webkit-text-fill-color", "#cbd5e1", "important");
-        } else if (!oscuro && btn.dataset.eqAddonDark === "1") {
-          delete btn.dataset.eqAddonDark;
-          btn.style.removeProperty("background-color");
-          btn.style.removeProperty("border-color");
-          btn.style.removeProperty("color");
-          btn.style.removeProperty("-webkit-text-fill-color");
-        }
-      });
-
-      panel.querySelectorAll("h1, h2, h3, h4, h5, h6, p, label, small, .form-label, .text-muted, span, i, svg").forEach(function (el) {
-        if (el.closest("select, input, textarea, .select2-container, button, .btn, .input-group-text")) return;
-        if (oscuro) {
-          el.dataset.eqDarkTxt = "1";
-          var isSub = el.tagName === "SMALL" || el.classList.contains("text-muted") || (el.textContent || "").indexOf("Utiliza los campos") !== -1 || (el.textContent || "").indexOf("Puedes combinar") !== -1;
-          var fg = isSub ? "#cbd5e1" : "#f8fafc";
-          el.style.setProperty("color", fg, "important");
-          el.style.setProperty("-webkit-text-fill-color", fg, "important");
-          el.style.setProperty("fill", fg, "important");
-          el.style.setProperty("opacity", "1", "important");
-          el.style.setProperty("visibility", "visible", "important");
-        } else if (el.dataset.eqDarkTxt === "1") {
-          delete el.dataset.eqDarkTxt;
-          el.style.removeProperty("color");
-          el.style.removeProperty("-webkit-text-fill-color");
-          el.style.removeProperty("fill");
-          el.style.removeProperty("opacity");
-          el.style.removeProperty("visibility");
-        }
-      });
-    }
-
-    body.querySelectorAll(".btn-accion").forEach(function (btn) {
-      btn.style.setProperty("opacity", "1", "important");
-      btn.querySelectorAll("i, svg, path").forEach(function (ic) {
-        ic.style.setProperty("color", "#0f172a", "important");
-        ic.style.setProperty("-webkit-text-fill-color", "#0f172a", "important");
-        ic.style.setProperty("fill", "#0f172a", "important");
-        ic.style.setProperty("stroke", "#0f172a", "important");
-        ic.style.setProperty("opacity", "1", "important");
-      });
-    });
-  }
-
-  fijarEquiposDark();
-  document.addEventListener("DOMContentLoaded", function () {
-    fijarEquiposDark();
-    setTimeout(fijarEquiposDark, 150);
-    setTimeout(fijarEquiposDark, 450);
-  });
-  window.addEventListener("load", fijarEquiposDark);
-  document.addEventListener("click", function () {
-    setTimeout(fijarEquiposDark, 60);
-    setTimeout(fijarEquiposDark, 220);
-  });
-})();
-</script>
-<!-- FIX_EQUIPOS_DARK_END -->

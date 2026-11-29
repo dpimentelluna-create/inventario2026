@@ -30,9 +30,9 @@
 
                             {{-- BUSCADOR --}}
                             <input type="text" id="buscar_docente"
-                                class="form-control campo-mayusculas @error('docente_id') is-invalid @enderror" 
-                                placeholder="Escribir nombre o apellido..." 
-                                autocomplete="off" 
+                                class="form-control campo-mayusculas @error('docente_id') is-invalid @enderror"
+                                placeholder="Escribir nombre o apellido..."
+                                autocomplete="off"
                                 value="{{ old(
     'buscar_docente',
     $prestamo->exists && $prestamo->docente
@@ -41,9 +41,9 @@
 ) }}" required>
 
                             {{-- RESULTADOS --}}
-                            <div id="resultados_docentes" class="list-group position-absolute w-100 shadow-sm" 
-                            
-                            style=" z-index: 2000; 
+                            <div id="resultados_docentes" class="list-group position-absolute w-100 shadow-sm"
+
+                            style=" z-index: 2000;
                                     display: none;
                                     max-height: 360px;
                                     overflow-y: auto;
@@ -159,7 +159,6 @@
                     </div>
 
 
-                    
                     {{-- FECHA INICIO --}}
                     <div class="col-md-6 mb-3">
 
@@ -280,7 +279,6 @@
 
                     </div>
 
-
                 </div>
 
             </div>
@@ -288,7 +286,6 @@
         </div>
 
     </div>
-
 
     {{-- PARTE 2 — SELECCIÓN DE EQUIPOS --}}
 
@@ -301,7 +298,6 @@
                     PARTE 2 — SELECCIÓN DE EQUIPOS
                 </h5>
             </div>
-
 
             <div class="card-body">
 
@@ -358,8 +354,6 @@
 
     </div>
 
-
-
     {{-- PARTE 3 — EQUIPOS SELECCIONADOS --}}
 
     <div class="col-md-12">
@@ -372,7 +366,6 @@
                     PARTE 3 — EQUIPOS SELECCIONADOS
                 </h5>
             </div>
-
 
             <div class="card-body">
 
@@ -399,7 +392,6 @@
                 CANCELAR
             </a>
 
-
             <button type="submit" class="btn btn-success">
                 <i class="bi bi-save"></i>
                 {{ $prestamo->exists ? 'ACTUALIZAR PRÉSTAMO' : 'GUARDAR PRÉSTAMO' }}
@@ -411,7 +403,6 @@
 
 </div>
 {{-- FIN FORM --}}
-
 
 <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1090;">
     <div id="toast_prestamo" class="toast align-items-center border-0" role="alert" aria-live="assertive"
@@ -427,7 +418,7 @@
 <script src="{{ asset('js/form-validaciones.js') }}"></script>
 <script>
 
-    
+
 const prestamosExistentes = {!! json_encode(
     $prestamo->exists
     ? $prestamo->prestamoEquipos->map(function ($prestamoEquipo) {
@@ -525,7 +516,6 @@ $docentesParaJs = $docentes->map(function ($docente) {
     ];
 })->values();
 @endphp
-
 
 {{-- JAVASCRIPT --}}
 <script>
@@ -760,7 +750,6 @@ actualizarBloqueoParte1();
         validarHorasEntreSi();
     });
 
-
     let indiceDocenteSeleccionado = -1;
     let docentesFiltrados = [];
 
@@ -775,7 +764,6 @@ actualizarBloqueoParte1();
     const resultadosCargos =
         document.getElementById('resultados_cargos');
 
-
     /*
      * Obtener cargos únicos de los docentes
      */
@@ -788,7 +776,6 @@ actualizarBloqueoParte1();
                 .map(cargo => cargo.trim())
         )
     ].sort();
-
 
 /*
  * BUSCAR CARGO MIENTRAS SE ESCRIBE
@@ -846,17 +833,13 @@ function mostrarResultadosCargos(resultados) {
         const elemento =
             document.createElement('button');
 
-
         elemento.type = 'button';
-
 
         elemento.className =
             'list-group-item list-group-item-action';
 
-
         elemento.textContent =
             cargoExistente;
-
 
         elemento.addEventListener(
             'click',
@@ -865,13 +848,11 @@ function mostrarResultadosCargos(resultados) {
                 cargo.value =
                     cargoExistente;
 
-
                 resultadosCargos.innerHTML =
                     '';
 
                 resultadosCargos.style.display =
                     'none';
-
 
                 /*
                  * Disparar input por si
@@ -884,12 +865,10 @@ function mostrarResultadosCargos(resultados) {
             }
         );
 
-
         resultadosCargos.appendChild(
             elemento
         );
     });
-
 
     resultadosCargos.style.display =
         'block';
@@ -920,13 +899,12 @@ document.addEventListener(
 );
 }
 
-    
+
 /*
  * =========================================================
  * BUSCADOR DE DOCENTES
  * =========================================================
  */
-
 
 /*
  * =========================================================
@@ -941,7 +919,6 @@ function mostrarResultadosDocentes(resultados) {
     resultadosDocentes.innerHTML = '';
 
     indiceDocenteSeleccionado = -1;
-
 
     /*
      * Si no hay resultados
@@ -979,7 +956,6 @@ function mostrarResultadosDocentes(resultados) {
     return;
 }
 
-
     /*
      * Mostrar docentes
      */
@@ -989,17 +965,13 @@ function mostrarResultadosDocentes(resultados) {
         const elemento =
             document.createElement('button');
 
-
         elemento.type = 'button';
-
 
         elemento.className =
             'list-group-item list-group-item-action';
 
-
         elemento.dataset.indice =
             indice;
-
 
         elemento.innerHTML = `
             <div>
@@ -1016,7 +988,6 @@ function mostrarResultadosDocentes(resultados) {
             </div>
         `;
 
-
         /*
          * Seleccionar con mouse
          */
@@ -1031,7 +1002,6 @@ function mostrarResultadosDocentes(resultados) {
 
             }
         );
-
 
         /*
          * Efecto visual al pasar el mouse
@@ -1049,13 +1019,11 @@ function mostrarResultadosDocentes(resultados) {
             }
         );
 
-
         resultadosDocentes.appendChild(
             elemento
         );
 
     });
-
 
     /*
      * Mostrar lista
@@ -1292,14 +1260,12 @@ function seleccionarDocente(docente) {
     buscarDocente.value =
         `${docente.apellidos} ${docente.nombres}`;
 
-
     /*
      * Cargar cargo
      */
 
     const campoCargo =
         document.getElementById('cargo');
-
 
     if (campoCargo) {
 
@@ -1316,8 +1282,6 @@ actualizarBloqueoParte1();
 const horaInicio = document.getElementById('hora_inicio_texto');
 if (!esEdicion && horaInicio) setTimeout(function () { horaInicio.focus(); }, 50);
 
-
-
     /*
      * Ocultar resultados
      */
@@ -1327,7 +1291,6 @@ if (!esEdicion && horaInicio) setTimeout(function () { horaInicio.focus(); }, 50
 
     resultadosDocentes.style.display =
         'none';
-
 
     /*
      * Reiniciar selección
@@ -1342,8 +1305,6 @@ if (!esEdicion && horaInicio) setTimeout(function () { horaInicio.focus(); }, 50
         actualizarEstadoBuscadorEquipos();
     }
 }
-
-
 
 /*
  * =========================================================
@@ -1392,9 +1353,7 @@ buscarDocente.addEventListener(
                 .trim()
                 .toLowerCase();
 
-
         let resultados;
-
 
         /*
          * Campo vacío:
@@ -1421,7 +1380,6 @@ buscarDocente.addEventListener(
                             `${docente.apellidos} ${docente.nombres}`
                                 .toLowerCase();
 
-
                         return nombreCompleto.includes(
                             texto
                         );
@@ -1431,14 +1389,12 @@ buscarDocente.addEventListener(
 
         }
 
-
         mostrarResultadosDocentes(
             resultados
         );
 
     }
 );
-
 
 /*
  * =========================================================
@@ -1455,7 +1411,6 @@ buscarDocente.addEventListener(
                 '.list-group-item-action'
             );
 
-
         /*
          * No hacer nada si
          * no existen opciones.
@@ -1467,7 +1422,6 @@ buscarDocente.addEventListener(
 
         }
 
-
         /*
          * -------------------------------------------------
          * FLECHA ABAJO
@@ -1478,9 +1432,7 @@ buscarDocente.addEventListener(
 
             event.preventDefault();
 
-
             indiceDocenteSeleccionado++;
-
 
             if (
                 indiceDocenteSeleccionado >=
@@ -1492,11 +1444,9 @@ buscarDocente.addEventListener(
 
             }
 
-
             actualizarOpcionSeleccionada();
 
         }
-
 
         /*
          * -------------------------------------------------
@@ -1508,9 +1458,7 @@ buscarDocente.addEventListener(
 
             event.preventDefault();
 
-
             indiceDocenteSeleccionado--;
-
 
             if (
                 indiceDocenteSeleccionado < 0
@@ -1521,11 +1469,9 @@ buscarDocente.addEventListener(
 
             }
 
-
             actualizarOpcionSeleccionada();
 
         }
-
 
         /*
          * -------------------------------------------------
@@ -1540,12 +1486,10 @@ buscarDocente.addEventListener(
 
             event.preventDefault();
 
-
             const docente =
                 docentesFiltrados[
                     indiceDocenteSeleccionado
                 ];
-
 
             if (docente) {
 
@@ -1559,7 +1503,6 @@ buscarDocente.addEventListener(
 
     }
 );
-
 
 /*
  * =========================================================
@@ -1580,7 +1523,6 @@ function actualizarOpcionSeleccionada() {
             '.list-group-item-action'
         );
 
-
     opciones.forEach(
         function (opcion, indice) {
 
@@ -1591,7 +1533,6 @@ function actualizarOpcionSeleccionada() {
 
                 opcion.style.backgroundColor =
                     '#f0f0f0';
-
 
                 opcion.scrollIntoView({
                     block: 'nearest'
@@ -1608,7 +1549,6 @@ function actualizarOpcionSeleccionada() {
     );
 
 }
-
 
 /*
  * =========================================================
@@ -1635,7 +1575,6 @@ document.addEventListener(
             resultadosDocentes.style.display =
                 'none';
 
-
             indiceDocenteSeleccionado =
                 -1;
 
@@ -1648,7 +1587,6 @@ document.addEventListener(
  * BOTÓN HOY
  * =========================================================
  */
-
 
 const fecha = document.getElementById('fecha');
 const fechaFin = document.getElementById('fecha_fin');
@@ -1717,7 +1655,6 @@ if (fechaFin) {
     fechaFin.addEventListener('change', cambioFechaFinal);
 }
 
-
 // BOTÓN HOY
 if (btnHoy) {
     btnHoy.addEventListener('click', function () {
@@ -1738,7 +1675,6 @@ if (fecha && fechaFin) {
     fechaFin.min = fecha.value || '';
 }
 
-
 // =========================================================
 // MÁSCARA Y VALIDACIÓN DE HORARIOS
 // =========================================================
@@ -1748,7 +1684,6 @@ const horaInicioReal = document.getElementById('hora_inicio');
 
 const horaFinTexto = document.getElementById('hora_fin_texto');
 const horaFinReal = document.getElementById('hora_fin');
-
 
 // ---------------------------------------------------------
 // CONVERTIR HORA 24H A FORMATO 12H
@@ -1771,7 +1706,6 @@ function convertirHora12(horas, minutos) {
         periodo
     );
 }
-
 
 // ---------------------------------------------------------
 // CONVERTIR HORA 12H A 24H
@@ -1799,7 +1733,6 @@ function convertirA24(horas, minutos, periodo) {
         String(minutos).padStart(2, '0')
     );
 }
-
 
     function procesarHora(campoTexto, campoReal, obligatorio, normalizarTexto = true) {
 
@@ -1903,7 +1836,6 @@ function convertirA24(horas, minutos, periodo) {
         }
     }
 
-
 // =========================================================
 // CONTROL DE ESCRITURA DE HORA
 // =========================================================
@@ -1924,7 +1856,6 @@ function controlarEntradaHora(campoTexto) {
             event.inputType === 'deleteContentBackward' ||
             event.inputType === 'deleteContentForward' ||
             event.inputType === 'deleteByCut';
-
 
         // -------------------------------------------------
         // SI ESTÁ BORRANDO
@@ -1959,7 +1890,6 @@ function controlarEntradaHora(campoTexto) {
             return;
         }
 
-
         // -------------------------------------------------
         // ESCRITURA NORMAL
         // -------------------------------------------------
@@ -1968,7 +1898,6 @@ function controlarEntradaHora(campoTexto) {
             /[^0-9:AMP ]/g,
             ''
         );
-
 
         // -------------------------------------------------
         // NO PERMITIR MÁS DE 4 NÚMEROS
@@ -1979,7 +1908,6 @@ function controlarEntradaHora(campoTexto) {
 
         numeros =
             numeros.substring(0, 4);
-
 
         // -------------------------------------------------
         // DETECTAR AM / PM
@@ -1992,7 +1920,6 @@ function controlarEntradaHora(campoTexto) {
         } else if (valor.includes('AM')) {
             periodo = 'AM';
         }
-
 
         // -------------------------------------------------
         // DETECTAR SI YA EXISTE :
@@ -2027,7 +1954,6 @@ function controlarEntradaHora(campoTexto) {
             this.value = numeros;
         }
 
-
         // -------------------------------------------------
         // LIMPIAR AM / PM MIENTRAS SE ESCRIBE
         // -------------------------------------------------
@@ -2040,7 +1966,6 @@ function controlarEntradaHora(campoTexto) {
                     .replace(/PM/g, '')
                     .trim();
         }
-
 
         // -------------------------------------------------
         // LIMPIAR CAMPO OCULTO
@@ -2063,7 +1988,6 @@ function controlarEntradaHora(campoTexto) {
         this.setCustomValidity('');
     });
 
-
     // =====================================================
     // AL SALIR DEL CAMPO
     // =====================================================
@@ -2073,11 +1997,9 @@ function controlarEntradaHora(campoTexto) {
         let valor =
             this.value.trim();
 
-
         if (valor === '') {
             return;
         }
-
 
         // -------------------------------------------------
         // HORA ESCRITA SIN MINUTOS
@@ -2099,7 +2021,6 @@ function controlarEntradaHora(campoTexto) {
         const tieneDosPuntos =
             valor.includes(':');
 
-
         if (
             numeros.length >= 1 &&
             numeros.length <= 2 &&
@@ -2108,7 +2029,6 @@ function controlarEntradaHora(campoTexto) {
 
             const hora =
                 parseInt(numeros, 10);
-
 
             // ---------------------------------------------
             // HORARIO AM
@@ -2121,7 +2041,6 @@ function controlarEntradaHora(campoTexto) {
                     ':00 AM';
             }
 
-
             // ---------------------------------------------
             // 12 DEL MEDIODÍA
             // ---------------------------------------------
@@ -2131,7 +2050,6 @@ function controlarEntradaHora(campoTexto) {
                 this.value =
                     '12:00 PM';
             }
-
 
             // ---------------------------------------------
             // HORARIO PM
@@ -2144,7 +2062,6 @@ function controlarEntradaHora(campoTexto) {
                     ':00 PM';
             }
         }
-
 
         // -------------------------------------------------
         // PROCESAMIENTO NORMAL
@@ -2166,7 +2083,6 @@ function controlarEntradaHora(campoTexto) {
                 false
             );
         }
-
 
         validarHorasEntreSi();
     });
@@ -2271,7 +2187,6 @@ function controlarEntradaHora(campoTexto) {
         });
     }
 
-
     function validarHorasEntreSi() {
         const fechaInicioCampo = document.getElementById('fecha');
         const fechaFinCampo = document.getElementById('fecha_fin');
@@ -2366,9 +2281,6 @@ function controlarEntradaHora(campoTexto) {
         }
     }
 
-
-
-
 // =========================================================
 // BLOQUEAR ENVÍO DEL FORMULARIO SI LAS HORAS SON INCORRECTAS
 // =========================================================
@@ -2396,7 +2308,7 @@ if (formularioPrestamo) {
             const el = document.getElementById(id);
             if (el) el.disabled = false;
         });
-    
+
         limpiarErroresCampos();
 
         const docenteCampo = document.getElementById('docente_id');
@@ -2469,7 +2381,6 @@ if (formularioPrestamo) {
             cajaEquipos.textContent = '';
         }
 
-
         if (horaFinTexto && horaFinTexto.value.trim() !== '') {
 
             procesarHora(
@@ -2479,13 +2390,11 @@ if (formularioPrestamo) {
             );
         }
 
-
         // ---------------------------------------------
         // VALIDAR HORA INICIO VS HORA FINAL
         // ---------------------------------------------
 
         validarHorasEntreSi();
-
 
         // ---------------------------------------------
         // BLOQUEAR SI EXISTE ALGÚN ERROR EN LAS HORAS
@@ -2520,7 +2429,6 @@ if (formularioPrestamo) {
 
             return;
         }
-
 
         // ---------------------------------------------
         // VALIDACIÓN GENERAL DEL FORMULARIO
@@ -2599,7 +2507,6 @@ localStorage.setItem('prestamos_filtros_estado_nuevo_prestamo', '1');
     return true;
 }
 
-
     /* ========================================================= */
     /* BUSCAR EQUIPOS */
     /* ========================================================= */
@@ -2609,12 +2516,10 @@ localStorage.setItem('prestamos_filtros_estado_nuevo_prestamo', '1');
         buscarEquipos
     );
 
-
     tipoEquipo.addEventListener(
         'change',
         buscarEquipos
     );
-
 
     function buscarEquipos() {
 
@@ -2623,7 +2528,6 @@ localStorage.setItem('prestamos_filtros_estado_nuevo_prestamo', '1');
 
         const tipoId =
             tipoEquipo.value;
-
 
         if (
             buscar === '' &&
@@ -2644,7 +2548,6 @@ localStorage.setItem('prestamos_filtros_estado_nuevo_prestamo', '1');
 
         }
 
-
         resultados.style.display = 'block';
 
         resultados.innerHTML = `
@@ -2659,11 +2562,10 @@ localStorage.setItem('prestamos_filtros_estado_nuevo_prestamo', '1');
                 <div class="mt-2 text-muted">
                     Buscando equipos...
                 </div>
-                
+
             </div>
 
         `;
-
 
         const parametros =
             new URLSearchParams();
@@ -2687,7 +2589,6 @@ localStorage.setItem('prestamos_filtros_estado_nuevo_prestamo', '1');
 
         }
 
-
         if (tipoId !== '') {
 
             parametros.append(
@@ -2696,7 +2597,6 @@ localStorage.setItem('prestamos_filtros_estado_nuevo_prestamo', '1');
             );
 
         }
-
 
         fetch(
             `{{ route('prestamos.buscarEquipos') }}?${parametros.toString()}`
@@ -2738,8 +2638,6 @@ localStorage.setItem('prestamos_filtros_estado_nuevo_prestamo', '1');
 
     }
 
-
-
     /* ========================================================= */
     /* MOSTRAR RESULTADOS */
     /* ========================================================= */
@@ -2760,13 +2658,11 @@ localStorage.setItem('prestamos_filtros_estado_nuevo_prestamo', '1');
 
         }
 
-
         let html = `
 
             <div class="list-group">
 
         `;
-
 
         equipos.forEach(equipo => {
 
@@ -2774,7 +2670,6 @@ localStorage.setItem('prestamos_filtros_estado_nuevo_prestamo', '1');
                 equiposSeleccionados.has(
                     String(equipo.id)
                 );
-
 
             html += `
 
@@ -2847,14 +2742,11 @@ localStorage.setItem('prestamos_filtros_estado_nuevo_prestamo', '1');
 
         });
 
-
         html += `
             </div>
         `;
 
-
         resultados.innerHTML = html;
-
 
         document
     .querySelectorAll('.equipo-resultado:not(.disabled)')
@@ -2956,7 +2848,6 @@ function validarAccesoriosEquipo(equipo) {
         if (equiposSeleccionados.has(equipoId)) {
             return;
         }
-
 
         /*
          * Registrar equipo seleccionado.
@@ -3142,12 +3033,10 @@ function mostrarCamposBusqueda() {
         return;
     }
 
-
     campo.addEventListener(
         'input',
         actualizarEstadoBuscadorEquipos
     );
-
 
     campo.addEventListener(
         'change',
@@ -3155,13 +3044,11 @@ function mostrarCamposBusqueda() {
     );
 });
 
-
 /*
  * Estado inicial
  */
 
 actualizarEstadoBuscadorEquipos();
-
 
     /* ========================================================= */
     /* MOSTRAR EQUIPO SELECCIONADO */
@@ -3193,7 +3080,6 @@ actualizarEstadoBuscadorEquipos();
             document.querySelectorAll(
                 '.equipo-seleccionado'
             ).length;
-
 
         /* =========================================================
            ACCESORIOS DEL EQUIPO
@@ -3410,7 +3296,6 @@ actualizarEstadoBuscadorEquipos();
             </button>
         `;
 
-
         /* =========================================================
            TARJETA DEL EQUIPO
         ========================================================= */
@@ -3488,7 +3373,6 @@ actualizarEstadoBuscadorEquipos();
         }).join('')
         : '<div class="text-muted small">Sin accesorios</div>';
 
-
         const equipoHtml = `
             <div
                 class="card mb-4 equipo-seleccionado"
@@ -3565,7 +3449,6 @@ actualizarEstadoBuscadorEquipos();
 
                         <div class="row g-3">
 
-
                             <div class="col-md-5 border-end">
 
                                 <div class="mb-3">
@@ -3593,7 +3476,6 @@ actualizarEstadoBuscadorEquipos();
 
                             </div>
 
-
                             <div class="col-md-7">
                                 ${accesoriosHtml}
                             </div>
@@ -3606,7 +3488,6 @@ actualizarEstadoBuscadorEquipos();
 
             </div>
         `;
-
 
         /* =========================================================
            INSERTAR EQUIPO
@@ -3682,7 +3563,6 @@ actualizarEstadoBuscadorEquipos();
         actualizarEventosVerMasMenos();
         actualizarEstadoBuscadorEquipos();
     }
-
 
     /* =========================================================
        ACTUALIZAR DISTINTIVO DE ESTADO DEL EQUIPO
@@ -3966,7 +3846,6 @@ actualizarEstadoBuscadorEquipos();
 
     }
 
-
     /* =========================================================
        RENUMERAR ACCESORIOS DE UN EQUIPO
     ========================================================= */
@@ -4021,7 +3900,6 @@ actualizarEstadoBuscadorEquipos();
 
         actualizarResumenAccesorios(tarjetaEquipo);
     }
-
 
     /* =========================================================
        AGREGAR ACCESORIO ORIGINAL O ALTERNATIVO
@@ -4209,7 +4087,6 @@ actualizarEstadoBuscadorEquipos();
         );
     }
 
-
     /* =========================================================
        AGREGAR ACCESORIOS ORIGINALES
     ========================================================= */
@@ -4251,7 +4128,6 @@ actualizarEstadoBuscadorEquipos();
         }
 
     });
-
 
     /* =========================================================
        QUITAR ACCESORIOS SELECCIONADOS
@@ -4519,7 +4395,6 @@ actualizarEstadoBuscadorEquipos();
 
     });
 
-
     function actualizarEventosVerMasMenos() {
         document.querySelectorAll('.equipo-seleccionado').forEach(function (card) {
             const btnMas = card.querySelector('.btn-ver-mas');
@@ -4576,7 +4451,6 @@ actualizarEstadoBuscadorEquipos();
             }
         });
     }
-
 
     /* ========================================================= */
     /* QUITAR EQUIPO */
@@ -4635,8 +4509,6 @@ actualizarEstadoBuscadorEquipos();
 
     }
 
-
-
     /* ========================================================= */
     /* RENUMERAR EQUIPOS */
     /* ========================================================= */
@@ -4648,7 +4520,6 @@ actualizarEstadoBuscadorEquipos();
                 '.equipo-seleccionado'
             );
 
-
         equipos.forEach(
             (equipo, indice) => {
 
@@ -4656,8 +4527,6 @@ actualizarEstadoBuscadorEquipos();
                     equipo.querySelector(
                         '.titulo-equipo'
                     );
-
-
 
                 if (titulo) {
 
@@ -4672,8 +4541,6 @@ actualizarEstadoBuscadorEquipos();
 
                 }
 
-
-
                 equipo
                     .querySelectorAll('[name]')
                     .forEach(campo => {
@@ -4683,13 +4550,11 @@ actualizarEstadoBuscadorEquipos();
                                 'name'
                             );
 
-
                         const nombreNuevo =
                             nombreActual.replace(
                                 /^equipos\[\d+\]/,
                                 `equipos[${indice}]`
                             );
-
 
                         campo.setAttribute(
                             'name',
@@ -4704,8 +4569,6 @@ actualizarEstadoBuscadorEquipos();
         );
 
     }
-
-
 
     /* ========================================================= */
     /* CARGAR EQUIPOS EXISTENTES EN EDICIÓN */
@@ -4746,7 +4609,6 @@ if (
     ocultarCamposBusqueda();
 }
 
-
     const erroresServidor = @json($errors->toArray());
     const mapaCampos = {
         docente_id: 'buscar_docente',
@@ -4777,7 +4639,7 @@ if (
             mostrarErrorCampo(campo, mensaje);
         }
     }
-    
+
 });
 </script>
 <style>
@@ -4802,5 +4664,4 @@ if (
     .seccion-bloqueada {
         opacity: 0.55;
         pointer-events: none;
-    }
-</style>
+    }</style>

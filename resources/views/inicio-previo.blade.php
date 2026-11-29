@@ -11,7 +11,7 @@
     min-height: 100vh;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     background:
-      radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.24), transparent 42%),
+      radial-gradient(circle at 12% 18%, rgba(43, 84, 196, 0.24), transparent 42%),
       radial-gradient(circle at 88% 82%, rgba(37, 99, 235, 0.22), transparent 45%),
       #070d19;
     color: #f8fafc;
@@ -30,7 +30,7 @@
     box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65);
   }
   .top {
-    background: linear-gradient(125deg, #065f46 0%, #047857 52%, #0f172a 100%);
+    background: linear-gradient(125deg, #1B3A8A 0%, #1B3A8A 52%, #0f172a 100%);
     padding: 2.2rem 2.4rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   }
@@ -39,8 +39,8 @@
     padding: 0.3rem 0.8rem;
     border-radius: 999px;
     background: rgba(15, 23, 42, 0.55);
-    border: 1px solid rgba(167, 243, 208, 0.35);
-    color: #a7f3d0;
+    border: 1px solid rgba(43, 84, 196, 0.35);
+    color: #C3D2F3;
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.06em;
@@ -79,7 +79,7 @@
     margin: 0 0 0.4rem;
     font-size: 1rem;
     font-weight: 700;
-    color: #34d399;
+    color: #4A6FD0;
   }
   .card-item p {
     margin: 0;
@@ -101,8 +101,8 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.85rem 1.6rem;
-    background: #10b981;
-    color: #052e22;
+    background: #2B54C4;
+    color: #14275F;
     font-weight: 800;
     font-size: 0.96rem;
     text-decoration: none;
@@ -110,7 +110,7 @@
     transition: background 0.15s ease, transform 0.15s ease;
   }
   .btn-go:hover {
-    background: #34d399;
+    background: #4A6FD0;
     transform: translateY(-1px);
   }
   .sublink {
@@ -119,8 +119,7 @@
     font-size: 0.9rem;
     font-weight: 600;
   }
-  .sublink:hover { color: #ffffff; }
-</style></head>
+  .sublink:hover { color: #ffffff; }</style></head>
 <body>
   <div class="wrap">
     <div class="top">
