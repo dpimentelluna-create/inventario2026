@@ -14,6 +14,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\EquipoRequest;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Maatwebsite\Excel\Facades\Excel;
@@ -137,6 +139,19 @@ class EquipoController extends Controller
      */
     public function store(EquipoRequest $request): RedirectResponse
     {
+        // #ACCESORIO_EXISTENTE — CONCURRENCIA
+        // Todo el registro es atómico: si un accesorio existente ya no está
+        // disponible, no se crea el equipo ni nada de lo demás.
+        $idsExistentes = $this->idsAccesoriosExistentes($request);
+
+        DB::beginTransaction();
+
+        try {
+
+        // Bloquea los accesorios seleccionados (orden por ID) y revalida su
+        // disponibilidad antes de cualquier escritura.
+        $this->bloquearYValidarAccesoriosExistentes($idsExistentes, null);
+
         $tipoEquipoId = $request->tipo_equipo_id;
 
         if ($request->filled('nuevo_tipo_equipo')) {
@@ -220,6 +235,15 @@ class EquipoController extends Controller
                     'observaciones' => $accesorio['observaciones'] ?? null,
                 ]);
             }
+        }
+
+        // 4.1 ASOCIAR ACCESORIOS EXISTENTES SELECCIONADOS (#ACCESORIO_EXISTENTE)
+        $this->asociarAccesoriosExistentes($equipo, $idsExistentes);
+
+            DB::commit();
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            throw $e;
         }
 
         // 5. REGISTRAR AUDITORÍA
@@ -375,6 +399,19 @@ class EquipoController extends Controller
             'fecha_registro' => $equipo->fecha_registro,
         ];
 
+        // #ACCESORIO_EXISTENTE — CONCURRENCIA
+        // La actualización completa es atómica: si un accesorio existente ya
+        // no está disponible, no se guarda ningún cambio.
+        $idsExistentes = $this->idsAccesoriosExistentes($request);
+
+        DB::beginTransaction();
+
+        try {
+
+        // Bloquea los accesorios seleccionados (orden por ID) y revalida su
+        // disponibilidad antes de cualquier escritura.
+        $this->bloquearYValidarAccesoriosExistentes($idsExistentes, $equipo->id);
+
         $tipoEquipoId = $request->tipo_equipo_id;
 
         if ($request->filled('nuevo_tipo_equipo')) {
@@ -510,18 +547,29 @@ class EquipoController extends Controller
         }
 
         // ==========================================
-        // ELIMINAR LOS ACCESORIOS QUITADOS
+        // RETIRAR LOS ACCESORIOS QUITADOS (#ACCESORIO_EXISTENTE)
         // ==========================================
+        // Antes se eliminaban con delete(). Ahora solo se desvinculan del
+        // equipo: el registro del accesorio permanece en el inventario y
+        // conserva su historial de préstamos y bajas.
 
-        if (!empty($idsConservados)) {
+        $idsMantener = array_values(array_unique(array_merge($idsConservados, $idsExistentes)));
 
-            $equipo->accesoriosEquipos()
-                ->whereNotIn('id', $idsConservados)
-                ->delete();
-        } else {
+        $equipo->accesoriosEquipos()
+            ->when(!empty($idsMantener), fn ($q) => $q->whereNotIn('id', $idsMantener))
+            ->update([
+                'equipo_id' => null,
+                // Queda ubicado donde estaba el equipo.
+                'ubicacion_id' => $equipo->ubicacion_id,
+            ]);
 
-            // No quedan accesorios
-            $equipo->accesoriosEquipos()->delete();
+        // ASOCIAR ACCESORIOS EXISTENTES SELECCIONADOS
+        $this->asociarAccesoriosExistentes($equipo, $idsExistentes);
+
+            DB::commit();
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            throw $e;
         }
 
         // Registrar auditoría de actualización
@@ -631,6 +679,126 @@ class EquipoController extends Controller
             ->exists();
 
         return response()->json(['existe' => $existe]);
+    }
+
+    /**
+     * #ACCESORIO_EXISTENTE
+     * IDs de accesorios existentes enviados desde la Parte 3 del formulario.
+     */
+    private function idsAccesoriosExistentes(Request $request): array
+    {
+        return collect($request->input('accesorios_existentes', []))
+            ->filter(fn ($id) => ctype_digit((string) $id))
+            ->map(fn ($id) => (int) $id)
+            ->unique()
+            ->values()
+            ->all();
+    }
+
+    /**
+     * #ACCESORIO_EXISTENTE — CONCURRENCIA
+     * Debe llamarse dentro de una transacción. Bloquea con lockForUpdate()
+     * las filas de los accesorios seleccionados, en orden ascendente de ID
+     * (el mismo orden que usan los módulos de préstamos y bajas), y vuelve a
+     * comprobar su disponibilidad con los datos ya confirmados:
+     * - que exista;
+     * - que no esté asociado a otro equipo (si ya es de este equipo, se conserva);
+     * - que no esté dado de baja (baja VIGENTE);
+     * - que no tenga un préstamo ACTIVO.
+     * Si alguno falla, lanza ValidationException y la transacción se revierte
+     * completa (no hay asociaciones parciales).
+     */
+    private function bloquearYValidarAccesoriosExistentes(array $ids, ?int $equipoId): void
+    {
+        $ids = collect($ids)->map(fn ($id) => (int) $id)->unique()->sort()->values();
+
+        if ($ids->isEmpty()) {
+            return;
+        }
+
+        $accesorios = AccesoriosEquipo::query()
+            ->whereIn('id', $ids)
+            ->orderBy('id')
+            ->lockForUpdate()
+            ->get(['id', 'equipo_id', 'tipo', 'marca', 'modelo', 'num_serie'])
+            ->keyBy('id');
+
+        $errores = [];
+
+        foreach ($ids as $id) {
+            $accesorio = $accesorios->get($id);
+
+            if (!$accesorio) {
+                $errores[] = "El accesorio ID $id ya no existe en el inventario.";
+                continue;
+            }
+
+            // Ya pertenece a este mismo equipo: se conserva.
+            if ($equipoId !== null && (int) $accesorio->equipo_id === $equipoId) {
+                continue;
+            }
+
+            $nombre = 'ID ' . $accesorio->id
+                . ($accesorio->num_serie ? ' (' . $accesorio->num_serie . ')' : '');
+
+            if ($accesorio->equipo_id !== null) {
+                $errores[] = "El accesorio $nombre acaba de ser asociado a otro equipo. Actualice la selección e inténtelo nuevamente.";
+                continue;
+            }
+
+            $deBaja = DB::table('baja_equipo_accesorios')
+                ->join('bajas_equipos', 'bajas_equipos.id', '=', 'baja_equipo_accesorios.baja_equipo_id')
+                ->where('baja_equipo_accesorios.accesorio_equipo_id', $accesorio->id)
+                ->where('bajas_equipos.estado', 'VIGENTE')
+                ->exists();
+
+            if ($deBaja) {
+                $errores[] = "El accesorio $nombre está dado de baja y no puede asociarse.";
+                continue;
+            }
+
+            $prestamoActivo = \App\Models\PrestamoAccesorio::query()
+                ->where('accesorio_equipo_id', $accesorio->id)
+                ->whereHas('prestamoEquipo.prestamo', fn ($q) => $q->where('estado', 'ACTIVO'))
+                ->exists();
+
+            if ($prestamoActivo) {
+                $errores[] = "El accesorio $nombre tiene un préstamo activo y no puede asociarse.";
+            }
+        }
+
+        if (!empty($errores)) {
+            throw ValidationException::withMessages([
+                'accesorios_existentes' => $errores,
+            ]);
+        }
+    }
+
+    /**
+     * #ACCESORIO_EXISTENTE
+     * Asocia accesorios existentes al equipo. Solo cambia la relación
+     * (equipo_id); como en el módulo de accesorios, un accesorio con equipo
+     * usa la ubicación del equipo (ubicacion_id = null).
+     * Se ejecuta después de bloquearYValidarAccesoriosExistentes(), dentro de
+     * la misma transacción, por lo que las filas siguen bloqueadas y su
+     * disponibilidad ya fue comprobada.
+     */
+    private function asociarAccesoriosExistentes(Equipo $equipo, array $ids): void
+    {
+        if (empty($ids)) {
+            return;
+        }
+
+        AccesoriosEquipo::query()
+            ->whereIn('id', $ids)
+            ->where(function ($q) use ($equipo) {
+                $q->whereNull('equipo_id')
+                    ->orWhere('equipo_id', $equipo->id);
+            })
+            ->update([
+                'equipo_id' => $equipo->id,
+                'ubicacion_id' => null,
+            ]);
     }
 
     public function verificarSerieAccesorio(Request $request)

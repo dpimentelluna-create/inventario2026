@@ -88,7 +88,92 @@ class EquipoRequest extends FormRequest
             'accesorios.*.num_serie' => ['nullable', 'string', 'max:100', 'required_with:accesorios.*.tipo'],
             'accesorios.*.estado' => ['nullable', Rule::in(['BUENO', 'REGULAR', 'MALOGRADO']), 'required_with:accesorios.*.tipo'],
             'accesorios.*.observaciones' => ['nullable', 'string'],
+
+            // Accesorios existentes seleccionados desde el inventario (#ACCESORIO_EXISTENTE)
+            'accesorios_existentes' => ['nullable', 'array'],
+            'accesorios_existentes.*' => ['integer', 'distinct', 'exists:accesorios_equipo,id'],
         ];
+    }
+
+    /**
+     * #ACCESORIO_EXISTENTE
+     * Valida que cada accesorio existente seleccionado esté disponible:
+     * - sin asociación a otro equipo,
+     * - no dado de baja (baja VIGENTE o equipo DE_BAJA),
+     * - sin préstamo ACTIVO.
+     * Los accesorios que ya pertenecen a este mismo equipo se aceptan sin más.
+     */
+    private function validarAccesoriosExistentes($validator): void
+    {
+        $ids = collect($this->input('accesorios_existentes', []))
+            ->filter(fn ($id) => ctype_digit((string) $id))
+            ->map(fn ($id) => (int) $id)
+            ->unique()
+            ->values();
+
+        if ($ids->isEmpty()) {
+            return;
+        }
+
+        $equipoRuta = $this->route('equipo');
+        $equipoId = $equipoRuta instanceof \App\Models\Equipo
+            ? $equipoRuta->id
+            : ($equipoRuta !== null ? (int) $equipoRuta : null);
+
+        $accesorios = \App\Models\AccesoriosEquipo::with('equipo:id,situacion_administrativa')
+            ->whereIn('id', $ids)
+            ->get()
+            ->keyBy('id');
+
+        foreach ($ids as $posicion => $id) {
+            $accesorio = $accesorios->get($id);
+
+            if (!$accesorio) {
+                continue; // La regla "exists" ya informa este caso.
+            }
+
+            // Ya pertenece a este mismo equipo: se conserva la relación actual.
+            if ($equipoId !== null && (int) $accesorio->equipo_id === $equipoId) {
+                continue;
+            }
+
+            $nombre = 'ID ' . $accesorio->id
+                . ($accesorio->num_serie ? ' (' . $accesorio->num_serie . ')' : '');
+
+            if ($accesorio->equipo_id !== null) {
+                $validator->errors()->add(
+                    "accesorios_existentes.$posicion",
+                    "El accesorio $nombre ya está asociado a otro equipo."
+                );
+                continue;
+            }
+
+            $deBaja = \Illuminate\Support\Facades\DB::table('baja_equipo_accesorios')
+                ->join('bajas_equipos', 'bajas_equipos.id', '=', 'baja_equipo_accesorios.baja_equipo_id')
+                ->where('baja_equipo_accesorios.accesorio_equipo_id', $accesorio->id)
+                ->where('bajas_equipos.estado', 'VIGENTE')
+                ->exists();
+
+            if ($deBaja) {
+                $validator->errors()->add(
+                    "accesorios_existentes.$posicion",
+                    "El accesorio $nombre está dado de baja y no puede asociarse."
+                );
+                continue;
+            }
+
+            $prestamoActivo = \App\Models\PrestamoAccesorio::query()
+                ->where('accesorio_equipo_id', $accesorio->id)
+                ->whereHas('prestamoEquipo.prestamo', fn ($q) => $q->where('estado', 'ACTIVO'))
+                ->exists();
+
+            if ($prestamoActivo) {
+                $validator->errors()->add(
+                    "accesorios_existentes.$posicion",
+                    "El accesorio $nombre tiene un préstamo activo y no puede asociarse."
+                );
+            }
+        }
     }
 
     public function withValidator($validator): void
@@ -133,6 +218,9 @@ class EquipoRequest extends FormRequest
                     $validator->errors()->add("accesorios.$i.tipo_personalizado", 'Especifique el tipo de accesorio.');
                 }
             }
+
+            // #ACCESORIO_EXISTENTE
+            $this->validarAccesoriosExistentes($validator);
         });
     }
 
@@ -151,6 +239,8 @@ class EquipoRequest extends FormRequest
             'accesorios.*.num_serie.required_with' => 'El número de serie del accesorio es obligatorio.',
             'accesorios.*.estado.required_with' => 'El estado del accesorio es obligatorio.',
             'accesorios.*.tipo_personalizado.required_if' => 'Especifique el tipo de accesorio.',
+            'accesorios_existentes.*.exists' => 'Uno de los accesorios seleccionados ya no existe en el inventario.',
+            'accesorios_existentes.*.distinct' => 'Un accesorio existente fue seleccionado más de una vez.',
         ];
     }
 

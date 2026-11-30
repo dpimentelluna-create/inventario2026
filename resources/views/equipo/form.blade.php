@@ -757,8 +757,14 @@
 
             </div>
 
+            {{-- ================================================= --}}
+            {{-- ACCESORIOS EXISTENTES SELECCIONADOS DEL INVENTARIO (#ACCESORIO_EXISTENTE) --}}
+            {{-- Cada fila envía accesorios_existentes[] con el ID real. --}}
+            {{-- ================================================= --}}
+            <div id="accesorios-existentes-container"></div>
+
             {{-- BOTÓN AGREGAR --}}
-            <div class="text-center mt-3">
+            <div class="text-center mt-3 d-flex justify-content-center flex-wrap gap-2">
 
                 <button
                     type="button"
@@ -767,6 +773,16 @@
                 >
                     <i class="bi bi-plus-circle"></i>
                     AGREGAR ACCESORIO
+                </button>
+
+                {{-- #ACCESORIO_EXISTENTE --}}
+                <button
+                    type="button"
+                    id="agregar-accesorio-existente"
+                    class="btn btn-outline-primary"
+                >
+                    <i class="bi bi-search"></i>
+                    + AGREGAR ACCESORIO EXISTENTE
                 </button>
 
             </div>
@@ -1467,7 +1483,9 @@
 
         function actualizarMensaje() {
             if (!mensajeVacio || !container) return;
-            mensajeVacio.style.display = container.querySelector('.accesorio-item') ? 'none' : 'block';
+            // #ACCESORIO_EXISTENTE: también cuentan los accesorios existentes seleccionados.
+            const hayExistentes = !!document.querySelector('#accesorios-existentes-container .accesorio-existente-item');
+            mensajeVacio.style.display = (container.querySelector('.accesorio-item') || hayExistentes) ? 'none' : 'block';
         }
 
         function actualizarTipoPersonalizado(accesorio) {
@@ -1955,6 +1973,329 @@ if (serieCampo) {
 
         mostrarEspecificaciones();
 
+    });
+</script>
+
+{{-- ===================================================== --}}
+{{-- #ACCESORIO_EXISTENTE — MODAL DE BÚSQUEDA Y SELECCIÓN   --}}
+{{-- ===================================================== --}}
+@php
+    // Restaurar la selección si el formulario volvió con errores de validación.
+    $idsExistentesOld = collect(old('accesorios_existentes', []))
+        ->filter(fn ($id) => ctype_digit((string) $id))
+        ->map(fn ($id) => (int) $id)
+        ->unique()
+        ->values();
+
+    $accesoriosExistentesOld = $idsExistentesOld->isEmpty()
+        ? collect()
+        : \App\Models\AccesoriosEquipo::whereIn('id', $idsExistentesOld)
+            ->get(['id', 'equipo_id', 'tipo', 'marca', 'modelo', 'num_serie', 'estado']);
+@endphp
+
+<div class="modal fade" id="modalAccesorioExistente" tabindex="-1"
+    aria-labelledby="modalAccesorioExistenteLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header encabezado-verde">
+                <h5 class="modal-title" id="modalAccesorioExistenteLabel">
+                    <i class="bi bi-search"></i>
+                    AGREGAR ACCESORIO EXISTENTE
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <label for="buscar_accesorio_existente" class="form-label">BUSCAR ACCESORIO</label>
+                <input type="text" id="buscar_accesorio_existente" class="form-control campo-mayusculas"
+                    placeholder="ID, TIPO, MARCA, MODELO O N.º DE SERIE" autocomplete="off">
+                <div class="form-text">
+                    Solo se muestran accesorios disponibles: sin equipo asignado, sin préstamo activo y no dados de baja.
+                </div>
+
+                <div id="resultados_accesorio_existente" class="mt-3">
+                    <div class="text-muted small text-center py-3">
+                        <i class="bi bi-info-circle"></i>
+                        ESCRIBA PARA BUSCAR EN EL INVENTARIO DE ACCESORIOS.
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i>
+                    CANCELAR
+                </button>
+                <button type="button" id="confirmar_accesorio_existente" class="btn btn-primary" disabled>
+                    <i class="bi bi-check2-circle"></i>
+                    AGREGAR SELECCIONADO
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const modalEl = document.getElementById('modalAccesorioExistente');
+        const botonAbrir = document.getElementById('agregar-accesorio-existente');
+        const botonAgregarNuevo = document.getElementById('agregar-accesorio');
+        const contenedorExistentes = document.getElementById('accesorios-existentes-container');
+        const contenedorNuevos = document.getElementById('accesorios-container');
+        const mensajeVacio = document.getElementById('sin-accesorios');
+        const inputBuscar = document.getElementById('buscar_accesorio_existente');
+        const resultados = document.getElementById('resultados_accesorio_existente');
+        const botonConfirmar = document.getElementById('confirmar_accesorio_existente');
+
+        if (!modalEl || !botonAbrir || !contenedorExistentes || typeof bootstrap === 'undefined') return;
+
+        // Se mueve al <body> para que el modal no quede dentro del <form>
+        // (evita envíos con Enter y recortes por overflow de la tarjeta).
+        document.body.appendChild(modalEl);
+        const modal = new bootstrap.Modal(modalEl);
+
+        // Se reutiliza la búsqueda existente del módulo de préstamos, que ya
+        // excluye accesorios con préstamo ACTIVO o de equipos dados de baja.
+        const urlBuscar = @json(route('prestamos.buscarAccesorios'));
+        const equipoActualId = @json(($equipo->exists ?? false) ? $equipo->id : null);
+        const iniciales = @json($accesoriosExistentesOld);
+
+        const formulario = contenedorExistentes.closest('form');
+        let seleccionado = null;
+        let temporizador = null;
+        let ultimoTermino = '';
+
+        function escaparHtml(valor) {
+            return String(valor ?? '').replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        function texto(valor) {
+            const t = String(valor ?? '').trim();
+            return t === '' ? '—' : t;
+        }
+
+        // IDs que ya están en la Parte 3 (accesorios del equipo + existentes seleccionados).
+        function idsEnFormulario() {
+            const ids = new Set();
+            if (contenedorNuevos) {
+                contenedorNuevos.querySelectorAll('input[name$="[id]"]').forEach(function (el) {
+                    if (el.value) ids.add(String(el.value));
+                });
+            }
+            contenedorExistentes.querySelectorAll('input[name="accesorios_existentes[]"]').forEach(function (el) {
+                ids.add(String(el.value));
+            });
+            return ids;
+        }
+
+        function actualizarMensajeVacio() {
+            if (!mensajeVacio) return;
+            const hay = (contenedorNuevos && contenedorNuevos.querySelector('.accesorio-item'))
+                || contenedorExistentes.querySelector('.accesorio-existente-item');
+            mensajeVacio.style.display = hay ? 'none' : 'block';
+        }
+
+        function marcarCambios() {
+            if (formulario) formulario.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+
+        function campoSoloLectura(etiqueta, valor, columnas) {
+            return `
+                <div class="${columnas} mb-2">
+                    <label class="form-label">${etiqueta}</label>
+                    <input type="text" class="form-control" value="${escaparHtml(texto(valor))}" readonly tabindex="-1">
+                </div>`;
+        }
+
+        function agregarFila(accesorio) {
+            const id = String(accesorio.id);
+            if (idsEnFormulario().has(id)) return false; // Evitar duplicados.
+
+            const fila = document.createElement('div');
+            fila.className = 'accesorio-existente-item border border-primary-subtle rounded p-3 mb-3';
+            fila.dataset.accesorioId = id;
+            fila.innerHTML = `
+                <input type="hidden" name="accesorios_existentes[]" value="${escaparHtml(id)}">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge text-bg-primary">
+                        <i class="bi bi-box-seam"></i> ACCESORIO EXISTENTE
+                    </span>
+                    <span class="small text-muted">ID ${escaparHtml(id)}</span>
+                </div>
+                <div class="row">
+                    ${campoSoloLectura('TIPO', accesorio.tipo, 'col-md-2')}
+                    ${campoSoloLectura('MARCA', accesorio.marca, 'col-md-2')}
+                    ${campoSoloLectura('MODELO', accesorio.modelo, 'col-md-2')}
+                    ${campoSoloLectura('NÚMERO DE SERIE', accesorio.num_serie, 'col-md-3')}
+                    ${campoSoloLectura('ESTADO', accesorio.estado, 'col-md-2')}
+                    <div class="col-12 col-md-1 mb-2 d-flex align-items-end justify-content-center">
+                        <button type="button" class="btn btn-outline-danger btn-quitar-existente"
+                            title="QUITAR DE LA SELECCIÓN (NO SE ELIMINA DEL INVENTARIO)">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                </div>`;
+            contenedorExistentes.appendChild(fila);
+            actualizarMensajeVacio();
+            return true;
+        }
+
+        // Quitar de la selección: solo retira la fila; el accesorio sigue en el inventario.
+        contenedorExistentes.addEventListener('click', function (event) {
+            const boton = event.target.closest('.btn-quitar-existente');
+            if (!boton) return;
+            const fila = boton.closest('.accesorio-existente-item');
+            if (fila) fila.remove();
+            actualizarMensajeVacio();
+            marcarCambios();
+        });
+
+        function mensajeResultados(html) {
+            resultados.innerHTML = `<div class="text-muted small text-center py-3">${html}</div>`;
+        }
+
+        function elegir(accesorio, filaTabla) {
+            seleccionado = accesorio;
+            resultados.querySelectorAll('tr.fila-resultado').forEach(function (tr) {
+                tr.classList.remove('table-primary');
+            });
+            if (filaTabla) filaTabla.classList.add('table-primary');
+            botonConfirmar.disabled = !accesorio;
+        }
+
+        function pintarResultados(lista) {
+            seleccionado = null;
+            botonConfirmar.disabled = true;
+
+            // Solo accesorios sueltos, o del mismo equipo si fueron retirados antes de guardar.
+            const disponibles = lista.filter(function (a) {
+                return a.equipo_id === null
+                    || (equipoActualId !== null && Number(a.equipo_id) === Number(equipoActualId));
+            });
+
+            if (!disponibles.length) {
+                mensajeResultados('<i class="bi bi-exclamation-circle"></i> NO SE ENCONTRARON ACCESORIOS DISPONIBLES.');
+                return;
+            }
+
+            const yaAgregados = idsEnFormulario();
+
+            const filas = disponibles.map(function (a) {
+                const agregado = yaAgregados.has(String(a.id));
+                return `
+                    <tr class="fila-resultado ${agregado ? 'text-muted' : ''}" data-id="${escaparHtml(a.id)}"
+                        style="cursor: ${agregado ? 'not-allowed' : 'pointer'};">
+                        <td>${escaparHtml(a.id)}</td>
+                        <td>${escaparHtml(texto(a.tipo))}</td>
+                        <td>${escaparHtml(texto(a.marca))}</td>
+                        <td>${escaparHtml(texto(a.modelo))}</td>
+                        <td>${escaparHtml(texto(a.num_serie))}</td>
+                        <td>${agregado
+                            ? '<span class="badge text-bg-secondary">YA AGREGADO</span>'
+                            : escaparHtml(texto(a.estado))}</td>
+                    </tr>`;
+            }).join('');
+
+            resultados.innerHTML = `
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>TIPO</th><th>MARCA</th><th>MODELO</th><th>N.º SERIE</th><th>ESTADO</th>
+                            </tr>
+                        </thead>
+                        <tbody>${filas}</tbody>
+                    </table>
+                </div>
+                <div class="form-text">Haga clic para seleccionar; doble clic para agregar directamente.</div>`;
+
+            resultados.querySelectorAll('tr.fila-resultado').forEach(function (tr) {
+                const accesorio = disponibles.find(function (a) { return String(a.id) === tr.dataset.id; });
+                if (!accesorio || yaAgregados.has(String(accesorio.id))) return;
+                tr.addEventListener('click', function () { elegir(accesorio, tr); });
+                tr.addEventListener('dblclick', function () { elegir(accesorio, tr); confirmar(); });
+            });
+        }
+
+        async function buscar(termino) {
+            ultimoTermino = termino;
+
+            if (termino === '') {
+                seleccionado = null;
+                botonConfirmar.disabled = true;
+                mensajeResultados('<i class="bi bi-info-circle"></i> ESCRIBA PARA BUSCAR EN EL INVENTARIO DE ACCESORIOS.');
+                return;
+            }
+
+            mensajeResultados('Buscando accesorios...');
+
+            try {
+                const parametros = new URLSearchParams({ buscar: termino });
+                const respuesta = await fetch(`${urlBuscar}?${parametros.toString()}`, {
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (!respuesta.ok) throw new Error('Error en la búsqueda.');
+                const lista = await respuesta.json();
+
+                // Evitar mostrar respuestas antiguas.
+                if (termino !== ultimoTermino) return;
+
+                pintarResultados(Array.isArray(lista) ? lista : []);
+            } catch (error) {
+                mensajeResultados('<span class="text-danger"><i class="bi bi-x-octagon"></i> NO SE PUDO REALIZAR LA BÚSQUEDA. INTÉNTELO NUEVAMENTE.</span>');
+            }
+        }
+
+        function confirmar() {
+            if (!seleccionado) return;
+            if (agregarFila(seleccionado)) marcarCambios();
+            modal.hide();
+        }
+
+        botonAbrir.addEventListener('click', function () {
+            // Respeta el bloqueo de la Parte 3 (mismo estado que el botón de accesorio nuevo).
+            if (botonAgregarNuevo && botonAgregarNuevo.disabled) return;
+            inputBuscar.value = '';
+            buscar('');
+            modal.show();
+        });
+
+        modalEl.addEventListener('shown.bs.modal', function () { inputBuscar.focus(); });
+
+        inputBuscar.addEventListener('input', function () {
+            clearTimeout(temporizador);
+            const termino = inputBuscar.value.trim();
+            temporizador = setTimeout(function () { buscar(termino); }, 300);
+        });
+
+        inputBuscar.addEventListener('keydown', function (event) {
+            if (event.key !== 'Enter') return;
+            event.preventDefault();
+            if (seleccionado) confirmar();
+        });
+
+        // Escape solo cierra el modal (no debe activar el "retroceder" de aviso-cambios).
+        modalEl.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') event.stopPropagation();
+        });
+
+        botonConfirmar.addEventListener('click', confirmar);
+
+        // Mantener el botón con el mismo estado habilitado/deshabilitado que "AGREGAR ACCESORIO".
+        if (botonAgregarNuevo) {
+            const sincronizar = function () { botonAbrir.disabled = botonAgregarNuevo.disabled; };
+            sincronizar();
+            new MutationObserver(sincronizar).observe(botonAgregarNuevo, { attributes: true, attributeFilter: ['disabled'] });
+        }
+
+        // Restaurar selección tras un error de validación.
+        (iniciales || []).forEach(agregarFila);
+        actualizarMensajeVacio();
     });
 </script>
 
