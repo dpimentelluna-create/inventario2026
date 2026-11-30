@@ -90,7 +90,7 @@ a { text-decoration-color: rgba(43, 84, 196, .35); }
 #sidebar .sidebar-brand,
 #sidebar .sidebar-brand-text,
 #sidebar .user-name-text { color: #fff; }
-#sidebar .sidebar-brand img { background: #fff; padding: 2px; border-radius: 8px !important; }
+#sidebar .sidebar-brand img { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .35)); }
 #sidebar .sidebar-link {
     color: rgba(255, 255, 255, .80);
     position: relative;

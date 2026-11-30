@@ -62,8 +62,8 @@
     }
     .logo-colegio img { width: 88%; height: 88%; object-fit: contain; }
     .logo-placeholder { color: var(--brand-600); font-size: 48px; }
-    .login-info h2 { font-weight: 800; font-size: 26px; margin-bottom: 8px; position: relative; z-index: 2; letter-spacing: .02em; }
-    .login-info h5 { font-weight: 400; opacity: .92; margin-bottom: 26px; position: relative; z-index: 2; line-height: 1.5; }
+    .login-info h2 { color: #fff; font-weight: 800; font-size: 26px; margin-bottom: 8px; position: relative; z-index: 2; letter-spacing: .02em; }
+    .login-info h5 { color: #fff; font-weight: 400; opacity: .92; margin-bottom: 26px; position: relative; z-index: 2; line-height: 1.5; }
     .area-badge {
         background: rgba(255, 255, 255, .12);
         border: 1px solid rgba(245, 184, 46, .55);
@@ -140,7 +140,7 @@
                     <div class="login-info">
                         {{-- LOGO DEL COLEGIO --}}
                         <div class="logo-colegio">
-                            <img src="{{ asset('logo/logo.jpg') }}"
+                            <img src="{{ asset('logo/escudo.png') }}"
                                  alt="Logo del colegio"
                                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                             <i class="bi bi-building logo-placeholder" style="display:none;"></i>

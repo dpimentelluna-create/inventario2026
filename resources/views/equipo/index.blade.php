@@ -53,6 +53,63 @@
 
                 <div class="card-body equipo-index-body">
 
+                {{-- INDICADORES DEL INVENTARIO --}}
+                <div class="row g-3 mb-4 indicadores-equipos">
+
+                    {{-- TOTAL --}}
+                    <div class="col-6 col-xl-3">
+                        <div class="indicador-equipo indicador-total-equipo">
+                            <div class="indicador-equipo-icono">
+                                <i class="fa-solid fa-laptop"></i>
+                            </div>
+                            <div class="indicador-equipo-contenido">
+                                <span class="indicador-equipo-titulo">TOTAL DE EQUIPOS</span>
+                                <strong id="indicador_total_equipos">0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- BUENO --}}
+                    <div class="col-6 col-xl-3">
+                        <div class="indicador-equipo indicador-bueno-equipo">
+                            <div class="indicador-equipo-icono">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div class="indicador-equipo-contenido">
+                                <span class="indicador-equipo-titulo">BUEN ESTADO</span>
+                                <strong id="indicador_bueno_equipos">0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- REGULAR --}}
+                    <div class="col-6 col-xl-3">
+                        <div class="indicador-equipo indicador-regular-equipo">
+                            <div class="indicador-equipo-icono">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <div class="indicador-equipo-contenido">
+                                <span class="indicador-equipo-titulo">ESTADO REGULAR</span>
+                                <strong id="indicador_regular_equipos">0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- MALOGRADO --}}
+                    <div class="col-6 col-xl-3">
+                        <div class="indicador-equipo indicador-malo-equipo">
+                            <div class="indicador-equipo-icono">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                            </div>
+                            <div class="indicador-equipo-contenido">
+                                <span class="indicador-equipo-titulo">MALOGRADOS</span>
+                                <strong id="indicador_malogrado_equipos">0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
                     {{-- BARRA FILTROS --}}
                     <div class="barra-filtros-equipos mb-3">
                         <div class="d-flex align-items-center flex-wrap gap-3">
@@ -76,7 +133,7 @@
                                     <i class="fa-solid fa-sliders"></i>
                                 </div>
                                 <div>
-                                    <h6 class="mb-0 fw-bold">FILTROS DE BÚSQUEDA</h6>
+                                    <h6 class="mb-0 fw-bold">FILTRADO RÁPIDO</h6>
                                     <small>Utiliza los campos para encontrar los equipos registrados.</small>
                                 </div>
                             </div>
@@ -85,6 +142,60 @@
                         <div class="panel-filtros-body">
                             <div class="row g-3">
 
+                                {{-- FILA 1: ID · N.º SERIE · UBICACIÓN --}}
+                                {{-- ID --}}
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <label for="filtro_id" class="form-label">
+                                        <i class="fa-solid fa-hashtag me-1"></i> ID
+                                    </label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" id="filtro_id" class="form-control" inputmode="numeric"
+                                            pattern="[0-9]*" placeholder="ID DEL EQUIPO" autocomplete="off">
+                                        <button type="button" class="btn btn-limpiar-filtro btn-limpiar-campo"
+                                            data-target="filtro_id" title="Limpiar ID">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {{-- NÚMERO DE SERIE --}}
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <label for="filtro_serie" class="form-label">
+                                        <i class="fa-solid fa-barcode me-1"></i> N.º SERIE
+                                    </label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" id="filtro_serie" class="form-control campo-mayusculas"
+                                            list="lista_filtro_serie" placeholder="ESCRIBA 3 CARACTERES" autocomplete="off">
+                                        <button type="button" class="btn btn-limpiar-filtro btn-limpiar-campo"
+                                            data-target="filtro_serie" title="Limpiar serie">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </div>
+                                    <datalist id="lista_filtro_serie"></datalist>
+                                </div>
+
+                                {{-- UBICACIÓN --}}
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <label for="filtro_ubicacion" class="form-label">
+                                        <i class="fa-solid fa-location-dot me-1"></i> UBICACIÓN
+                                    </label>
+                                    <div class="input-group input-group-sm">
+                                        <select id="filtro_ubicacion" class="form-select">
+                                            <option value="">TODAS</option>
+                                            @foreach ($filtroUbicaciones ?? [] as $nombre)
+                                                <option value="{{ strtoupper($nombre) }}">
+                                                    {{ strtoupper($nombre) }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        <button type="button" class="btn btn-limpiar-filtro btn-limpiar-campo"
+                                            data-target="filtro_ubicacion" title="Limpiar ubicación">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {{-- FILA 2: TIPO · MARCA · MODELO · COLOR --}}
                                 {{-- TIPO --}}
                                 <div class="col-12 col-md-6 col-xl-3">
                                     <label for="filtro_tipo" class="form-label">
@@ -137,28 +248,29 @@
                                     <datalist id="lista_filtro_modelo"></datalist>
                                 </div>
 
-                                {{-- UBICACIÓN --}}
+                                {{-- COLOR --}}
                                 <div class="col-12 col-md-6 col-xl-3">
-                                    <label for="filtro_ubicacion" class="form-label">
-                                        <i class="fa-solid fa-location-dot me-1"></i> UBICACIÓN
+                                    <label for="filtro_color" class="form-label">
+                                        <i class="fa-solid fa-palette me-1"></i> COLOR
                                     </label>
                                     <div class="input-group input-group-sm">
-                                        <input type="text" id="filtro_ubicacion" class="form-control campo-mayusculas"
-                                            list="lista_filtro_ubicacion" placeholder="TODAS" autocomplete="off">
+                                        <input type="text" id="filtro_color" class="form-control campo-mayusculas"
+                                            list="lista_filtro_color" placeholder="TODOS" autocomplete="off">
                                         <button type="button" class="btn btn-limpiar-filtro btn-limpiar-campo"
-                                            data-target="filtro_ubicacion" title="Limpiar ubicación">
+                                            data-target="filtro_color" title="Limpiar color">
                                             <i class="fa-solid fa-xmark"></i>
                                         </button>
                                     </div>
-                                    <datalist id="lista_filtro_ubicacion">
-                                        @foreach ($filtroUbicaciones ?? [] as $nombre)
-                                            <option value="{{ $nombre }}"></option>
+                                    <datalist id="lista_filtro_color">
+                                        @foreach ($equipos->map(fn ($e) => strtoupper(trim($e->especificacionesLaptops->color ?? $e->especificacionesEquipo->color ?? '')))->filter()->unique()->sort()->values() as $color)
+                                            <option value="{{ $color }}"></option>
                                         @endforeach
                                     </datalist>
                                 </div>
 
+                                {{-- FILA 3: ESTADO · SITUACIÓN ADMINISTRATIVA · FECHA --}}
                                 {{-- ESTADO --}}
-                                <div class="col-12 col-md-6 col-xl-3">
+                                <div class="col-12 col-md-6 col-xl-4">
                                     <label for="filtro_estado" class="form-label">
                                         <i class="fa-solid fa-circle-check me-1"></i> ESTADO
                                     </label>
@@ -177,7 +289,7 @@
                                 </div>
 
                                 {{-- SITUACIÓN ADMINISTRATIVA --}}
-                                <div class="col-12 col-md-6 col-xl-3">
+                                <div class="col-12 col-md-6 col-xl-4">
                                     <label for="filtro_situacion" class="form-label">
                                         <i class="fa-solid fa-box-archive me-1"></i> SITUACIÓN ADMINISTRATIVA
                                     </label>
@@ -196,24 +308,8 @@
                                     </div>
                                 </div>
 
-                                {{-- NÚMERO DE SERIE --}}
-                                <div class="col-12 col-md-6 col-xl-3">
-                                    <label for="filtro_serie" class="form-label">
-                                        <i class="fa-solid fa-barcode me-1"></i> N.º SERIE
-                                    </label>
-                                    <div class="input-group input-group-sm">
-                                        <input type="text" id="filtro_serie" class="form-control campo-mayusculas"
-                                            list="lista_filtro_serie" placeholder="ESCRIBA 3 CARACTERES" autocomplete="off">
-                                        <button type="button" class="btn btn-limpiar-filtro btn-limpiar-campo"
-                                            data-target="filtro_serie" title="Limpiar serie">
-                                            <i class="fa-solid fa-xmark"></i>
-                                        </button>
-                                    </div>
-                                    <datalist id="lista_filtro_serie"></datalist>
-                                </div>
-
                                 {{-- FECHA --}}
-                                <div class="col-12 col-md-6 col-xl-3">
+                                <div class="col-12 col-md-6 col-xl-4">
                                     <label for="filtro_fecha" class="form-label">
                                         <i class="fa-solid fa-calendar-days me-1"></i> FECHA
                                     </label>
@@ -290,6 +386,7 @@
                                         data-estado="{{ $estado }}"
                                         data-situacion="{{ strtoupper($equipo->situacion_administrativa ?? 'EN_INVENTARIO') }}"
                                         data-ubicacion="{{ strtoupper($equipo->ubicacione->nombre ?? '') }}"
+                                        data-color="{{ strtoupper(trim($equipo->especificacionesLaptops->color ?? $equipo->especificacionesEquipo->color ?? '')) }}"
                                         data-fecha="{{ $fechaIso }}">
 
                                         <td>{{ $equipo->id }}</td>
@@ -398,7 +495,118 @@
 </div>@endsection
 
 {{-- CSS --}}
-<style>/* =========================================
+<style>
+
+/* =========================================
+   INDICADORES DEL INVENTARIO DE EQUIPOS
+========================================= */
+
+.indicadores-equipos {
+    margin-bottom: 1.5rem !important;
+}
+
+.indicador-equipo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 100px;
+    height: 100%;
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.indicador-equipo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(15, 23, 42, 0.08);
+}
+
+.indicador-equipo-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.indicador-equipo-contenido {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.indicador-equipo-titulo {
+    color: #64748b;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .35px;
+    line-height: 1.3;
+}
+
+.indicador-equipo-contenido strong {
+    color: #334155;
+    font-size: 1.65rem;
+    font-weight: 750;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Colores de cada indicador */
+
+.indicador-total-equipo .indicador-equipo-icono {
+    background: #e8f1ff;
+    color: #0d6efd;
+}
+
+.indicador-bueno-equipo .indicador-equipo-icono {
+    background: #E1E9FA;
+    color: #2B54C4;
+}
+
+.indicador-regular-equipo .indicador-equipo-icono {
+    background: #fff3cd;
+    color: #997404;
+}
+
+.indicador-malo-equipo .indicador-equipo-icono {
+    background: #f8d7da;
+    color: #dc3545;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 576px) {
+    .indicador-equipo {
+        min-height: 85px;
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .indicador-equipo-icono {
+        flex-basis: 38px;
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+        border-radius: 10px;
+    }
+
+    .indicador-equipo-titulo {
+        font-size: .65rem;
+    }
+
+    .indicador-equipo-contenido strong {
+        font-size: 1.35rem;
+    }
+}
+
+/* =========================================
        TARJETA PRINCIPAL
     ========================================= */
 
@@ -1349,6 +1557,8 @@ window.addEventListener('load', function() {
     const msg = document.getElementById('mensaje_coincidencias');
 
     const campos = {
+        id: document.getElementById('filtro_id'),
+        color: document.getElementById('filtro_color'),
         tipo: document.getElementById('filtro_tipo'),
         marca: document.getElementById('filtro_marca'),
         modelo: document.getElementById('filtro_modelo'),
@@ -1530,7 +1740,12 @@ window.addEventListener('load', function() {
         const situacion = val(campos.situacion) || 'EN_INVENTARIO';
         const serie = val(campos.serie);
         const fec = campos.fecha ? campos.fecha.value : '';
+        const idFiltro = campos.id ? campos.id.value.replace(/\D/g, '') : '';
+        const color = val(campos.color);
 
+        // ID: comparación exacta con el identificador real del equipo (data-equipo-id).
+        if (idFiltro && (fila.getAttribute('data-equipo-id') || '') !== idFiltro) return false;
+        if (color && !(fila.getAttribute('data-color') || '').includes(color)) return false;
         if (tipo && !(fila.getAttribute('data-tipo') || '').includes(tipo)) return false;
         if (marca && !(fila.getAttribute('data-marca') || '').includes(marca)) return false;
         if (modelo && !(fila.getAttribute('data-modelo') || '').includes(modelo)) return false;
@@ -1549,6 +1764,43 @@ window.addEventListener('load', function() {
 
         return true;
     });
+
+
+    // Actualizar indicadores según todos los resultados filtrados
+    function actualizarIndicadores() {
+        const indicadores = {
+            total: 0,
+            bueno: 0,
+            regular: 0,
+            malogrado: 0
+        };
+
+        tabla.rows({ search: 'applied' }).every(function() {
+            const fila = this.node();
+            if (!fila) return;
+
+            indicadores.total++;
+
+            const estado = (fila.getAttribute('data-estado') || '').toUpperCase();
+
+            if (estado === 'BUENO') {
+                indicadores.bueno++;
+            } else if (estado === 'REGULAR') {
+                indicadores.regular++;
+            } else if (estado === 'MALOGRADO') {
+                indicadores.malogrado++;
+            }
+        });
+
+        document.getElementById('indicador_total_equipos').textContent = indicadores.total;
+        document.getElementById('indicador_bueno_equipos').textContent = indicadores.bueno;
+        document.getElementById('indicador_regular_equipos').textContent = indicadores.regular;
+        document.getElementById('indicador_malogrado_equipos').textContent = indicadores.malogrado;
+    }
+
+    // Actualizar después de cada redibujado de DataTables
+    tabla.on('draw.dt', actualizarIndicadores);
+
 
     function aplicarFiltros() {
         actualizarEncadenados();
@@ -1628,6 +1880,7 @@ window.addEventListener('load', function() {
         if (!el) return;
         el.addEventListener('input', function() {
             if (this.classList.contains('campo-mayusculas')) this.value = this.value.toUpperCase();
+            if (this.id === 'filtro_id') this.value = this.value.replace(/\D/g, '');
             aplicarFiltros();
         });
         el.addEventListener('change', aplicarFiltros);

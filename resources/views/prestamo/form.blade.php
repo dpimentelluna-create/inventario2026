@@ -1193,7 +1193,13 @@ if (typeof actualizarEstadoBuscadorEquipos === 'function') {
     actualizarEstadoBuscadorEquipos();
 }
 const horaInicio = document.getElementById('hora_inicio_texto');
-if (!esEdicion && horaInicio) setTimeout(function () { horaInicio.focus(); }, 50);
+if (!esEdicion && horaInicio) {
+    // Sin salto brusco: se enfoca sin desplazar y luego se centra el campo con scroll suave.
+    setTimeout(function () {
+        horaInicio.focus({ preventScroll: true });
+        horaInicio.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 50);
+}
 
             // Agregar el nuevo cargo a la lista de cargos
             if (
@@ -1310,7 +1316,13 @@ if (campoCargo) campoCargo.value = String(docente.cargo || '').toUpperCase();
 actualizarBloqueoParte1();
 
 const horaInicio = document.getElementById('hora_inicio_texto');
-if (!esEdicion && horaInicio) setTimeout(function () { horaInicio.focus(); }, 50);
+if (!esEdicion && horaInicio) {
+    // Sin salto brusco: se enfoca sin desplazar y luego se centra el campo con scroll suave.
+    setTimeout(function () {
+        horaInicio.focus({ preventScroll: true });
+        horaInicio.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 50);
+}
 
     /*
      * Ocultar resultados

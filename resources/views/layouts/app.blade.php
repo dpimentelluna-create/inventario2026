@@ -272,7 +272,7 @@
                             <i class="bi bi-list"></i>
                         </button>
                         <a class="sidebar-brand d-flex align-items-center px-3 py-3 text-decoration-none" href="{{ url('/home') }}">
-                            <img src="{{ asset('logo/logo.jpg') }}" alt="Logo" style="height: 36px; width: auto; border-radius: 6px; margin-right: 10px;">
+                            <img src="{{ asset('logo/escudo.png') }}" alt="Escudo institucional" style="height: 38px; width: auto; margin-right: 10px;">
                             <span class="sidebar-brand-text fw-bold" style="font-size: 0.95rem; line-height: 1.2;">
                                 Inventario de Equipos<br>Tecnológicos 2026
                             </span>
