@@ -279,6 +279,26 @@
 
                     </div>
 
+                    {{-- OBSERVACIÓN GENERAL DEL PRÉSTAMO (prestamos.observacion) --}}
+                    <div class="col-md-12 mb-3">
+
+                        <label for="observacion_prestamo" class="form-label">
+                            OBSERVACIÓN GENERAL DEL PRÉSTAMO
+                        </label>
+
+                        <textarea name="observacion" id="observacion_prestamo"
+                            class="form-control text-uppercase"
+                            rows="3"
+                            placeholder="Observación general del préstamo (opcional)...">{{ old('observacion', $prestamo->observacion ?? '') }}</textarea>
+
+                        @error('observacion')
+                            <div class="invalid-feedback d-block">
+                                {{ $message }}
+                            </div>
+                        @enderror
+
+                    </div>
+
                 </div>
 
             </div>
@@ -449,7 +469,10 @@ const prestamosExistentes = {!! json_encode(
                             'marca' => $accesorio->marca,
                             'num_serie' => $accesorio->num_serie,
                             'estado' => $accesorio->estado,
-                            'observacion' => $accesorio->observaciones ?? '',
+                            // Un accesorio que se agrega al préstamo inicia sin observación.
+                            'observacion' => '',
+                            // Observación permanente (solo referencia, no se guarda en el préstamo).
+                            'observacion_inventario' => $accesorio->observaciones ?? '',
                         ];
                     })
                     ->values()
@@ -470,7 +493,10 @@ const prestamosExistentes = {!! json_encode(
                             'marca' => $accesorio->marca,
                             'num_serie' => $accesorio->num_serie,
                             'estado' => $detalleAccesorio->estado,
+                            // Observación del accesorio durante ESTE préstamo.
                             'observacion' => $detalleAccesorio->observacion ?? '',
+                            // Observación permanente (solo referencia).
+                            'observacion_inventario' => $accesorio->observaciones ?? '',
                         ];
                     })
                     ->filter()
@@ -492,7 +518,10 @@ const prestamosExistentes = {!! json_encode(
                             'marca' => $accesorio->marca,
                             'num_serie' => $accesorio->num_serie,
                             'estado' => $detalleAccesorio->estado,
+                            // Observación del accesorio durante ESTE préstamo.
                             'observacion' => $detalleAccesorio->observacion ?? '',
+                            // Observación permanente (solo referencia).
+                            'observacion_inventario' => $accesorio->observaciones ?? '',
                         ];
                     })
                     ->filter()
@@ -602,7 +631,8 @@ actualizarBloqueoParte1();
         const valor = String(estado || '').toUpperCase().trim();
         if (valor.includes('MALO')) return 'MALOGRADO';
         if (valor.includes('REG')) return 'REGULAR';
-        return 'BUENO';
+        if (valor.includes('BUENO')) return 'BUENO';
+        return 'REGULAR';
     }
 
     function mostrarToast(mensaje, tipo) {
@@ -2803,7 +2833,7 @@ function validarAccesoriosEquipo(equipo) {
         if (!accesorio.num_serie || String(accesorio.num_serie).trim() === '') {
             errores.push('Accesorio ' + n + ': falta el NÚMERO DE SERIE.');
         }
-        const estado = (accesorio.estado || 'BUENO').toUpperCase();
+        const estado = (accesorio.estado || 'REGULAR').toUpperCase();
         if (!estadosValidos.includes(estado)) {
             errores.push('Accesorio ' + n + ': estado inválido.');
         }
@@ -3134,9 +3164,11 @@ actualizarEstadoBuscadorEquipos();
 
                         const estado = normalizarEstado(accesorio.estado);
                         const observacion =
-                            accesorio.observacion ??
-                            accesorio.observaciones ??
-                            '';
+                            String(accesorio.observacion ?? '');
+
+                        // Observación permanente del accesorio: propiedad independiente, solo referencia.
+                        const observacionInventario =
+                            String(accesorio.observacion_inventario ?? accesorio.observaciones ?? '');
                         const esOriginal = idsAccesoriosOriginales.has(
                             String(accesorio.id)
                         );
@@ -3217,25 +3249,20 @@ actualizarEstadoBuscadorEquipos();
 
                                 <div class="mb-1">
 
-                                    <label class="form-label small mb-1">OBSERVACIÓN</label>
+                                    <label class="form-label small mb-1">OBSERVACIÓN EN ESTE PRÉSTAMO</label>
 
-                                    ${esEdicion ? `
-                                        <input type="text"
-                                            name="equipos[${indice}][accesorios][${accesorioIndex}][observacion]"
-                                            class="form-control form-control-sm"
-                                            value="${escaparHtmlAccesorio(observacion)}"
-                                            placeholder="Observación...">
-                                    ` : `
-                                        <div class="small text-muted">
-                                            ${observacion.trim() !== ''
-                                                ? escaparHtmlAccesorio(observacion)
-                                                : 'Sin observaciones registradas.'}
+                                    <input type="text"
+                                        name="equipos[${indice}][accesorios][${accesorioIndex}][observacion]"
+                                        class="form-control form-control-sm"
+                                        value="${escaparHtmlAccesorio(observacion)}"
+                                        placeholder="Observación del accesorio en este préstamo...">
+
+                                    ${observacionInventario.trim() !== '' ? `
+                                        <div class="small text-muted mt-1 observacion-inventario-accesorio">
+                                            <strong>Observación en inventario (solo referencia):</strong>
+                                            ${escaparHtmlAccesorio(observacionInventario)}
                                         </div>
-
-                                        <input type="hidden"
-                                            name="equipos[${indice}][accesorios][${accesorioIndex}][observacion]"
-                                            value="${escaparHtmlAccesorio(observacion)}">
-                                    `}
+                                    ` : ''}
 
                                 </div>
                             </div>
@@ -3259,7 +3286,7 @@ actualizarEstadoBuscadorEquipos();
                             <button type="button"
                                 class="btn btn-outline-primary btn-sm w-100 text-start mb-1 agregar-accesorio-original"
                                 data-accesorio-id="${escaparHtmlAccesorio(accesorio.id)}"
-                                data-accesorio='${escaparHtmlAccesorio(JSON.stringify(accesorio))}'
+                                data-accesorio='${escaparHtmlAccesorio(JSON.stringify(accesorio))}'>
                                 + ${escaparHtmlAccesorio(accesorio.tipo)}
                                 ${escaparHtmlAccesorio(accesorio.marca)}
                                 ${escaparHtmlAccesorio(accesorio.num_serie)}
@@ -3322,9 +3349,11 @@ actualizarEstadoBuscadorEquipos();
             const estado = normalizarEstado(accesorio.estado);
 
             const observacion =
-                accesorio.observacion ??
-                accesorio.observaciones ??
-                '';
+                String(accesorio.observacion ?? '');
+
+            // Observación permanente del accesorio: propiedad independiente, solo referencia.
+            const observacionInventario =
+                String(accesorio.observacion_inventario ?? accesorio.observaciones ?? '');
 
             const descripcion = [
                 accesorio.marca ?? '',
@@ -3363,7 +3392,7 @@ actualizarEstadoBuscadorEquipos();
 
                         ${observacion.trim() !== '' ? `
                             <small class="text-muted">
-                                Observación: ${escaparHtmlAccesorio(observacion)}
+                                Observación en el préstamo: ${escaparHtmlAccesorio(observacion)}
                             </small>
                         ` : ''}
                     </div>
@@ -3465,7 +3494,7 @@ actualizarEstadoBuscadorEquipos();
                                 </div>
 
                                 <div>
-                                    <label class="form-label small mb-1">OBSERVACIÓN</label>
+                                    <label class="form-label small mb-1">OBSERVACIÓN DEL EQUIPO EN ESTE PRÉSTAMO</label>
 
                                     <textarea
                                         name="equipos[${indice}][observacion]"
@@ -3511,6 +3540,9 @@ actualizarEstadoBuscadorEquipos();
                     el.removeAttribute('name');
                 });
                 cardNueva.querySelectorAll('input[type="text"]').forEach(function (el) {
+                    // La observación del accesorio en ESTE préstamo es un dato que se
+                    // registra al crear; el resto de campos de texto sigue bloqueado.
+                    if (el.matches('input[name*="[accesorios]"][name$="[observacion]"]')) return;
                     el.readOnly = true;
                 });
                 /*
@@ -3765,7 +3797,7 @@ actualizarEstadoBuscadorEquipos();
             const numSerie = accesorio.dataset.numSerie || 'S/N';
 
             const estado = normalizarEstado(
-                accesorio.dataset.estado || 'BUENO'
+                accesorio.dataset.estado || 'REGULAR'
             );
 
             const observacion =
@@ -3831,7 +3863,7 @@ actualizarEstadoBuscadorEquipos();
                 textoObservacion.className = 'text-muted';
 
                 textoObservacion.textContent =
-                    `Observación: ${observacion}`;
+                    `Observación en el préstamo: ${observacion}`;
 
                 lineaEstado.appendChild(textoObservacion);
             }
@@ -3953,9 +3985,11 @@ actualizarEstadoBuscadorEquipos();
         const estado = normalizarEstado(accesorio.estado);
 
         const observacion =
-            accesorio.observacion ??
-            accesorio.observaciones ??
-            '';
+            String(accesorio.observacion ?? '');
+
+        // Observación permanente del accesorio: propiedad independiente, solo referencia.
+        const observacionInventario =
+            String(accesorio.observacion_inventario ?? accesorio.observaciones ?? '');
 
         const esOriginal = esAccesorioOriginal;
 
@@ -4046,25 +4080,20 @@ actualizarEstadoBuscadorEquipos();
 
                 <div class="mb-1">
 
-                    <label class="form-label small mb-1">OBSERVACIÓN</label>
+                    <label class="form-label small mb-1">OBSERVACIÓN EN ESTE PRÉSTAMO</label>
 
-                    ${esEdicion ? `
-                        <input type="text"
-                            name="${nombreBase}[observacion]"
-                            class="form-control form-control-sm"
-                            value="${escaparHtmlAccesorio(observacion)}"
-                            placeholder="Observación...">
-                    ` : `
-                        <div class="small text-muted">
-                            ${observacion.trim() !== ''
-                                ? escaparHtmlAccesorio(observacion)
-                                : 'Sin observaciones registradas.'}
+                    <input type="text"
+                        name="${nombreBase}[observacion]"
+                        class="form-control form-control-sm"
+                        value="${escaparHtmlAccesorio(observacion)}"
+                        placeholder="Observación del accesorio en este préstamo...">
+
+                    ${observacionInventario.trim() !== '' ? `
+                        <div class="small text-muted mt-1 observacion-inventario-accesorio">
+                            <strong>Observación en inventario (solo referencia):</strong>
+                            ${escaparHtmlAccesorio(observacionInventario)}
                         </div>
-
-                        <input type="hidden"
-                            name="${nombreBase}[observacion]"
-                            value="${escaparHtmlAccesorio(observacion)}">
-                    `}
+                    ` : ''}
 
                 </div>
 
@@ -4598,7 +4627,7 @@ if (
 
         mostrarEquipoSeleccionado(
             equipo,
-            prestamoEquipo.estado ?? 'BUENO',
+            prestamoEquipo.estado ?? 'REGULAR',
             prestamoEquipo.observacion ?? '',
             accesoriosOriginales,
             accesoriosHistoricos

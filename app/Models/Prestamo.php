@@ -19,6 +19,7 @@ class Prestamo extends Model
         'hora_inicio',
         'hora_fin',
         'estado',
+        'observacion',
     ];
 
     protected $casts = [

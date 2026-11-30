@@ -89,6 +89,9 @@ class PrestamoRequest extends FormRequest
                 'required',
                 Rule::in(['REGULAR', 'BUENO', 'MALOGRADO']),
             ],
+            // Observación general del préstamo (prestamos.observacion).
+            'observacion' => ['nullable', 'string'],
+
             'equipos.*.observacion' => ['nullable', 'string'],
 
             'equipos.*.accesorios' => ['nullable', 'array', 'max:3'],
@@ -110,6 +113,7 @@ class PrestamoRequest extends FormRequest
             'docente_id.required' => 'Seleccione un solicitante.',
             'docente_id.exists' => 'El solicitante no existe.',
             'cargo.required' => 'El cargo es obligatorio.',
+            'observacion.string' => 'La observación general no es válida.',
 
             'fecha.required' => 'La fecha de inicio es obligatoria.',
             'fecha.date' => 'La fecha de inicio no es válida.',

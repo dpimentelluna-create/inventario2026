@@ -105,6 +105,7 @@
             table-layout: fixed;
             border-collapse: collapse;
             margin-bottom: 12px;
+            font-size: 8.5px;
         }
 
         .tabla-especificaciones {
@@ -112,7 +113,7 @@
             table-layout: fixed;
             border-collapse: collapse;
             margin-bottom: 7px;
-            font-size: 9px;
+            font-size: 8.5px;
         }
 
         .tabla-especificaciones td {
@@ -131,6 +132,35 @@
 
         .col-estado {
             width: 15%;
+        }
+
+        .tabla-obs td.obs-linea {
+            font-size: 9px;
+            line-height: 1.25;
+            overflow-wrap: break-word;
+        }
+
+        /* Tablas apiladas que forman un solo bloque visual: sin separación ni doble borde. */
+        .tabla-unida {
+            margin-bottom: 0;
+            page-break-inside: avoid;
+        }
+
+        .tabla-unida td {
+            border-top: none;
+        }
+
+        .tabla-unida .seccion {
+            border-top: 1px solid #000;
+        }
+
+        .tabla-especificaciones.tabla-ultima {
+            margin-bottom: 12px;
+        }
+
+        .tabla-legal,
+        .firmas {
+            page-break-inside: avoid;
         }
 
         .fila-observaciones {
@@ -230,40 +260,90 @@
             </tr>
             @endforelse
 
-            @foreach ($prestamo->prestamoEquipos as $prestamoEquipo)
-            @php
-            $equipo = $prestamoEquipo->equipo;
-            $observacion = trim($prestamoEquipo->observacion ?? '');
-            @endphp
-
-            @if ($observacion !== '')
-            <tr>
-                <td colspan="7">
-                    <strong>
-                        {{ mb_strtoupper($equipo->tipoEquipo->nombre ?? 'EQUIPO') }}
-                        – {{ mb_strtoupper($equipo->marca ?? '-') }}:
-                    </strong>
-                    {{ mb_strtoupper($observacion) }}
-                </td>
-            </tr>
-            @endif
-            @endforeach
     </table>
 
 
-    <table class="tabla-especificaciones">
-        {{-- Fila auxiliar para establecer los anchos de las columnas en DomPDF --}}
-        <tr>
-            <td style="width: 70%; height: 0; padding: 0; border: none; font-size: 0;"></td>
-            <td style="width: 15%; height: 0; padding: 0; border: none; font-size: 0;"></td>
-            <td style="width: 15%; height: 0; padding: 0; border: none; font-size: 0;"></td>
-        </tr>
+    @php
+        // Cada categoría se lee exclusivamente de su propia columna.
+        $limpiar = fn ($v) => mb_strtoupper(trim((string) $v));
 
-        <tr>
-            <td class="seccion" colspan="3">ESPECIFICACIONES GENERALES</td>
-        </tr>
+        $lineasObservacionPrestamo = [];
 
-        @foreach ($prestamo->prestamoEquipos as $prestamoEquipo)
+        // 1. Observación general del préstamo.
+        $generalPrestamo = $limpiar($prestamo->observacion ?? '');
+
+        if ($generalPrestamo !== '') {
+            $lineasObservacionPrestamo[] = [
+                'etiqueta' => 'OBS. GENERAL:',
+                'observacion' => $generalPrestamo,
+            ];
+        }
+
+        // 2. Observaciones particulares de equipos y accesorios.
+        foreach ($prestamo->prestamoEquipos as $prestamoEquipo) {
+            $equipo = $prestamoEquipo->equipo;
+
+            $obsEquipoPrestamo = $limpiar($prestamoEquipo->observacion ?? '');
+
+            if ($obsEquipoPrestamo !== '') {
+                $nombreEquipo = trim(
+                    $limpiar($equipo->tipoEquipo->nombre ?? 'EQUIPO') . ' ' .
+                    $limpiar($equipo->marca ?? '')
+                );
+
+                $lineasObservacionPrestamo[] = [
+                    'etiqueta' => 'OBS. DEL EQUIPO - ' . $nombreEquipo . ':',
+                    'observacion' => $obsEquipoPrestamo,
+                ];
+            }
+
+            // 3. Observaciones particulares de accesorios.
+            foreach ($prestamoEquipo->prestamoAccesorios as $filaAcc) {
+                $acc = $filaAcc->accesorioEquipo;
+
+                $obsAccPrestamo = $limpiar($filaAcc->observacion ?? '');
+
+                if ($obsAccPrestamo !== '') {
+                    $nombreAccesorio = trim(
+                        $limpiar($acc->tipo ?? 'ACCESORIO') . ' ' .
+                        $limpiar($acc->marca ?? '')
+                    );
+
+                    $lineasObservacionPrestamo[] = [
+                        'etiqueta' => 'OBS. DEL ACCESORIO - ' . $nombreAccesorio . ':',
+                        'observacion' => $obsAccPrestamo,
+                    ];
+                }
+            }
+        }
+    @endphp
+
+    {{-- Mostrar la sección únicamente si existe alguna observación. --}}
+    @if (count($lineasObservacionPrestamo) > 0)
+        <table class="tabla-obs">
+            <tr>
+                <td class="seccion">OBSERVACIONES PRÉSTAMO</td>
+            </tr>
+
+            @foreach ($lineasObservacionPrestamo as $linea)
+                <tr>
+                    <td class="obs-linea">
+                        <strong>{{ $linea['etiqueta'] }}</strong>&nbsp;
+                        {{ $linea['observacion'] }}
+                    </td>
+                </tr>
+            @endforeach
+        </table>
+    @endif
+
+    {{-- ESPECIFICACIONES GENERALES: características técnicas, color, estado y observaciones TÉCNICAS --}}
+    <table class="tabla-especificaciones tabla-unida">
+        <tr>
+            <td class="seccion">ESPECIFICACIONES GENERALES EQUIPO</td>
+        </tr>
+    </table>
+
+    @foreach ($prestamo->prestamoEquipos as $prestamoEquipo)
         @php
         $equipo = $prestamoEquipo->equipo;
         $laptop = $equipo->especificacionesLaptops;
@@ -280,9 +360,7 @@
         ]))
         ) ?: '-';
 
-        $color = mb_strtoupper(
-        $laptop->color ?? $otro->color ?? '-'
-        );
+        $color = mb_strtoupper($laptop->color ?? $otro->color ?? '-');
 
         $estado = mb_strtoupper(
         $prestamoEquipo->estado
@@ -291,15 +369,18 @@
         ?? '-'
         );
 
-        // Observación propia del equipo, no del préstamo.
-        $obsEquipo = mb_strtoupper(trim(
-        $laptop->observaciones
-        ?? $otro->observaciones
-        ?? ''
-        ));
-
+        // Observaciones TÉCNICAS (especificaciones), cada una con su etiqueta.
+        $obsTecnicaLaptop = $limpiar($laptop->observaciones ?? '');
+        $obsTecnicaEquipo = $limpiar($otro->observaciones ?? '');
         @endphp
 
+        <table class="tabla-especificaciones tabla-unida {{ $loop->last ? 'tabla-ultima' : '' }}">
+        {{-- Fila auxiliar para establecer los anchos de las columnas en DomPDF --}}
+        <tr>
+            <td style="width: 70%; height: 0; padding: 0; border: none; font-size: 0;"></td>
+            <td style="width: 15%; height: 0; padding: 0; border: none; font-size: 0;"></td>
+            <td style="width: 15%; height: 0; padding: 0; border: none; font-size: 0;"></td>
+        </tr>
         <tr>
             <td width="70%" style="width: 70%;" class="col-especificaciones">
                 <strong>{{ $tipo }}:</strong> {{ $especificaciones }}
@@ -316,52 +397,62 @@
 
         <tr>
             <td colspan="3" class="fila-observaciones">
-                <strong>OBSERVACIONES:</strong>
-                {{ $obsEquipo !== '' ? $obsEquipo : 'SIN OBSERVACIONES REGISTRADAS' }}
+                <strong>OBSERVACIONES TÉCNICAS:</strong>
+                @if ($obsTecnicaLaptop === '' && $obsTecnicaEquipo === '')
+                -
+                @else
+                @if ($obsTecnicaLaptop !== '') <em>(LAPTOP)</em> {{ $obsTecnicaLaptop }} @endif
+                @if ($obsTecnicaEquipo !== '') <em>(EQUIPO)</em> {{ $obsTecnicaEquipo }} @endif
+                @endif
             </td>
         </tr>
+        </table>
         @endforeach
+
+    {{-- DETALLE ACCESORIOS: tipo, estado y observación del accesorio en el préstamo --}}
+    <table class="detalle-acc tabla-unida">
+        <tr>
+            <td class="seccion">DETALLE ACCESORIOS</td>
+        </tr>
     </table>
-
-
-    <table class="detalle-acc">
-        <colgroup>
-            <col width="120">
-            <col width="90">
-            <col width="330">
-        </colgroup>
+    @php $hayAccesorios = false; @endphp
+    @foreach ($prestamo->prestamoEquipos as $prestamoEquipo)
+    @foreach ($prestamoEquipo->prestamoAccesorios as $filaAcc)
+    @php
+    $hayAccesorios = true;
+    $acc = $filaAcc->accesorioEquipo;
+    $obsAccPrestamo = $limpiar($filaAcc->observacion);
+    @endphp
+    <table class="detalle-acc tabla-unida">
         <tr>
-            <td style="width: 120px; height: 0; padding: 0; border: none; font-size: 0;"></td>
-            <td style="width: 90px; height: 0; padding: 0; border: none; font-size: 0;"></td>
-            <td style="width: 330px; height: 0; padding: 0; border: none; font-size: 0;"></td>
+            <td style="width: 60%; height: 0; padding: 0; border: none; font-size: 0;"></td>
+            <td style="width: 40%; height: 0; padding: 0; border: none; font-size: 0;"></td>
         </tr>
         <tr>
-            <td class="seccion" colspan="3">DETALLE ACCESORIOS</td>
+            <td><strong>TIPO:</strong> {{ mb_strtoupper($acc->tipo ?? '-') }}</td>
+            <td><strong>ESTADO:</strong> {{ mb_strtoupper($filaAcc->estado ?? $acc->estado ?? '-') }}</td>
         </tr>
-        <tr>
-            <th class="cabecera">TIPO</th>
-            <th class="cabecera">ESTADO</th>
-            <th class="cabecera">OBSERVACIONES</th>
-        </tr>
-        @php $hayAccesorios = false; @endphp
-        @foreach ($prestamo->prestamoEquipos as $prestamoEquipo)
-        @foreach ($prestamoEquipo->prestamoAccesorios as $filaAcc)
-        @php $hayAccesorios = true; @endphp
-        <tr>
-            <td class="medio">{{ mb_strtoupper($filaAcc->accesorioEquipo->tipo ?? '-') }}</td>
-            <td class="medio">{{ mb_strtoupper($filaAcc->estado ?? $filaAcc->accesorioEquipo->estado ?? '-') }}</td>
-            <td>{{ mb_strtoupper($filaAcc->observacion ?? $filaAcc->accesorioEquipo->observaciones ?? '-') }}</td>
-        </tr>
-        @endforeach
-        @endforeach
-        @if (!$hayAccesorios)
-        <tr>
-            <td class="medio" colspan="3">SIN ACCESORIOS</td>
-        </tr>
+        @if ($obsAccPrestamo !== '')
+            <tr>
+                <td colspan="2" class="fila-observaciones">
+                    <strong>OBSERVACIONES:</strong>&nbsp;{{ $obsAccPrestamo }}
+                </td>
+            </tr>
         @endif
     </table>
+    @endforeach
+    @endforeach
+    @if (!$hayAccesorios)
+    <table class="detalle-acc tabla-unida">
+        <tr>
+            <td class="medio">SIN ACCESORIOS</td>
+        </tr>
+    </table>
+    @endif
+    <div style="height: 12px;"></div>
 
-    <table>
+    {{-- TEXTO LEGAL FIJO (no contiene observaciones ingresadas por el usuario) --}}
+    <table class="tabla-legal">
         <tr>
             <td class="seccion">OBSERVACIONES</td>
         </tr>

@@ -317,6 +317,10 @@ class PrestamoController extends Controller
                 'hora_inicio' => $request->hora_inicio,
                 'hora_fin' => $request->hora_fin,
                 'estado' => $estadoPrestamo,
+                // Observación general del préstamo (prestamos.observacion).
+                'observacion' => $request->filled('observacion')
+                    ? mb_strtoupper(trim($request->input('observacion')), 'UTF-8')
+                    : null,
             ]);
 
             foreach ($request->equipos as $equipoData) {
@@ -327,14 +331,14 @@ class PrestamoController extends Controller
                     'accesoriosEquipos',
                 ])->findOrFail($equipoData['equipo_id']);
 
-                $estadoActual = 'BUENO';
+                $estadoActual = 'REGULAR';
 
                 if ($equipo->especificacionesLaptops) {
                     $estadoActual =
-                        $equipo->especificacionesLaptops->estado;
+                        $equipo->especificacionesLaptops->estado ?: 'REGULAR';
                 } elseif ($equipo->especificacionesEquipo) {
                     $estadoActual =
-                        $equipo->especificacionesEquipo->estado;
+                        $equipo->especificacionesEquipo->estado ?: 'REGULAR';
                 }
 
                 $prestamoEquipo = PrestamoEquipo::create([
@@ -458,6 +462,7 @@ class PrestamoController extends Controller
             'hora_inicio' => $prestamo->hora_inicio,
             'hora_fin' => $prestamo->hora_fin,
             'estado' => $prestamo->estado,
+            'observacion' => $prestamo->observacion,
 
             'equipos' => $prestamo->prestamoEquipos->map(
                 function ($prestamoEquipo) {
@@ -693,6 +698,10 @@ class PrestamoController extends Controller
                 'hora_inicio' => $request->hora_inicio,
                 'hora_fin' => $request->hora_fin,
                 'estado' => $estadoPrestamo,
+                // Observación general del préstamo (prestamos.observacion).
+                'observacion' => $request->filled('observacion')
+                    ? mb_strtoupper(trim($request->input('observacion')), 'UTF-8')
+                    : null,
             ]);
 
             // 4. Eliminar solamente los equipos que se retiraron
@@ -918,7 +927,7 @@ class PrestamoController extends Controller
                 $estadoActual =
                     $equipo->especificacionesLaptops?->estado
                     ?? $equipo->especificacionesEquipo?->estado
-                    ?? 'BUENO';
+                    ?? 'REGULAR';
 
                 $equipo->estado_actual = $estadoActual;
 
@@ -1014,7 +1023,7 @@ class PrestamoController extends Controller
                 $estadoActual =
                     $equipo->especificacionesLaptops?->estado
                     ?? $equipo->especificacionesEquipo?->estado
-                    ?? 'BUENO';
+                    ?? 'REGULAR';
 
                 $equipo->estado_actual = $estadoActual;
 

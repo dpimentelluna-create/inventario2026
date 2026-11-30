@@ -244,16 +244,16 @@ return 'borde-neutro';
                         $equipo = $prestamoEquipo->equipo;
                         $estadoEq = strtoupper($prestamoEquipo->estado ?? '');
 
-                        $observacionEquipo = $equipo?->especificacionesLaptops?->observaciones
-                            ?? $equipo?->especificacionesEquipo?->observaciones;
-
-                        $observacionEquipo = $observacionEquipo !== null
-                            ? trim($observacionEquipo)
-                            : null;
-
-                        $observacionPrestamo = $prestamoEquipo->observacion !== null
-                            ? trim($prestamoEquipo->observacion)
-                            : null;
+                        // Cada categoría se lee de su propia columna; ninguna sustituye a otra.
+                        // 1) Observación del equipo durante ESTE préstamo (prestamo_equipos.observacion).
+                        $obsEquipoPrestamo = trim((string) $prestamoEquipo->observacion);
+                        // 2) Observación permanente del equipo en inventario (equipos.observacion).
+                        $obsEquipoInventario = trim((string) $equipo?->observacion);
+                        // 3) Observaciones técnicas (especificaciones), cada una con su etiqueta.
+                        $laptopSpec = $equipo?->especificacionesLaptops;
+                        $equipoSpec = $equipo?->especificacionesEquipo;
+                        $obsTecnicaLaptop = trim((string) $laptopSpec?->observaciones);
+                        $obsTecnicaEquipo = trim((string) $equipoSpec?->observaciones);
                         @endphp
 
                         <div class="card tarjeta-equipo {{ $borde($estadoEq) }}">
@@ -305,16 +305,52 @@ return 'borde-neutro';
 
                             <div class="card-body cuerpo-equipo">
 
-                                {{-- OBSERVACIÓN PERMANENTE DEL EQUIPO --}}
+                                {{-- OBSERVACIÓN DEL EQUIPO DURANTE EL PRÉSTAMO --}}
                                 <div class="bloque-observacion mb-3">
                                     <div class="etiqueta mb-1">
                                         <i class="bi bi-pc-display me-1"></i>
-                                        OBSERVACIÓN DEL EQUIPO
+                                        OBSERVACIÓN DEL EQUIPO EN EL PRÉSTAMO
+                                        <span class="badge bg-primary ms-1">PRÉSTAMO</span>
+                                    </div>
+
+                                    <div class="texto-observacion {{ $obsEquipoPrestamo !== '' ? '' : 'text-muted' }}">{{ $obsEquipoPrestamo !== '' ? $obsEquipoPrestamo : '—' }}</div>
+                                </div>
+
+                                {{-- OBSERVACIÓN PERMANENTE DEL EQUIPO (INVENTARIO) --}}
+                                <div class="bloque-observacion mb-3">
+                                    <div class="etiqueta mb-1">
+                                        <i class="bi bi-archive me-1"></i>
+                                        OBSERVACIÓN PERMANENTE DEL EQUIPO
                                         <span class="badge bg-secondary ms-1">INVENTARIO</span>
                                     </div>
 
-                                    <div class="texto-observacion {{ $observacionEquipo ? '' : 'text-muted' }}">{{ $observacionEquipo ?: 'Sin observaciones registradas en el inventario.' }}</div>
+                                    <div class="texto-observacion {{ $obsEquipoInventario !== '' ? '' : 'text-muted' }}">{{ $obsEquipoInventario !== '' ? $obsEquipoInventario : '—' }}</div>
                                 </div>
+
+                                {{-- OBSERVACIONES TÉCNICAS (ESPECIFICACIONES) --}}
+                                @if ($laptopSpec)
+                                <div class="bloque-observacion mb-3">
+                                    <div class="etiqueta mb-1">
+                                        <i class="bi bi-cpu me-1"></i>
+                                        OBSERVACIÓN TÉCNICA — ESPECIFICACIONES LAPTOP
+                                        <span class="badge bg-info text-dark ms-1">TÉCNICA</span>
+                                    </div>
+
+                                    <div class="texto-observacion {{ $obsTecnicaLaptop !== '' ? '' : 'text-muted' }}">{{ $obsTecnicaLaptop !== '' ? $obsTecnicaLaptop : '—' }}</div>
+                                </div>
+                                @endif
+
+                                @if ($equipoSpec)
+                                <div class="bloque-observacion mb-3">
+                                    <div class="etiqueta mb-1">
+                                        <i class="bi bi-cpu me-1"></i>
+                                        OBSERVACIÓN TÉCNICA — ESPECIFICACIONES DEL EQUIPO
+                                        <span class="badge bg-info text-dark ms-1">TÉCNICA</span>
+                                    </div>
+
+                                    <div class="texto-observacion {{ $obsTecnicaEquipo !== '' ? '' : 'text-muted' }}">{{ $obsTecnicaEquipo !== '' ? $obsTecnicaEquipo : '—' }}</div>
+                                </div>
+                                @endif
 
                                 {{-- ACCESORIOS --}}
                                 <div class="cabecera-accesorios">
@@ -339,7 +375,8 @@ return 'borde-neutro';
                                                 <th>MARCA</th>
                                                 <th>N.º SERIE</th>
                                                 <th>ESTADO</th>
-                                                <th>OBSERVACIÓN</th>
+                                                <th>OBSERVACIÓN EN EL PRÉSTAMO</th>
+                                                <th>OBSERVACIÓN PERMANENTE (INVENTARIO)</th>
                                             </tr>
                                         </thead>
 
@@ -349,6 +386,8 @@ return 'borde-neutro';
                                             @php
                                             $acc = $prestamoAccesorio->accesorioEquipo;
                                             $estadoAcc = strtoupper($prestamoAccesorio->estado ?? '');
+                                            $obsAccPrestamo = trim((string) $prestamoAccesorio->observacion);
+                                            $obsAccInventario = trim((string) $acc?->observaciones);
                                             @endphp
 
                                             <tr>
@@ -377,8 +416,12 @@ return 'borde-neutro';
                                                     </span>
                                                 </td>
 
-                                                <td class="{{ $prestamoAccesorio->observacion ? '' : 'text-muted' }}">
-                                                    {{ $prestamoAccesorio->observacion ?: 'Sin observaciones' }}
+                                                <td class="{{ $obsAccPrestamo !== '' ? '' : 'text-muted' }}">
+                                                    {{ $obsAccPrestamo !== '' ? $obsAccPrestamo : '—' }}
+                                                </td>
+
+                                                <td class="{{ $obsAccInventario !== '' ? '' : 'text-muted' }}">
+                                                    {{ $obsAccInventario !== '' ? $obsAccInventario : '—' }}
                                                 </td>
                                             </tr>
 
@@ -413,15 +456,16 @@ return 'borde-neutro';
 
                     </div>
 
-                    {{-- OBSERVACIÓN ESPECÍFICA DEL PRÉSTAMO --}}
+                    {{-- OBSERVACIÓN GENERAL DEL PRÉSTAMO (prestamos.observacion) --}}
+                    @php $obsGeneral = trim((string) $prestamo->observacion); @endphp
                     <div class="bloque-observacion mb-3">
                         <div class="etiqueta mb-1">
                             <i class="bi bi-clipboard2-check me-1"></i>
-                            OBSERVACIÓN DEL PRÉSTAMO
+                            OBSERVACIÓN GENERAL DEL PRÉSTAMO
                             <span class="badge bg-primary ms-1">PRÉSTAMO</span>
                         </div>
 
-                        <div class="texto-observacion {{ $observacionPrestamo ? '' : 'text-muted' }}">{{ $observacionPrestamo ?: 'Sin observaciones registradas en este préstamo.' }}</div>
+                        <div class="texto-observacion {{ $obsGeneral !== '' ? '' : 'text-muted' }}">{{ $obsGeneral !== '' ? $obsGeneral : '—' }}</div>
                     </div>
 
                     {{-- ACCIONES INFERIORES --}}
