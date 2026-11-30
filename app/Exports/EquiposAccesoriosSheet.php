@@ -6,6 +6,7 @@ use App\Models\AccesoriosEquipo;
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithColumnWidths;
+use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
@@ -15,18 +16,36 @@ use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class EquiposAccesoriosSheet implements FromCollection, WithEvents, WithStyles, WithColumnWidths, WithTitle
+class EquiposAccesoriosSheet implements FromCollection, WithEvents, WithStyles, WithColumnWidths, WithTitle, WithCustomValueBinder
 {
+    use SeriesComoTexto;
+
     protected Collection $equipos;
+
+    protected ObservacionesExcelEquipos $observaciones;
 
     public function title(): string
     {
         return 'ACCESORIOS';
     }
 
-    public function __construct(Collection $equipos)
+    public function __construct(Collection $equipos, ?ObservacionesExcelEquipos $observaciones = null)
     {
         $this->equipos = $equipos;
+        $this->observaciones = $observaciones ?? new ObservacionesExcelEquipos($equipos);
+    }
+
+    /**
+     * Columnas de número de serie: D (accesorio) y H (equipo).
+     */
+    protected function columnasSerie(): array
+    {
+        return ['D', 'H'];
+    }
+
+    protected function filaInicioSerie(): int
+    {
+        return 7;
     }
 
     public function collection()
@@ -55,7 +74,7 @@ class EquiposAccesoriosSheet implements FromCollection, WithEvents, WithStyles, 
         // 1. Accesorios relacionados con los equipos seleccionados.
         foreach ($this->equipos as $equipo) {
             $tipoEquipo = mb_strtoupper($equipo->tipoEquipo->nombre ?? '-');
-            $serieEquipo = mb_strtoupper($equipo->num_serie ?? '-');
+            $serieEquipo = ObservacionesExcelEquipos::serie($equipo->num_serie);
 
             $accesorios = $equipo->accesoriosEquipos ?? collect();
 
@@ -64,9 +83,9 @@ class EquiposAccesoriosSheet implements FromCollection, WithEvents, WithStyles, 
                     $indice,
                     mb_strtoupper($accesorio->tipo ?? '-'),
                     mb_strtoupper($accesorio->marca ?? '-'),
-                    mb_strtoupper($accesorio->num_serie ?? '-'),
+                    ObservacionesExcelEquipos::serie($accesorio->num_serie),
                     mb_strtoupper($accesorio->estado ?? '-'),
-                    mb_strtoupper($accesorio->observaciones ?? '-'),
+                    $this->observaciones->observacionAccesorio($accesorio, true),
                     $tipoEquipo,
                     $serieEquipo,
                 ]);
@@ -87,6 +106,8 @@ class EquiposAccesoriosSheet implements FromCollection, WithEvents, WithStyles, 
             $accesoriosIndependientes = AccesoriosEquipo::query()
                 ->whereNull('equipo_id')
                 ->whereIn('ubicacion_id', $ubicacionIds)
+                // Indica en la misma consulta si el accesorio está en una baja vigente.
+                ->withExists(['bajasEquipos as en_baja_vigente' => fn ($q) => $q->where('estado', 'VIGENTE')])
                 ->orderBy('tipo')
                 ->orderBy('marca')
                 ->get();
@@ -96,9 +117,9 @@ class EquiposAccesoriosSheet implements FromCollection, WithEvents, WithStyles, 
                     $indice,
                     mb_strtoupper($accesorio->tipo ?? '-'),
                     mb_strtoupper($accesorio->marca ?? '-'),
-                    mb_strtoupper($accesorio->num_serie ?? '-'),
+                    ObservacionesExcelEquipos::serie($accesorio->num_serie),
                     mb_strtoupper($accesorio->estado ?? '-'),
-                    mb_strtoupper($accesorio->observaciones ?? '-'),
+                    $this->observaciones->observacionAccesorio($accesorio, true),
                     '-',
                     '-',
                 ]);
@@ -271,6 +292,9 @@ class EquiposAccesoriosSheet implements FromCollection, WithEvents, WithStyles, 
                     $sheet->getStyle('A7:A' . $highestRow)
                         ->getNumberFormat()
                         ->setFormatCode('00');
+
+                    // Números de serie con formato de celda TEXTO (@).
+                    $this->aplicarFormatoTextoSeries($sheet, $highestRow);
 
                     // Observaciones alineadas a la izquierda.
                     $sheet->getStyle('F7:F' . $highestRow)

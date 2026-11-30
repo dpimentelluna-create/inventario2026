@@ -8,24 +8,43 @@ use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
 use Maatwebsite\Excel\Concerns\WithColumnWidths;
+use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
 use Maatwebsite\Excel\Events\AfterSheet;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
 
-class EquiposInformacionGeneralSheet implements FromCollection, WithEvents, WithStyles, WithColumnWidths, WithTitle
+class EquiposInformacionGeneralSheet implements FromCollection, WithEvents, WithStyles, WithColumnWidths, WithTitle, WithCustomValueBinder
 {
+    use SeriesComoTexto;
+
     protected Collection $equipos;
+
+    protected ObservacionesExcelEquipos $observaciones;
 
     public function title(): string
     {
         return 'INFORMACION GENERAL';
     }
 
-    public function __construct(Collection $equipos)
+    public function __construct(Collection $equipos, ?ObservacionesExcelEquipos $observaciones = null)
     {
         $this->equipos = $equipos;
+        $this->observaciones = $observaciones ?? new ObservacionesExcelEquipos($equipos);
+    }
+
+    /**
+     * Columna de número de serie: C.
+     */
+    protected function columnasSerie(): array
+    {
+        return ['C'];
+    }
+
+    protected function filaInicioSerie(): int
+    {
+        return 7;
     }
 
     public function collection()
@@ -57,9 +76,7 @@ class EquiposInformacionGeneralSheet implements FromCollection, WithEvents, With
                 $equipo->tipoEquipo->nombre ?? '-'
             );
 
-            $serie = strtoupper(
-                $equipo->num_serie ?? '-'
-            );
+            $serie = ObservacionesExcelEquipos::serie($equipo->num_serie);
 
             $marca = strtoupper(
                 $equipo->marca ?? '-'
@@ -83,12 +100,8 @@ class EquiposInformacionGeneralSheet implements FromCollection, WithEvents, With
                 ? \Carbon\Carbon::parse($equipo->fecha_registro)->format('d/m/Y')
                 : '-';
 
-            $observacion = strtoupper(
-                $equipo->especificacionesLaptops->observaciones
-                    ?? $equipo->especificacionesEquipo->observaciones
-                    ?? $equipo->observacion
-                    ?? '-'
-            );
+            // Prioridad: DADO DE BAJA > PRESTADO EN 'UBICACIÓN' > observación original.
+            $observacion = $this->observaciones->observacionEquipo($equipo);
 
             $filas->push([
                 $indice,
@@ -328,6 +341,9 @@ class EquiposInformacionGeneralSheet implements FromCollection, WithEvents, With
                         ->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
                     $sheet->getStyle('A7:A' . $highestRow)->getNumberFormat()->setFormatCode('00');
+
+                    // Números de serie con formato de celda TEXTO (@).
+                    $this->aplicarFormatoTextoSeries($sheet, $highestRow);
                     $sheet->getStyle('I7:I' . $highestRow)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_LEFT);
 
                     $sheet->getStyle(

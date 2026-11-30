@@ -6,6 +6,7 @@ use App\Models\AccesoriosEquipo;
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithColumnWidths;
+use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
@@ -15,13 +16,31 @@ use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class InventarioCompletoSheet implements FromCollection, WithEvents, WithStyles, WithColumnWidths, WithTitle
+class InventarioCompletoSheet implements FromCollection, WithEvents, WithStyles, WithColumnWidths, WithTitle, WithCustomValueBinder
 {
+    use SeriesComoTexto;
+
     protected Collection $equipos;
 
-    public function __construct(Collection $equipos)
+    protected ObservacionesExcelEquipos $observaciones;
+
+    public function __construct(Collection $equipos, ?ObservacionesExcelEquipos $observaciones = null)
     {
         $this->equipos = $equipos;
+        $this->observaciones = $observaciones ?? new ObservacionesExcelEquipos($equipos);
+    }
+
+    /**
+     * Columnas de número de serie: C (equipo) y N (accesorio).
+     */
+    protected function columnasSerie(): array
+    {
+        return ['C', 'N'];
+    }
+
+    protected function filaInicioSerie(): int
+    {
+        return 11;
     }
 
     public function title(): string
@@ -43,13 +62,14 @@ class InventarioCompletoSheet implements FromCollection, WithEvents, WithStyles,
         // ========== EQUIPOS + ACCESORIOS RELACIONADOS ==========
         foreach ($this->equipos as $equipo) {
             $tipo     = strtoupper($equipo->tipoEquipo->nombre ?? '-');
-            $serie    = strtoupper($equipo->num_serie ?? '-');
+            $serie    = ObservacionesExcelEquipos::serie($equipo->num_serie);
             $marca    = strtoupper($equipo->marca ?? '-');
             $modelo   = strtoupper($equipo->modelo ?? '-');
 
             $procesador = '';
             $ram = '';
             $disco = '';
+            $sistemaOperativo = '';
             $color = '';
             $descripcion = '';
 
@@ -57,6 +77,7 @@ class InventarioCompletoSheet implements FromCollection, WithEvents, WithStyles,
                 $procesador = strtoupper($equipo->especificacionesLaptops->procesador ?? '');
                 $ram        = strtoupper($equipo->especificacionesLaptops->ram ?? '');
                 $disco      = strtoupper($equipo->especificacionesLaptops->disco_duro ?? '');
+                $sistemaOperativo = strtoupper($equipo->especificacionesLaptops->sistema_operativo ?? '');
                 $color      = strtoupper($equipo->especificacionesLaptops->color ?? '');
             } elseif ($equipo->especificacionesEquipo) {
                 $color      = strtoupper($equipo->especificacionesEquipo->color ?? '');
@@ -71,17 +92,14 @@ class InventarioCompletoSheet implements FromCollection, WithEvents, WithStyles,
 
             $ubicacion = strtoupper($equipo->ubicacione->nombre ?? '-');
 
-            $observacion = strtoupper(
-                $equipo->especificacionesLaptops->observaciones
-                    ?? $equipo->especificacionesEquipo->observaciones
-                    ?? $equipo->observacion
-                    ?? '-'
-            );
+            // Prioridad: DADO DE BAJA > PRESTADO EN 'UBICACIÓN' > observación original.
+            $observacion = $this->observaciones->observacionEquipo($equipo);
 
             $detalles = [];
             if ($procesador !== '') $detalles[] = 'PROCESADOR: ' . $procesador;
             if ($ram !== '')        $detalles[] = 'RAM: ' . $ram;
             if ($disco !== '')      $detalles[] = 'DISCO DURO: ' . $disco;
+            if ($sistemaOperativo !== '') $detalles[] = 'SISTEMA OPERATIVO: ' . $sistemaOperativo;
             if ($descripcion !== '') $detalles[] = 'DESCRIPCIÓN: ' . $descripcion;
 
             $detallesTexto = !empty($detalles) ? implode("\n", $detalles) : '-';
@@ -105,9 +123,9 @@ class InventarioCompletoSheet implements FromCollection, WithEvents, WithStyles,
                         $observacion, $detallesTexto, $color ?: '-',
                         strtoupper($accesorio->tipo ?? '-'),
                         strtoupper($accesorio->marca ?? '-'),
-                        strtoupper($accesorio->num_serie ?? '-'),
+                        ObservacionesExcelEquipos::serie($accesorio->num_serie),
                         strtoupper($accesorio->estado ?? '-'),
-                        strtoupper($accesorio->observaciones ?? '-'),
+                        $this->observaciones->observacionAccesorio($accesorio),
                     ]);
                 }
             }
@@ -120,7 +138,9 @@ class InventarioCompletoSheet implements FromCollection, WithEvents, WithStyles,
 
         $query = AccesoriosEquipo::query()
             ->whereNull('equipo_id')
-            ->with('ubicacion');
+            ->with('ubicacion')
+            // Indica en la misma consulta si el accesorio está en una baja vigente.
+            ->withExists(['bajasEquipos as en_baja_vigente' => fn ($q) => $q->where('estado', 'VIGENTE')]);
 
         if ($ubicacionIds->isNotEmpty()) {
             $query->whereIn('ubicacion_id', $ubicacionIds);
@@ -136,9 +156,9 @@ class InventarioCompletoSheet implements FromCollection, WithEvents, WithStyles,
                 '-', '-', '-', '-',
                 strtoupper($accesorio->tipo ?? '-'),
                 strtoupper($accesorio->marca ?? '-'),
-                strtoupper($accesorio->num_serie ?? '-'),
+                ObservacionesExcelEquipos::serie($accesorio->num_serie),
                 strtoupper($accesorio->estado ?? '-'),
-                strtoupper($accesorio->observaciones ?? '-'),
+                $this->observaciones->observacionAccesorio($accesorio),
             ]);
             $indice++;
         }
@@ -391,6 +411,9 @@ class InventarioCompletoSheet implements FromCollection, WithEvents, WithStyles,
                     ]);
 
                     $sheet->getStyle('A11:A' . $highestRow)->getNumberFormat()->setFormatCode('00');
+
+                    // Números de serie con formato de celda TEXTO (@).
+                    $this->aplicarFormatoTextoSeries($sheet, $highestRow);
                     $sheet->getStyle('I11:I' . $highestRow)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_LEFT);
                     $sheet->getStyle('J11:J' . $highestRow)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_LEFT);
                     $sheet->getStyle('P11:P' . $highestRow)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_LEFT);

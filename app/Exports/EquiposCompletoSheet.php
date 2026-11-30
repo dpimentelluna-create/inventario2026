@@ -5,6 +5,7 @@ namespace App\Exports;
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithColumnWidths;
+use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
@@ -14,18 +15,36 @@ use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class EquiposCompletoSheet implements FromCollection, WithEvents, WithStyles, WithColumnWidths, WithTitle
+class EquiposCompletoSheet implements FromCollection, WithEvents, WithStyles, WithColumnWidths, WithTitle, WithCustomValueBinder
 {
+    use SeriesComoTexto;
+
     protected Collection $equipos;
+
+    protected ObservacionesExcelEquipos $observaciones;
 
     public function title(): string
     {
         return 'EQUIPOS COMPLETO';
     }
 
-    public function __construct(Collection $equipos)
+    public function __construct(Collection $equipos, ?ObservacionesExcelEquipos $observaciones = null)
     {
         $this->equipos = $equipos;
+        $this->observaciones = $observaciones ?? new ObservacionesExcelEquipos($equipos);
+    }
+
+    /**
+     * Columnas de número de serie: C (equipo) y N (accesorios).
+     */
+    protected function columnasSerie(): array
+    {
+        return ['C', 'N'];
+    }
+
+    protected function filaInicioSerie(): int
+    {
+        return 8;
     }
 
     public function collection()
@@ -40,13 +59,14 @@ class EquiposCompletoSheet implements FromCollection, WithEvents, WithStyles, Wi
 
         foreach ($this->equipos as $equipo) {
             $tipo = strtoupper($equipo->tipoEquipo->nombre ?? '-');
-            $serie = strtoupper($equipo->num_serie ?? '-');
+            $serie = ObservacionesExcelEquipos::serie($equipo->num_serie);
             $marca = strtoupper($equipo->marca ?? '-');
             $modelo = strtoupper($equipo->modelo ?? '-');
 
             $procesador = '';
             $ram = '';
             $disco = '';
+            $sistemaOperativo = '';
             $color = '';
             $descripcion = '';
 
@@ -54,6 +74,7 @@ class EquiposCompletoSheet implements FromCollection, WithEvents, WithStyles, Wi
                 $procesador = strtoupper($equipo->especificacionesLaptops->procesador ?? '');
                 $ram = strtoupper($equipo->especificacionesLaptops->ram ?? '');
                 $disco = strtoupper($equipo->especificacionesLaptops->disco_duro ?? '');
+                $sistemaOperativo = strtoupper($equipo->especificacionesLaptops->sistema_operativo ?? '');
                 $color = strtoupper($equipo->especificacionesLaptops->color ?? '');
             } elseif ($equipo->especificacionesEquipo) {
                 $color = strtoupper($equipo->especificacionesEquipo->color ?? '');
@@ -68,12 +89,8 @@ class EquiposCompletoSheet implements FromCollection, WithEvents, WithStyles, Wi
 
             $ubicacion = strtoupper($equipo->ubicacione->nombre ?? '-');
 
-            $observacion = strtoupper(
-                $equipo->especificacionesLaptops->observaciones
-                    ?? $equipo->especificacionesEquipo->observaciones
-                    ?? $equipo->observacion
-                    ?? '-'
-            );
+            // Prioridad: DADO DE BAJA > PRESTADO EN 'UBICACIÓN' > observación original.
+            $observacion = $this->observaciones->observacionEquipo($equipo);
 
             $detalles = [];
 
@@ -85,6 +102,9 @@ class EquiposCompletoSheet implements FromCollection, WithEvents, WithStyles, Wi
             }
             if ($disco !== '') {
                 $detalles[] = 'DISCO DURO: ' . $disco;
+            }
+            if ($sistemaOperativo !== '') {
+                $detalles[] = 'SISTEMA OPERATIVO: ' . $sistemaOperativo;
             }
             if ($descripcion !== '') {
                 $detalles[] = 'DESCRIPCIÓN: ' . $descripcion;
@@ -101,9 +121,9 @@ class EquiposCompletoSheet implements FromCollection, WithEvents, WithStyles, Wi
             foreach ($equipo->accesoriosEquipos ?? [] as $accesorio) {
                 $tiposAccesorios[] = strtoupper($accesorio->tipo ?? '-');
                 $marcasAccesorios[] = strtoupper($accesorio->marca ?? '-');
-                $seriesAccesorios[] = strtoupper($accesorio->num_serie ?? '-');
+                $seriesAccesorios[] = ObservacionesExcelEquipos::serie($accesorio->num_serie);
                 $estadosAccesorios[] = strtoupper($accesorio->estado ?? '-');
-                $observacionesAccesorios[] = strtoupper($accesorio->observaciones ?? '-');
+                $observacionesAccesorios[] = $this->observaciones->observacionAccesorio($accesorio);
             }
 
             $filas->push([
@@ -314,6 +334,9 @@ class EquiposCompletoSheet implements FromCollection, WithEvents, WithStyles, Wi
                     ]);
 
                     $sheet->getStyle('A8:A' . $highestRow)->getNumberFormat()->setFormatCode('00');
+
+                    // Números de serie con formato de celda TEXTO (@).
+                    $this->aplicarFormatoTextoSeries($sheet, $highestRow);
                     $sheet->getStyle('I8:I' . $highestRow)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_LEFT);
                     $sheet->getStyle('J8:J' . $highestRow)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_LEFT);
                     $sheet->getStyle('P8:P' . $highestRow)->getAlignment()->setHorizontal(Alignment::HORIZONTAL_LEFT);
