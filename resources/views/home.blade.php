@@ -583,7 +583,7 @@
 
              {{-- MANUAL DEL USUARIO --}}
              <div class="col-12 col-sm-6">
-                 <div class="dashboard-modulo dashboard-modulo-pendiente">
+                 <a href="{{ route('manual.index') }}" class="dashboard-modulo">
                      <div class="dashboard-modulo-icono">
                          <i class="fas fa-book-open"></i>
                      </div>
@@ -595,11 +595,9 @@
                              Consulta las instrucciones para utilizar los módulos
                              y realizar las tareas frecuentes.
                          </p>
-                         <span class="text-muted">
-                             <i class="fas fa-clock me-1"></i>PRÓXIMAMENTE
-                         </span>
+                         <span>CONSULTAR <i class="fas fa-arrow-right ms-1"></i></span>
                      </div>
-                 </div>
+                 </a>
              </div>
 
          </div>

@@ -1,0 +1,2291 @@
+{
+ "meta": {
+  "institucion": "I.E. 88021 Alfonso Ugarte",
+  "sistema": "Inventario de Equipos Tecnológicos 2026",
+  "titulo": "MANUAL DEL USUARIO",
+  "area": "Área de Innovación y Soporte Tecnológico",
+  "version": "1.0",
+  "fecha": "Noviembre de 2026"
+ },
+ "apartados_modulo": [
+  "Objetivo del módulo",
+  "Funciones principales",
+  "Botones y herramientas",
+  "Procedimientos de uso",
+  "Consideraciones importantes",
+  "Recomendaciones"
+ ],
+ "capitulos": [
+  {
+   "id": "1",
+   "titulo": "Presentación",
+   "secciones": [
+    {
+     "titulo": "Objetivo del manual",
+     "bloques": [
+      {
+       "t": "p",
+       "x": "Este manual explica, paso a paso, cómo usar el sistema **Inventario de Equipos Tecnológicos 2026** de la I.E. 88021 Alfonso Ugarte."
+      },
+      {
+       "t": "p",
+       "x": "Está escrito para que cualquier persona de la institución pueda consultarlo, aunque no tenga conocimientos de informática. Cada módulo se puede leer por separado: busque en el índice el módulo que necesita y siga sus instrucciones."
+      }
+     ]
+    },
+    {
+     "titulo": "Finalidad del sistema",
+     "bloques": [
+      {
+       "t": "p",
+       "x": "El sistema sirve para llevar un control ordenado de los equipos tecnológicos de la institución. Con él se puede:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Registrar los **equipos** y sus **accesorios**, con su estado y su ubicación.",
+        "Registrar a las personas que **solicitan** equipos y los **préstamos** que se les entregan.",
+        "Registrar las **bajas administrativas** cuando un equipo sale de la institución.",
+        "Consultar la información con búsquedas y filtros, e imprimir fichas.",
+        "Obtener **actas de préstamo** y listados en **PDF** o **Excel**."
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Alcance del manual",
+     "bloques": [
+      {
+       "t": "p",
+       "x": "Este manual describe el uso diario del sistema: cómo ingresar, cómo se organiza la pantalla y cómo trabajar en cada uno de sus ocho módulos: Equipos, Accesorios Equipo, Préstamos, Bajas Administrativas, Solicitantes, Tipos Equipos, Ubicaciones y Usuarios."
+      },
+      {
+       "t": "p",
+       "x": "No explica la instalación del sistema ni su mantenimiento técnico."
+      }
+     ]
+    },
+    {
+     "titulo": "Usuarios a quienes está dirigido",
+     "bloques": [
+      {
+       "t": "p",
+       "x": "El manual está dirigido al personal de la institución que usa el sistema. Cada cuenta tiene uno de tres roles, que determina lo que se puede hacer:"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Rol",
+        "Qué puede hacer"
+       ],
+       "filas": [
+        [
+         "Administrador",
+         "Todo: consultar, registrar, modificar y eliminar; además administra las cuentas de usuario y las bajas administrativas."
+        ],
+        [
+         "Registrador",
+         "Consultar, registrar, modificar y eliminar registros. No administra usuarios ni bajas administrativas."
+        ],
+        [
+         "Consulta",
+         "Solo consultar información, imprimir fichas y exportar listados. No registra, modifica ni elimina."
+        ]
+       ]
+      },
+      {
+       "t": "nota",
+       "tipo": "consejo",
+       "x": "Si en su pantalla no aparece un botón que este manual menciona, es probable que su rol no tenga permiso para esa acción."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "titulo": "Acceso al sistema",
+   "secciones": [
+    {
+     "titulo": "Cómo ingresar al sistema",
+     "bloques": [
+      {
+       "t": "p",
+       "x": "El sistema se usa desde el navegador de internet. Abra el navegador e ingrese la dirección del sistema que le haya indicado el Área de Innovación y Soporte Tecnológico."
+      },
+      {
+       "t": "p",
+       "x": "Se mostrará la **portada** del sistema. Allí encontrará el botón **Iniciar sesión** en la parte derecha de la barra superior y el botón **INGRESAR AL SISTEMA** en el centro de la página. Ambos llevan a la pantalla de acceso."
+      },
+      {
+       "t": "captura",
+       "pie": "Portada del sistema, sin haber iniciado sesión.",
+       "pantalla": "Portada (dirección principal del sistema) con los botones «Iniciar sesión» e «INGRESAR AL SISTEMA» visibles."
+      }
+     ]
+    },
+    {
+     "titulo": "Cómo iniciar sesión",
+     "bloques": [
+      {
+       "t": "ol",
+       "items": [
+        "En la portada, presione **INGRESAR AL SISTEMA**.",
+        "Escriba su **correo electrónico** en el campo CORREO ELECTRÓNICO.",
+        "Escriba su **contraseña** en el campo CONTRASEÑA.",
+        "Si lo desea, marque **Recordarme**.",
+        "Presione **INGRESAR AL SISTEMA**."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Si los datos son correctos, el sistema muestra la pantalla de **Inicio**."
+      },
+      {
+       "t": "sub",
+       "x": "Primer ingreso"
+      },
+      {
+       "t": "p",
+       "x": "Cuando el administrador crea una cuenta o restablece una contraseña, el sistema pide cambiarla en el siguiente ingreso. Aparece la pantalla **Cambiar contraseña** y no se puede usar el resto del sistema hasta completarla."
+      },
+      {
+       "t": "sub",
+       "x": "Mensajes que puede ver"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Mensaje",
+        "Qué significa"
+       ],
+       "filas": [
+        [
+         "Ingrese su correo electrónico. / Ingrese su contraseña.",
+         "Dejó un campo vacío."
+        ],
+        [
+         "El correo electrónico no es válido.",
+         "El texto escrito no tiene forma de correo."
+        ],
+        [
+         "Las credenciales ingresadas no son correctas.",
+         "El correo o la contraseña no coinciden, o la cuenta está desactivada."
+        ],
+        [
+         "Demasiados intentos de inicio de sesión. Intente nuevamente en … segundos.",
+         "Hubo 5 intentos fallidos. Espere el tiempo indicado (hasta 5 minutos) y vuelva a intentar."
+        ]
+       ],
+       "anchos": [
+        7.4,
+        9.0
+       ]
+      },
+      {
+       "t": "nota",
+       "tipo": "importante",
+       "x": "Si olvidó su contraseña, el sistema no la recupera automáticamente. Solicite a un administrador que la restablezca."
+      },
+      {
+       "t": "captura",
+       "pie": "Pantalla de acceso con un mensaje de error de credenciales.",
+       "pantalla": "Pantalla de inicio de sesión después de escribir una contraseña incorrecta (mensaje «Las credenciales ingresadas no son correctas.»)."
+      }
+     ]
+    },
+    {
+     "titulo": "Elementos de la pantalla de acceso",
+     "bloques": [
+      {
+       "t": "tabla",
+       "cab": [
+        "Elemento",
+        "Para qué sirve"
+       ],
+       "filas": [
+        [
+         "Panel izquierdo",
+         "Muestra el nombre del sistema y el escudo de la institución."
+        ],
+        [
+         "CORREO ELECTRÓNICO",
+         "Aquí se escribe el correo de su cuenta."
+        ],
+        [
+         "CONTRASEÑA",
+         "Aquí se escribe su contraseña."
+        ],
+        [
+         "Recordarme",
+         "Casilla opcional para recordar la sesión en ese equipo."
+        ],
+        [
+         "INGRESAR AL SISTEMA",
+         "Envía los datos y entra al sistema."
+        ],
+        [
+         "Volver a la portada",
+         "Regresa a la página de presentación."
+        ]
+       ]
+      },
+      {
+       "t": "captura",
+       "pie": "Pantalla de acceso completa.",
+       "pantalla": "Pantalla de inicio de sesión (/login) con los campos vacíos."
+      }
+     ]
+    },
+    {
+     "titulo": "Cómo cerrar sesión",
+     "bloques": [
+      {
+       "t": "ol",
+       "items": [
+        "En la parte inferior del menú lateral, presione su **nombre**.",
+        "En la lista que se abre, elija **Cerrar sesión**.",
+        "El sistema pregunta «¿Deseas cerrar sesión?». Presione **Sí, cerrar sesión** (o **Cancelar** para seguir trabajando)."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Al cerrar sesión se vuelve a la pantalla de acceso. Para volver a entrar deberá escribir otra vez su correo y su contraseña."
+      },
+      {
+       "t": "nota",
+       "tipo": "consejo",
+       "x": "Cierre siempre su sesión al terminar, sobre todo si el computador lo usan otras personas."
+      },
+      {
+       "t": "captura",
+       "pie": "Menú de usuario desplegado en la parte inferior del menú lateral.",
+       "pantalla": "Menú lateral con el nombre del usuario abierto, mostrando «Cambiar contraseña» y «Cerrar sesión»."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "titulo": "Interfaz general del sistema",
+   "secciones": [
+    {
+     "titulo": "Inicio (panel principal)",
+     "bloques": [
+      {
+       "t": "p",
+       "x": "Al entrar al sistema se muestra el **Panel de control**, con un resumen del estado del inventario. Contiene:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Seis tarjetas de resumen:** total de equipos, en buen estado, estado regular, malogrados, dados de baja y préstamos activos. Cada tarjeta es un enlace que abre la lista correspondiente ya filtrada.",
+        "**Tipos de equipos** y **Ubicaciones registradas:** tarjetas con accesos para consultarlos.",
+        "**Equipos por tipo** y **Equipos por ubicación:** tablas con el total de equipos de cada uno.",
+        "**Accesos a los módulos** (Préstamos, Equipos, Accesorios de equipo, Solicitantes y, solo para administradores, Usuarios), con el botón INGRESAR.",
+        "**Información del sistema:** cantidad de registros en cada módulo."
+       ]
+      },
+      {
+       "t": "nota",
+       "tipo": "importante",
+       "x": "Las tarjetas del Inicio cuentan los equipos que están EN INVENTARIO; los equipos dados de baja se muestran aparte en su propia tarjeta."
+      },
+      {
+       "t": "captura",
+       "pie": "Panel de control (Inicio) completo.",
+       "pantalla": "Pantalla de Inicio después de iniciar sesión, con las tarjetas de resumen visibles."
+      }
+     ]
+    },
+    {
+     "titulo": "Menú lateral",
+     "bloques": [
+      {
+       "t": "p",
+       "x": "El menú está a la izquierda de la pantalla y permite pasar de un módulo a otro. La opción en la que usted está se resalta. El botón de tres rayas ( ☰ ) de la parte superior oculta o muestra el menú; el sistema recuerda su elección."
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Opción",
+        "Para qué sirve",
+        "Quién la ve"
+       ],
+       "filas": [
+        [
+         "Inicio",
+         "Panel de control con el resumen general.",
+         "Todos"
+        ],
+        [
+         "Préstamos",
+         "Registrar y controlar préstamos de equipos.",
+         "Todos"
+        ],
+        [
+         "Equipos",
+         "Registrar y consultar equipos.",
+         "Todos"
+        ],
+        [
+         "Bajas Administrativas",
+         "Registrar la salida de equipos de la institución.",
+         "Solo administrador"
+        ],
+        [
+         "Accesorios Equipo",
+         "Registrar y consultar accesorios.",
+         "Todos"
+        ],
+        [
+         "Solicitantes",
+         "Registrar a las personas que piden equipos.",
+         "Todos"
+        ],
+        [
+         "Tipos Equipos",
+         "Categorías de equipos.",
+         "Todos"
+        ],
+        [
+         "Ubicaciones",
+         "Ambientes donde están los equipos.",
+         "Todos"
+        ],
+        [
+         "Manual del Usuario",
+         "Este manual.",
+         "Todos"
+        ],
+        [
+         "Usuarios",
+         "Cuentas de acceso al sistema.",
+         "Solo administrador"
+        ]
+       ],
+       "anchos": [
+        4.4,
+        8.4,
+        3.6
+       ]
+      },
+      {
+       "t": "captura",
+       "pie": "Menú lateral completo.",
+       "pantalla": "Menú lateral con todas las opciones visibles (con una cuenta de administrador)."
+      }
+     ]
+    },
+    {
+     "titulo": "Menú de usuario",
+     "bloques": [
+      {
+       "t": "p",
+       "x": "En la parte inferior del menú lateral se muestra un círculo con la inicial de su nombre y su nombre completo. Al presionarlo se abre una lista con:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Cambiar contraseña:** abre la pantalla para cambiar su propia contraseña.",
+        "**Cerrar sesión:** termina su sesión (vea el apartado 2.4)."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Debajo se muestran su **rol** (Administrador, Registrador o Consulta) y la etiqueta **Sesión activa**."
+      },
+      {
+       "t": "sub",
+       "x": "Cómo cambiar su contraseña"
+      },
+      {
+       "t": "ol",
+       "items": [
+        "Abra el menú de usuario y elija **Cambiar contraseña**.",
+        "Escriba su **contraseña actual**.",
+        "Escriba la **nueva contraseña** y repítala en **Confirmar nueva contraseña**.",
+        "Presione **Guardar**."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "La nueva contraseña debe ser distinta de la actual, tener entre 10 y 64 caracteres y contener al menos una mayúscula, una minúscula y un número."
+      }
+     ]
+    },
+    {
+     "titulo": "Tablas y listados",
+     "bloques": [
+      {
+       "t": "p",
+       "x": "Cada módulo muestra sus registros en una tabla. Todas las tablas tienen las mismas herramientas:"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Herramienta",
+        "Qué hace"
+       ],
+       "filas": [
+        [
+         "Mostrar … registros por página",
+         "Elige cuántas filas se ven a la vez: 5, 10, 25 o 100 (al inicio se muestran 10)."
+        ],
+        [
+         "Buscar",
+         "Escriba una palabra o número y la tabla muestra solo las filas que lo contienen."
+        ],
+        [
+         "Encabezados de columna",
+         "Al presionar uno, la tabla se ordena de menor a mayor; al presionarlo otra vez, de mayor a menor. Para ordenar por dos columnas, mantenga presionada la tecla Shift y presione el segundo encabezado."
+        ],
+        [
+         "Paginación",
+         "Botones << (primera página), < (anterior), números de página, > (siguiente) y >> (última)."
+        ],
+        [
+         "Mostrando … de … registros",
+         "Texto al pie que indica cuántos registros se ven y cuántos hay en total."
+        ]
+       ]
+      },
+      {
+       "t": "sub",
+       "x": "Filtros"
+      },
+      {
+       "t": "p",
+       "x": "Los módulos Equipos, Accesorios Equipo, Préstamos y Bajas Administrativas tienen además un botón **FILTROS** que abre un panel con campos para buscar con más precisión. En todos ellos:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Los criterios se pueden **combinar**.",
+        "Cada campo tiene una **X** que borra solo ese campo.",
+        "**LIMPIAR FILTROS** borra todos los campos; **APLICAR FILTROS** aplica los criterios y lleva la vista a la tabla.",
+        "El sistema muestra cuántas coincidencias encontró y recuerda los filtros cuando usted vuelve al módulo."
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Botones de acciones",
+     "bloques": [
+      {
+       "t": "p",
+       "x": "En la columna **Acciones** de cada fila hay botones pequeños con íconos:"
+      },
+      {
+       "t": "tabla",
+       "cab": [
+        "Botón",
+        "Qué hace"
+       ],
+       "filas": [
+        [
+         "Ver (ícono de ojo)",
+         "Abre la ficha con todos los datos del registro."
+        ],
+        [
+         "Editar (ícono de lápiz)",
+         "Abre el formulario para corregir los datos. Solo lo ven los roles Administrador y Registrador."
+        ],
+        [
+         "Eliminar (ícono de tacho)",
+         "Elimina el registro, después de pedir confirmación. Solo lo ven los roles Administrador y Registrador."
+        ]
+       ]
+      },
+      {
+       "t": "sub",
+       "x": "Atajos de teclado"
+      },
+      {
+       "t": "p",
+       "x": "En los listados puede usar el teclado cuando **no** esté escribiendo en un campo:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Tecla **+** : abre el formulario para registrar un nuevo elemento (Equipos, Accesorios, Préstamos, Solicitantes, Tipos Equipos y Ubicaciones).",
+        "Tecla **F** : abre o cierra el panel de filtros (Equipos, Accesorios Equipo y Préstamos)."
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Mensajes de confirmación y notificaciones",
+     "bloques": [
+      {
+       "t": "p",
+       "x": "El sistema se comunica con usted de dos maneras:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Notificaciones:** mensajes breves que aparecen en la esquina superior derecha y desaparecen solos en unos segundos. Verde: la operación se realizó. Amarillo: aviso. Rojo: error o eliminación.",
+        "**Ventanas de confirmación:** antes de eliminar un registro, cerrar sesión o abandonar un formulario con cambios, el sistema pregunta si desea continuar. Lea el mensaje antes de presionar el botón de confirmar; **Cancelar** deja todo como estaba."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Después de registrar o modificar un dato, la fila correspondiente se resalta un momento en el listado, para que la ubique fácilmente."
+      },
+      {
+       "t": "captura",
+       "pie": "Notificación de confirmación en la esquina superior derecha.",
+       "pantalla": "Cualquier listado justo después de guardar un registro (se ve el mensaje verde y la fila resaltada)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "titulo": "Módulos del sistema",
+   "intro": "Cada módulo se explica con el mismo orden: objetivo, funciones principales, botones y herramientas, procedimientos de uso, consideraciones importantes y recomendaciones. Los nombres son los mismos del menú lateral.",
+   "modulos": [
+    {
+     "id": "4.1",
+     "nombre": "Equipos",
+     "apartados": [
+      [
+       {
+        "t": "p",
+        "x": "El módulo **Equipos** permite registrar, consultar y administrar los equipos tecnológicos de la institución: sus datos de identificación, especificaciones, ubicación, estado, situación administrativa y accesorios."
+       },
+       {
+        "t": "p",
+        "x": "Incluye tarjetas de resumen, un panel de **filtrado rápido**, exportación a Excel y PDF y una ficha imprimible de cada equipo."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "**Registrar** un equipo nuevo en tres partes: datos del equipo, especificaciones y accesorios.",
+         "**Ver el resumen** del inventario en cuatro tarjetas: total de equipos, buen estado, estado regular y malogrados. Los números cambian según la búsqueda y los filtros que esté usando.",
+         "**Buscar y ordenar** el listado.",
+         "**Filtrar** con el panel FILTRADO RÁPIDO.",
+         "**Exportar** el listado a Excel o PDF.",
+         "**Ver** la ficha de un equipo, **editarlo** o **eliminarlo**."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Listado de Equipos con las cuatro tarjetas de resumen en la parte superior.",
+        "pantalla": "Equipos → listado completo con las cuatro tarjetas (TOTAL DE EQUIPOS, BUEN ESTADO, ESTADO REGULAR, MALOGRADOS)."
+       }
+      ],
+      [
+       {
+        "t": "tabla",
+        "cab": [
+         "Botón o herramienta",
+         "Qué hace"
+        ],
+        "filas": [
+         [
+          "Registrar Nuevo Equipo",
+          "Abre el formulario de registro (también con la tecla +)."
+         ],
+         [
+          "Exportar",
+          "Menú con dos opciones: Excel y PDF."
+         ],
+         [
+          "FILTROS",
+          "Abre o cierra el panel de filtrado rápido (también con la tecla F). Muestra un número cuando hay filtros aplicados."
+         ],
+         [
+          "Mostrar … registros por página",
+          "Elige cuántas filas se ven: 5, 10, 25 o 100."
+         ],
+         [
+          "Buscar",
+          "Búsqueda rápida en todas las columnas de la tabla."
+         ],
+         [
+          "Encabezados",
+          "Ordenan de menor a mayor y de mayor a menor. Con Shift se ordena por dos columnas."
+         ],
+         [
+          "Paginación",
+          "<< primera, < anterior, números de página, > siguiente, >> última."
+         ],
+         [
+          "Ver / Editar / Eliminar",
+          "Botones de cada fila (Editar y Eliminar solo para Administrador y Registrador)."
+         ]
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Columnas del listado"
+       },
+       {
+        "t": "p",
+        "x": "No (número del equipo), Tipo, N.º Serie, Marca, Modelo, Estado, Ubicación, Fecha, Observación y Acciones. Al inicio el listado se muestra ordenado por Fecha, del más reciente al más antiguo."
+       },
+       {
+        "t": "sub",
+        "x": "Campos del panel FILTRADO RÁPIDO"
+       },
+       {
+        "t": "tabla",
+        "cab": [
+         "Campo",
+         "Cómo se usa"
+        ],
+        "filas": [
+         [
+          "ID",
+          "Escriba el número del equipo. Solo acepta números y busca ese número exacto (el 1 no trae el 12)."
+         ],
+         [
+          "N.º SERIE",
+          "Escriba al menos 3 caracteres y elija una sugerencia."
+         ],
+         [
+          "UBICACIÓN",
+          "Escriba o elija una ubicación registrada."
+         ],
+         [
+          "TIPO",
+          "Escriba o elija un tipo. Al elegirlo se habilita MARCA."
+         ],
+         [
+          "MARCA",
+          "Muestra las marcas del tipo elegido. Al elegirla se habilita MODELO."
+         ],
+         [
+          "MODELO",
+          "Muestra los modelos de la marca elegida."
+         ],
+         [
+          "COLOR",
+          "Escriba o elija un color."
+         ],
+         [
+          "ESTADO",
+          "BUENO, REGULAR o MALOGRADO."
+         ],
+         [
+          "SITUACIÓN ADMINISTRATIVA",
+          "EN INVENTARIO (valor inicial), DE BAJA o TODOS."
+         ],
+         [
+          "FECHA",
+          "Escriba la fecha, elíjala en el calendario o presione HOY."
+         ]
+        ]
+       },
+       {
+        "t": "p",
+        "x": "Los campos se distribuyen en tres filas. Cada campo tiene una **X** para borrarlo. **LIMPIAR FILTROS** borra todos; **APLICAR FILTROS** aplica y lleva la vista a la tabla. Los resultados también se actualizan mientras escribe."
+       },
+       {
+        "t": "captura",
+        "pie": "Panel FILTRADO RÁPIDO abierto, con sus tres filas de campos.",
+        "pantalla": "Equipos → botón FILTROS presionado: panel FILTRADO RÁPIDO completo (ID, N.º serie, ubicación / tipo, marca, modelo, color / estado, situación, fecha)."
+       }
+      ],
+      [
+       {
+        "t": "sub",
+        "x": "Registrar un equipo"
+       },
+       {
+        "t": "ol",
+        "items": [
+         "En el menú lateral, presione **Equipos**.",
+         "Presione **Registrar Nuevo Equipo**.",
+         "**Parte 1 – Datos del equipo.** Elija el **tipo** (escriba para buscar; si no existe, elija **OTRO** y escriba el nuevo tipo). Complete **N.º de serie**, **marca** y **modelo**. Elija la **ubicación**. La **fecha de registro** aparece con la fecha de hoy; puede cambiarla o presionar HOY.",
+         "**Parte 2 – Especificaciones.** Los campos dependen del tipo. Si el tipo es **LAPTOP**: procesador, memoria RAM, disco duro, sistema operativo, color, estado y observaciones. Para los demás tipos: descripción, color, estado y observaciones. El estado puede ser BUENO, REGULAR o MALOGRADO.",
+         "**Parte 3 – Accesorios.** Si el equipo tiene accesorios, presione **AGREGAR ACCESORIO** y complete tipo, marca, N.º de serie, estado y observaciones. Si no tiene, continúe sin agregar.",
+         "Presione **Guardar**. El sistema vuelve al listado y resalta el equipo registrado."
+        ]
+       },
+       {
+        "t": "p",
+        "x": "Cada parte se habilita cuando completa los campos obligatorios de la anterior. Los campos obligatorios llevan asterisco (*)."
+       },
+       {
+        "t": "captura",
+        "pie": "Formulario de registro de equipo, Parte 1.",
+        "pantalla": "Equipos → Registrar Nuevo Equipo: formulario con la Parte 1 completa."
+       },
+       {
+        "t": "sub",
+        "x": "Buscar y filtrar equipos"
+       },
+       {
+        "t": "ol",
+        "items": [
+         "Para una búsqueda simple, escriba en **Buscar** (arriba a la derecha de la tabla).",
+         "Para filtrar, presione **FILTROS** y complete los campos que necesite.",
+         "Los resultados se actualizan mientras escribe. Revise el mensaje «SE ENCONTRARON … COINCIDENCIAS» y las tarjetas de resumen.",
+         "Para empezar de nuevo, presione **LIMPIAR FILTROS**."
+        ]
+       },
+       {
+        "t": "nota",
+        "tipo": "importante",
+        "x": "El listado muestra al inicio solo los equipos EN INVENTARIO. Para ver los equipos dados de baja, cambie SITUACIÓN ADMINISTRATIVA a DE BAJA o TODOS. Buscar por ID no cambia esta situación."
+       },
+       {
+        "t": "sub",
+        "x": "Exportar"
+       },
+       {
+        "t": "ol",
+        "items": [
+         "Deje en la tabla los equipos que desea exportar (use búsqueda o filtros si hace falta).",
+         "Presione **Exportar** y elija **Excel** o **PDF**.",
+         "Espere a que termine la preparación y se descargue el archivo."
+        ]
+       },
+       {
+        "t": "p",
+        "x": "**Excel** contiene el detalle completo en cinco hojas. **PDF** contiene un resumen con la información principal. Ambos incluyen todos los equipos que coinciden con la tabla, aunque estén en distintas páginas. Si no hay equipos en la tabla, el sistema avisa «NO HAY EQUIPOS PARA EXPORTAR»."
+       },
+       {
+        "t": "sub",
+        "x": "Ver, editar y eliminar"
+       },
+       {
+        "t": "ul",
+        "items": [
+         "**Ver:** abre la ficha del equipo con sus datos y accesorios. El botón **IMPRIMIR FICHA** permite imprimirla o guardarla como PDF. **VOLVER** regresa al listado y **EDITAR EQUIPO** abre la edición.",
+         "**Editar:** abre el formulario con los mismos campos y reglas del registro. **ATRÁS** o **CANCELAR** salen del formulario.",
+         "**Eliminar:** el sistema pide confirmación antes de eliminar."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Ficha de un equipo.",
+        "pantalla": "Equipos → botón Ver de un equipo con accesorios registrados."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "El **número de serie** no puede repetirse en otro equipo; el sistema lo guarda en mayúsculas.",
+         "Los accesorios agregados desde este formulario también deben tener **número de serie único**, marca y estado.",
+         "El formulario puede **sugerir datos** tomados del último registro del mismo tipo de equipo o accesorio. Revíselos antes de guardar.",
+         "**ID** busca coincidencia exacta; **COLOR** busca por texto.",
+         "El **estado físico** (BUENO, REGULAR, MALOGRADO) es distinto de la **situación administrativa** (EN INVENTARIO, DE BAJA). La situación cambia con las bajas administrativas (módulo 4.4).",
+         "Los filtros y los criterios de búsqueda quedan guardados al volver al módulo. Las exportaciones usan lo que se ve en la tabla."
+        ]
+       },
+       {
+        "t": "nota",
+        "tipo": "importante",
+        "x": "Al eliminar un equipo también se eliminan sus especificaciones y sus registros dentro de préstamos; sus accesorios no se eliminan, pero quedan sin equipo relacionado. Un equipo con baja administrativa registrada no puede eliminarse. Para retirar un equipo de la institución use una baja administrativa."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "Verifique que el número de serie corresponda al equipo físico.",
+         "Compruebe el tipo, la marca, el modelo y la ubicación antes de guardar.",
+         "Use filtros combinados para encontrar equipos específicos.",
+         "Antes de exportar, revise los filtros aplicados.",
+         "Confirme con cuidado las ventanas de eliminación y de salida del formulario."
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "4.2",
+     "nombre": "Accesorios Equipo",
+     "apartados": [
+      [
+       {
+        "t": "p",
+        "x": "El módulo **Accesorios Equipo** permite registrar, consultar y administrar los accesorios tecnológicos (cargadores, cables, baterías y otros), con su estado y su ubicación."
+       },
+       {
+        "t": "p",
+        "x": "Un accesorio puede estar **relacionado con un equipo** registrado o ser **independiente**, cuando no pertenece a ningún equipo."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "**Registrar** accesorios, con o sin equipo relacionado.",
+         "**Consultar** el listado con cuatro tarjetas de resumen: total de accesorios, buen estado, estado regular y malogrados (cambian con las búsquedas y filtros).",
+         "**Filtrar** por equipo, ubicación, tipo, marca, N.º de serie, estado y observaciones.",
+         "**Ver** la ficha de un accesorio e imprimirla, **editarlo** o **eliminarlo**."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Listado de Accesorios con sus cuatro tarjetas.",
+        "pantalla": "Accesorios Equipo → listado completo con las tarjetas TOTAL ACCESORIOS, BUEN ESTADO, ESTADO REGULAR y MALOGRADOS."
+       }
+      ],
+      [
+       {
+        "t": "tabla",
+        "cab": [
+         "Botón o herramienta",
+         "Qué hace"
+        ],
+        "filas": [
+         [
+          "Registrar Accesorio",
+          "Abre el formulario de registro (también con la tecla +)."
+         ],
+         [
+          "FILTROS",
+          "Abre o cierra el panel de filtros (también con la tecla F)."
+         ],
+         [
+          "Mostrar … registros por página",
+          "Elige cuántas filas se ven: 5, 10, 25 o 100."
+         ],
+         [
+          "Buscar",
+          "Búsqueda rápida en todas las columnas de la tabla."
+         ],
+         [
+          "Encabezados",
+          "Ordenan de menor a mayor y de mayor a menor. Con Shift se ordena por dos columnas."
+         ],
+         [
+          "Paginación",
+          "<< primera, < anterior, números de página, > siguiente, >> última."
+         ],
+         [
+          "Ver / Editar / Eliminar",
+          "Botones de cada fila (Editar y Eliminar solo para Administrador y Registrador)."
+         ]
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Campos del panel de filtros"
+       },
+       {
+        "t": "tabla",
+        "cab": [
+         "Campo",
+         "Cómo se usa"
+        ],
+        "filas": [
+         [
+          "Equipo (N.º de serie)",
+          "Busca los accesorios de un equipo. Incluye la opción SIN EQUIPO para ver los accesorios independientes."
+         ],
+         [
+          "Ubicación",
+          "Filtra por ubicación. Incluye la opción SIN UBICACIÓN."
+         ],
+         [
+          "Tipo de accesorio",
+          "Elija un tipo registrado."
+         ],
+         [
+          "Marca",
+          "Escriba o elija una marca."
+         ],
+         [
+          "N.º de serie",
+          "Escriba al menos 3 caracteres para ver sugerencias."
+         ],
+         [
+          "Estado",
+          "BUENO, REGULAR o MALOGRADO."
+         ],
+         [
+          "Observaciones",
+          "Busca palabras dentro de las observaciones."
+         ]
+        ]
+       },
+       {
+        "t": "p",
+        "x": "Cada campo tiene una **X** para borrarlo. Los resultados se actualizan en vivo. **LIMPIAR FILTROS** borra todos los criterios y **APLICAR FILTROS** lleva la vista a la tabla."
+       }
+      ],
+      [
+       {
+        "t": "sub",
+        "x": "Registrar un accesorio"
+       },
+       {
+        "t": "ol",
+        "items": [
+         "En el menú lateral, presione **Accesorios Equipo** y luego **Registrar Accesorio**.",
+         "**Equipo relacionado (opcional).** Elija un **tipo de equipo** para acotar la búsqueda y escriba el N.º de serie, marca o modelo en **Buscar equipo**. Seleccione el equipo de los resultados. Si el accesorio no pertenece a un equipo, deje este campo vacío (se guardará como SIN EQUIPO).",
+         "**Ubicación del accesorio.** Aparece solo si no eligió equipo: seleccione la ubicación. Si eligió un equipo, se usa la ubicación de ese equipo.",
+         "**Tipo de accesorio.** Escriba para buscar uno existente; si no existe, elija **OTRO** y especifique el nuevo tipo.",
+         "Complete **marca** (puede aceptar la sugerida), **modelo** (opcional) y **número de serie**.",
+         "Elija el **estado** (BUENO, REGULAR o MALOGRADO) y, si desea, escriba **observaciones**.",
+         "Presione **GUARDAR**."
+        ]
+       },
+       {
+        "t": "nota",
+        "tipo": "importante",
+        "x": "Si escribe algo en «Buscar equipo» pero no selecciona uno de los resultados, el sistema le pedirá elegir un equipo o dejar el campo vacío."
+       },
+       {
+        "t": "captura",
+        "pie": "Formulario de registro de accesorio.",
+        "pantalla": "Accesorios Equipo → Registrar Accesorio: formulario con las cuatro secciones."
+       },
+       {
+        "t": "sub",
+        "x": "Ver, editar y eliminar"
+       },
+       {
+        "t": "ul",
+        "items": [
+         "**Ver:** abre la ficha con los datos, estado y observaciones; si tiene equipo relacionado, muestra su serie, tipo, marca, modelo, estado y ubicación; si es independiente, lo indica y muestra su ubicación. **IMPRIMIR FICHA** permite imprimirla o guardarla como PDF.",
+         "**Editar:** mismo formulario y mismas reglas que el registro.",
+         "**Eliminar:** pide confirmación antes de eliminar."
+        ]
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "Los campos con asterisco (*) son obligatorios: tipo, número de serie y estado (y la ubicación cuando no hay equipo).",
+         "El **número de serie no puede repetirse** en otro accesorio.",
+         "Los accesorios relacionados usan la **ubicación de su equipo**; los independientes necesitan su **propia ubicación**.",
+         "Marca, modelo y observaciones son opcionales. La marca puede sugerirse según el tipo de equipo y de accesorio; revise lo sugerido.",
+         "Un accesorio incluido en una baja administrativa no puede eliminarse."
+        ]
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "Compruebe que el equipo elegido corresponda al accesorio.",
+         "Verifique la ubicación, sobre todo en accesorios independientes.",
+         "Revise el número de serie antes de guardar para evitar duplicados.",
+         "Use las observaciones para anotar características particulares."
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "4.3",
+     "nombre": "Préstamos",
+     "apartados": [
+      [
+       {
+        "t": "p",
+        "x": "El módulo **Préstamos** permite registrar, consultar y administrar la entrega temporal de equipos y accesorios a las personas de la institución."
+       },
+       {
+        "t": "p",
+        "x": "Controla quién recibe el equipo, las fechas y horas, los equipos y accesorios entregados y su estado, y genera el **acta del préstamo** en PDF y Excel."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "**Registrar** un préstamo en tres partes: datos del préstamo, selección de equipos y equipos seleccionados.",
+         "**Controlar el estado:** ACTIVO (sin hora final) o TERMINADO (con hora final).",
+         "**Consultar y filtrar** los préstamos.",
+         "**Exportar** el listado a Excel o PDF.",
+         "**Ver** la ficha, **descargar el acta** (PDF o Excel), **editar** o **eliminar**."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Listado de Préstamos.",
+        "pantalla": "Préstamos → listado con préstamos ACTIVO y TERMINADO."
+       }
+      ],
+      [
+       {
+        "t": "tabla",
+        "cab": [
+         "Botón o herramienta",
+         "Qué hace"
+        ],
+        "filas": [
+         [
+          "Registrar Préstamo",
+          "Abre el formulario (también con la tecla +)."
+         ],
+         [
+          "Exportar",
+          "Menú con Excel y PDF."
+         ],
+         [
+          "FILTROS",
+          "Abre o cierra el panel de filtros (también con la tecla F)."
+         ],
+         [
+          "Mostrar … registros por página",
+          "Elige cuántas filas se ven: 5, 10, 25 o 100."
+         ],
+         [
+          "Buscar",
+          "Búsqueda rápida en todas las columnas de la tabla."
+         ],
+         [
+          "Encabezados",
+          "Ordenan de menor a mayor y de mayor a menor. Con Shift se ordena por dos columnas."
+         ],
+         [
+          "Paginación",
+          "<< primera, < anterior, números de página, > siguiente, >> última."
+         ],
+         [
+          "Ver / Editar / Eliminar",
+          "Botones de cada fila (Editar y Eliminar solo para Administrador y Registrador)."
+         ]
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Campos del panel de filtros"
+       },
+       {
+        "t": "tabla",
+        "cab": [
+         "Campo",
+         "Cómo se usa"
+        ],
+        "filas": [
+         [
+          "Solicitante",
+          "Busque o elija una persona registrada."
+         ],
+         [
+          "Cargo",
+          "Busque o elija un cargo."
+         ],
+         [
+          "Equipo",
+          "Busque por nombre o N.º de serie de los equipos del préstamo."
+         ],
+         [
+          "Estado",
+          "ACTIVO o TERMINADO."
+         ],
+         [
+          "Fecha",
+          "Una fecha específica (calendario o HOY)."
+         ],
+         [
+          "Horario desde / hasta",
+          "Rango de horas, por ejemplo de 08:00 a. m. a 12:00 p. m. No es una hora exacta."
+         ]
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Campos del formulario"
+       },
+       {
+        "t": "tabla",
+        "cab": [
+         "Campo",
+         "Cómo se usa"
+        ],
+        "filas": [
+         [
+          "SOLICITANTE",
+          "Escriba nombres o apellidos y elija a la persona. Si no está, use REGISTRAR NUEVO SOLICITANTE (pide nombres, apellidos y cargo)."
+         ],
+         [
+          "CARGO",
+          "Se completa solo según el solicitante."
+         ],
+         [
+          "FECHA INICIO / HORA INICIO",
+          "Día y hora de entrega. La fecha inicia con hoy (botón HOY). La hora es obligatoria."
+         ],
+         [
+          "FECHA FINAL / HORA FINAL",
+          "Fecha prevista de término. La hora final se deja vacía mientras el préstamo siga activo."
+         ],
+         [
+          "OBSERVACIÓN GENERAL DEL PRÉSTAMO",
+          "Texto opcional sobre el préstamo."
+         ]
+        ]
+       },
+       {
+        "t": "p",
+        "x": "Las horas se pueden escribir solo con números y salir del campo con la tecla Tab; por ejemplo, 1024 se convierte en 10:24 AM."
+       }
+      ],
+      [
+       {
+        "t": "sub",
+        "x": "Registrar un préstamo"
+       },
+       {
+        "t": "ol",
+        "items": [
+         "En el menú lateral, presione **Préstamos** y luego **Registrar Préstamo**.",
+         "**Parte 1 – Datos del préstamo.** Elija el solicitante, revise la fecha y hora de inicio, la fecha final y, si ya lo sabe, la hora final. Al elegir el solicitante, la pantalla baja suavemente y deja visible HORA INICIO.",
+         "**Parte 2 – Selección de equipos.** Elija un **tipo de equipo** o escriba en **Buscar equipo** (ID, tipo, marca, modelo o N.º de serie). Seleccione el equipo y presione **AGREGAR EQUIPO**. Se ofrecen solo equipos EN INVENTARIO sin otro préstamo ACTIVO.",
+         "**Parte 3 – Equipos seleccionados.** Cada equipo aparece en una tarjeta con su estado y sus accesorios. Revise el **estado** del equipo y de cada accesorio.",
+         "Presione **GUARDAR PRÉSTAMO**. El sistema vuelve al listado y resalta el préstamo registrado."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Formulario de préstamo con equipos seleccionados.",
+        "pantalla": "Préstamos → Registrar Préstamo: partes 1 a 3 con un equipo agregado."
+       },
+       {
+        "t": "sub",
+        "x": "Trabajar con las tarjetas y los accesorios"
+       },
+       {
+        "t": "ul",
+        "items": [
+         "**VER MÁS / VER MENOS:** amplía o reduce una tarjeta. La primera se muestra completa y las demás en resumen; al ampliar una, las otras se reducen.",
+         "**QUITAR:** retira un accesorio del préstamo (pide confirmación). No lo elimina del inventario.",
+         "**BUSCAR ACCESORIO ALTERNATIVO:** permite agregar otros accesorios disponibles buscando por ID, tipo, marca, modelo o serie.",
+         "**SIN ACCESORIO:** retira todos los accesorios de la tarjeta (pide confirmación).",
+         "Los accesorios se marcan como **ORIGINAL** (pertenecen al equipo) o **ALTERNATIVO** (de otro equipo o independientes).",
+         "Se permiten **hasta tres accesorios por equipo**, y un accesorio no puede estar repetido ni en otro préstamo ACTIVO.",
+         "La **observación** de cada tarjeta es del préstamo; no cambia las observaciones del inventario."
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Terminar un préstamo"
+       },
+       {
+        "t": "ol",
+        "items": [
+         "Busque el préstamo y presione **Editar**.",
+         "Escriba la **hora final** y revise el estado de los equipos y accesorios devueltos.",
+         "Presione **ACTUALIZAR PRÉSTAMO**. El préstamo pasa a **TERMINADO** y los estados se actualizan en el inventario."
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Acta, exportación y eliminación"
+       },
+       {
+        "t": "ul",
+        "items": [
+         "**Ver:** abre la ficha del préstamo. Allí puede **Imprimir**, **descargar el acta en PDF** o **descargar el acta en Excel**.",
+         "**Exportar:** genera Excel o PDF con los préstamos que se ven en la tabla.",
+         "**Eliminar:** pide confirmación antes de eliminar el préstamo."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Ficha de un préstamo con los botones para descargar el acta.",
+        "pantalla": "Préstamos → Ver: ficha completa con equipos, accesorios y botones de acta PDF y Excel."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "El préstamo necesita **al menos un equipo**.",
+         "No se pueden prestar equipos **dados de baja** ni equipos o accesorios que ya estén en **otro préstamo ACTIVO**.",
+         "El **estado** del préstamo es automático: sin hora final es ACTIVO; con hora final es TERMINADO.",
+         "El formulario solo acepta horas entre las **06:00 a. m. y las 04:00 p. m.**",
+         "La fecha final no puede ser anterior a la de inicio; si hay hora final, debe ser posterior al inicio.",
+         "Al terminar un préstamo, los estados de equipos y accesorios pasan al inventario. Si luego se edita un préstamo ya TERMINADO, el sistema conserva los estados actuales del inventario.",
+         "Si cambia el cargo de un solicitante, el cargo se actualiza en todos sus préstamos."
+        ]
+       },
+       {
+        "t": "nota",
+        "tipo": "importante",
+        "x": "Eliminar un préstamo elimina su registro y el de sus equipos y accesorios dentro de ese préstamo. Si solo necesita cerrarlo, registre la hora final."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "Verifique la identidad y el cargo del solicitante.",
+         "Revise las fechas y horas para evitar errores.",
+         "Compruebe el estado físico de equipos y accesorios al entregar y al recibir.",
+         "Anote en las observaciones los daños o faltantes.",
+         "Descargue el acta cuando necesite un documento de respaldo."
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "4.4",
+     "nombre": "Bajas Administrativas",
+     "apartados": [
+      [
+       {
+        "t": "p",
+        "x": "El módulo **Bajas Administrativas** registra la salida de un equipo del inventario de la institución, por ejemplo cuando se entrega a otra institución, a la UGEL o a un almacén."
+       },
+       {
+        "t": "p",
+        "x": "Guarda quién entrega, quién recibe, el destino, la fecha y los accesorios que salen junto con el equipo. Este módulo es **solo para Administradores**."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "**Registrar** la baja de un equipo que esté EN INVENTARIO.",
+         "**Consultar** el historial de bajas, con filtros.",
+         "**Ver** la ficha de la baja e **imprimirla**.",
+         "**Editar** los datos de una baja vigente.",
+         "**Anular** una baja vigente: el equipo vuelve a EN INVENTARIO y el historial se conserva.",
+         "**Exportar** el listado a Excel o PDF."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Historial de Bajas Administrativas.",
+        "pantalla": "Bajas Administrativas → listado con bajas VIGENTE y ANULADA."
+       }
+      ],
+      [
+       {
+        "t": "tabla",
+        "cab": [
+         "Botón o herramienta",
+         "Qué hace"
+        ],
+        "filas": [
+         [
+          "REGISTRAR BAJA",
+          "Abre el formulario de registro."
+         ],
+         [
+          "EXPORTAR",
+          "Menú con EXCEL y PDF."
+         ],
+         [
+          "FILTROS",
+          "Abre o cierra el panel de filtros."
+         ],
+         [
+          "Ver detalle",
+          "Abre la ficha de la baja."
+         ],
+         [
+          "Editar",
+          "Corrige los datos de una baja vigente."
+         ],
+         [
+          "Anular baja",
+          "Anula una baja vigente (pide confirmación)."
+         ]
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Columnas del listado"
+       },
+       {
+        "t": "p",
+        "x": "ID, Fecha, Equipo, Destino, Quién entrega, Quién recibe, Estado (VIGENTE o ANULADA) y Acciones. Las bajas anuladas solo tienen el botón Ver detalle."
+       },
+       {
+        "t": "sub",
+        "x": "Campos del panel de filtros"
+       },
+       {
+        "t": "tabla",
+        "cab": [
+         "Campo",
+         "Cómo se usa"
+        ],
+        "filas": [
+         [
+          "ID",
+          "Número de la baja."
+         ],
+         [
+          "FECHA",
+          "Una fecha específica (calendario o HOY)."
+         ],
+         [
+          "EQUIPO",
+          "Tipo, marca o modelo."
+         ],
+         [
+          "N.º DE SERIE",
+          "Número de serie del equipo."
+         ],
+         [
+          "DESTINO",
+          "Institución o destino."
+         ],
+         [
+          "ESTADO",
+          "TODOS, VIGENTE o ANULADA."
+         ]
+        ]
+       },
+       {
+        "t": "p",
+        "x": "**LIMPIAR FILTROS** borra los criterios y **APLICAR FILTROS** lleva la vista a la tabla."
+       }
+      ],
+      [
+       {
+        "t": "sub",
+        "x": "Registrar una baja"
+       },
+       {
+        "t": "ol",
+        "items": [
+         "En el menú lateral, presione **Bajas Administrativas** y luego **REGISTRAR BAJA**.",
+         "Elija el **tipo de equipo** o escriba en **Buscar equipo** (ID, tipo, serie, marca, modelo o ubicación) y seleccione el equipo. Solo aparecen equipos EN INVENTARIO.",
+         "Si el equipo tiene accesorios, marque los que **también salen** de la institución.",
+         "Indique la **fecha** y el **destino** (institución, UGEL, almacén, etc.).",
+         "En **QUIÉN ENTREGA** escriba nombre y cargo de la persona. Con **AGREGAR PERSONA** puede añadir más personas.",
+         "En **QUIÉN RECIBE** haga lo mismo.",
+         "Si lo desea, escriba **observaciones** (por ejemplo, el motivo de la salida).",
+         "Presione **REGISTRAR BAJA**. El sistema abre la ficha de la baja registrada."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Formulario de registro de baja.",
+        "pantalla": "Bajas Administrativas → REGISTRAR BAJA: formulario con un equipo elegido, quién entrega y quién recibe."
+       },
+       {
+        "t": "sub",
+        "x": "Ver, editar y anular"
+       },
+       {
+        "t": "ul",
+        "items": [
+         "**Ver detalle:** muestra la ficha. Con **Imprimir** puede imprimirla o guardarla como PDF. Allí también están **VOLVER**, **EDITAR BAJA** y **ANULAR BAJA**.",
+         "**Editar:** permite corregir fecha, destino, personas, accesorios incluidos y observaciones. **No cambia el equipo** de la baja.",
+         "**Anular:** presione **Anular baja**; el sistema pregunta «¿Anular esta baja?» y avisa que el equipo volverá a EN INVENTARIO. Al confirmar, la baja queda ANULADA."
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Exportar"
+       },
+       {
+        "t": "ol",
+        "items": [
+         "Deje en la tabla las bajas que desea exportar.",
+         "Presione **EXPORTAR** y elija **EXCEL** o **PDF**."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Ficha de una baja administrativa.",
+        "pantalla": "Bajas Administrativas → Ver detalle de una baja VIGENTE."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "Solo se puede dar de baja un equipo **EN INVENTARIO**.",
+         "No se puede dar de baja un equipo que tenga un **préstamo ACTIVO**: termine primero el préstamo.",
+         "Un equipo no puede tener dos bajas vigentes.",
+         "Los accesorios incluidos deben **pertenecer al equipo** de la baja.",
+         "Debe registrar **al menos una persona** que entrega y **una** que recibe, cada una con nombre y cargo.",
+         "Al registrar la baja, el equipo pasa a **DE BAJA** y deja de ofrecerse para préstamos.",
+         "Una baja **anulada** no se puede editar ni volver a anular. La anulación no borra el registro.",
+         "El historial de bajas queda guardado en la auditoría de la cuenta del usuario que realiza la operación."
+        ]
+       },
+       {
+        "t": "nota",
+        "tipo": "importante",
+        "x": "Un equipo con baja registrada, aunque esté anulada, no puede eliminarse del sistema, y tampoco los accesorios incluidos en una baja."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "Confirme el equipo y sus accesorios antes de registrar.",
+         "Escriba el destino y el motivo con claridad.",
+         "Imprima la ficha y consérvela como respaldo de la entrega.",
+         "Anule solo cuando la baja se haya registrado por error o la salida no se haya realizado."
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "4.5",
+     "nombre": "Solicitantes",
+     "apartados": [
+      [
+       {
+        "t": "p",
+        "x": "El módulo **Solicitantes** registra a las personas que pueden recibir equipos en préstamo (docentes, personal administrativo y otros), con sus datos de contacto."
+       },
+       {
+        "t": "p",
+        "x": "Estas personas son las que se eligen luego en el módulo Préstamos."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "**Registrar** un solicitante.",
+         "**Consultar** el listado con búsqueda y orden.",
+         "**Ver** la ficha de un solicitante con el **resumen de sus préstamos**: total, activos y terminados.",
+         "**Editar** o **eliminar** un solicitante."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Listado de Solicitantes.",
+        "pantalla": "Solicitantes → listado completo."
+       }
+      ],
+      [
+       {
+        "t": "tabla",
+        "cab": [
+         "Botón o herramienta",
+         "Qué hace"
+        ],
+        "filas": [
+         [
+          "Registrar Nuevo Solicitante",
+          "Abre el formulario de registro."
+         ],
+         [
+          "Mostrar … registros por página",
+          "Elige cuántas filas se ven: 5, 10, 25 o 100."
+         ],
+         [
+          "Buscar",
+          "Búsqueda rápida en todas las columnas de la tabla."
+         ],
+         [
+          "Encabezados",
+          "Ordenan de menor a mayor y de mayor a menor. Con Shift se ordena por dos columnas."
+         ],
+         [
+          "Paginación",
+          "<< primera, < anterior, números de página, > siguiente, >> última."
+         ],
+         [
+          "Ver / Editar / Eliminar",
+          "Botones de cada fila (Editar para Administrador y Registrador; Eliminar, ver sección 3.5)."
+         ]
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Columnas del listado"
+       },
+       {
+        "t": "p",
+        "x": "No, Nombres, Apellidos, Cargo, DNI, Correo, Celular y Acciones."
+       },
+       {
+        "t": "sub",
+        "x": "Campos del formulario"
+       },
+       {
+        "t": "tabla",
+        "cab": [
+         "Campo",
+         "Cómo se usa"
+        ],
+        "filas": [
+         [
+          "NOMBRES *",
+          "Solo letras. Se guarda en mayúsculas."
+         ],
+         [
+          "APELLIDOS *",
+          "Solo letras. Se guarda en mayúsculas."
+         ],
+         [
+          "CARGO *",
+          "Solo letras. Se guarda en mayúsculas."
+         ],
+         [
+          "DNI",
+          "Opcional. 8 dígitos y no puede repetirse."
+         ],
+         [
+          "CORREO",
+          "Opcional. Debe ser un correo válido."
+         ],
+         [
+          "CELULAR",
+          "Opcional. 9 dígitos."
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "t": "sub",
+        "x": "Registrar un solicitante"
+       },
+       {
+        "t": "ol",
+        "items": [
+         "En el menú lateral, presione **Solicitantes**.",
+         "Presione **Registrar Nuevo Solicitante**.",
+         "Complete **nombres**, **apellidos** y **cargo**; si los tiene, DNI, correo y celular.",
+         "Presione **GUARDAR**."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Formulario de solicitante.",
+        "pantalla": "Solicitantes → Registrar Nuevo Solicitante: formulario completo."
+       },
+       {
+        "t": "sub",
+        "x": "Consultar, editar y eliminar"
+       },
+       {
+        "t": "ul",
+        "items": [
+         "**Buscar:** escriba en el cuadro Buscar para encontrar a una persona por cualquier dato.",
+         "**Ver:** abre la ficha con los datos y los préstamos del solicitante. Desde allí puede volver al listado o editar.",
+         "**Editar:** use el botón Editar y presione **GUARDAR**. Si cambia el cargo, se actualiza en todos sus préstamos.",
+         "**Eliminar:** el sistema pregunta «¿Eliminar solicitante?» y avisa que la acción no se puede deshacer."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Ficha de un solicitante con su resumen de préstamos.",
+        "pantalla": "Solicitantes → Ver de un solicitante con préstamos."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "Nombres, apellidos y cargo no aceptan números ni símbolos.",
+         "El **DNI no puede repetirse** entre solicitantes.",
+         "También se puede registrar un solicitante desde el formulario de Préstamos (botón REGISTRAR NUEVO SOLICITANTE), con nombres, apellidos y cargo."
+        ]
+       },
+       {
+        "t": "nota",
+        "tipo": "importante",
+        "x": "Según la estructura de la base de datos, al eliminar un solicitante también se eliminan sus préstamos registrados. Si la persona ya no prestará equipos, conserve su registro."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "Revise que no exista ya el solicitante antes de registrarlo.",
+         "Escriba los nombres tal como figuran en el DNI.",
+         "Mantenga actualizado el cargo.",
+         "Registre el DNI cuando lo tenga: ayuda a evitar duplicados."
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "4.6",
+     "nombre": "Tipos Equipos",
+     "apartados": [
+      [
+       {
+        "t": "p",
+        "x": "El módulo **Tipos Equipos** administra la lista de categorías de equipos (laptop, proyector, impresora, etc.) que se usan al registrar equipos y al filtrarlos."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "**Registrar** un tipo nuevo.",
+         "**Consultar** el listado, con la **cantidad de equipos** de cada tipo.",
+         "**Ver** la ficha de un tipo, con el resumen por estado (BUENOS, REGULARES, MALOGRADOS) y la lista de sus equipos; se puede imprimir.",
+         "**Editar** o **eliminar** un tipo."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Listado de Tipos de equipo.",
+        "pantalla": "Tipos Equipos → listado con la columna CANTIDAD DE EQUIPOS."
+       }
+      ],
+      [
+       {
+        "t": "tabla",
+        "cab": [
+         "Botón o herramienta",
+         "Qué hace"
+        ],
+        "filas": [
+         [
+          "Registrar Nuevo Tipo",
+          "Abre el formulario."
+         ],
+         [
+          "Mostrar … registros por página",
+          "Elige cuántas filas se ven: 5, 10, 25 o 100."
+         ],
+         [
+          "Buscar",
+          "Búsqueda rápida en todas las columnas de la tabla."
+         ],
+         [
+          "Encabezados",
+          "Ordenan de menor a mayor y de mayor a menor. Con Shift se ordena por dos columnas."
+         ],
+         [
+          "Paginación",
+          "<< primera, < anterior, números de página, > siguiente, >> última."
+         ],
+         [
+          "Ver / Editar / Eliminar",
+          "Botones de cada fila (Editar para Administrador y Registrador; Eliminar, ver sección 3.5)."
+         ]
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Columnas del listado"
+       },
+       {
+        "t": "p",
+        "x": "No, Nombre, Cantidad de equipos y Acciones."
+       },
+       {
+        "t": "sub",
+        "x": "Campo del formulario"
+       },
+       {
+        "t": "tabla",
+        "cab": [
+         "Campo",
+         "Cómo se usa"
+        ],
+        "filas": [
+         [
+          "Nombre *",
+          "Solo letras. Se guarda en mayúsculas."
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "t": "sub",
+        "x": "Registrar un tipo"
+       },
+       {
+        "t": "ol",
+        "items": [
+         "En el menú lateral, presione **Tipos Equipos**.",
+         "Presione **Registrar Nuevo Tipo**.",
+         "Escriba el **nombre** del tipo.",
+         "Presione el botón de guardar."
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Consultar, editar y eliminar"
+       },
+       {
+        "t": "ul",
+        "items": [
+         "**Ver:** muestra el resumen del tipo y sus equipos. Puede imprimir la ficha.",
+         "**Editar:** cambie el nombre y guarde. El cambio se ve en todos los equipos de ese tipo.",
+         "**Eliminar:** el sistema pide confirmación y avisa que la acción no se puede deshacer."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Ficha de un tipo de equipo.",
+        "pantalla": "Tipos Equipos → Ver de un tipo con equipos."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "El nombre solo admite letras y se guarda en mayúsculas.",
+         "Desde el formulario de Equipos también se puede crear un tipo nuevo con la opción **OTRO**."
+        ]
+       },
+       {
+        "t": "nota",
+        "tipo": "importante",
+        "x": "Eliminar un tipo elimina también todos los equipos de ese tipo. El sistema no avisa cuántos equipos se perderán: revise la columna CANTIDAD DE EQUIPOS antes de eliminar. Si solo desea corregir el nombre, use Editar."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "Antes de crear un tipo, revise que no exista con otro nombre parecido.",
+         "Use nombres claros y en singular.",
+         "Nunca elimine un tipo que tenga equipos."
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "4.7",
+     "nombre": "Ubicaciones",
+     "apartados": [
+      [
+       {
+        "t": "p",
+        "x": "El módulo **Ubicaciones** administra los lugares donde se encuentran los equipos y accesorios (aulas, laboratorios, oficinas, almacén, etc.)."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "**Registrar** una ubicación con su tipo (opcional).",
+         "**Consultar** el listado con búsqueda y orden.",
+         "**Ver** la ficha, con el resumen por estado de los equipos allí ubicados.",
+         "**Editar** o **eliminar** una ubicación."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Listado de Ubicaciones.",
+        "pantalla": "Ubicaciones → listado completo."
+       }
+      ],
+      [
+       {
+        "t": "tabla",
+        "cab": [
+         "Botón o herramienta",
+         "Qué hace"
+        ],
+        "filas": [
+         [
+          "Registrar Nueva Ubicación",
+          "Abre el formulario."
+         ],
+         [
+          "Mostrar … registros por página",
+          "Elige cuántas filas se ven: 5, 10, 25 o 100."
+         ],
+         [
+          "Buscar",
+          "Búsqueda rápida en todas las columnas de la tabla."
+         ],
+         [
+          "Encabezados",
+          "Ordenan de menor a mayor y de mayor a menor. Con Shift se ordena por dos columnas."
+         ],
+         [
+          "Paginación",
+          "<< primera, < anterior, números de página, > siguiente, >> última."
+         ],
+         [
+          "Ver / Editar / Eliminar",
+          "Botones de cada fila (Editar para Administrador y Registrador; Eliminar, ver sección 3.5)."
+         ]
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Columnas del listado"
+       },
+       {
+        "t": "p",
+        "x": "No, Nombre, Tipo y Acciones."
+       },
+       {
+        "t": "sub",
+        "x": "Campos del formulario"
+       },
+       {
+        "t": "tabla",
+        "cab": [
+         "Campo",
+         "Cómo se usa"
+        ],
+        "filas": [
+         [
+          "NOMBRE *",
+          "Letras, números, espacios, puntos y guiones. No puede repetirse. Se guarda en mayúsculas."
+         ],
+         [
+          "TIPO",
+          "Opcional. Solo letras (por ejemplo, AULA u OFICINA)."
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "t": "sub",
+        "x": "Registrar una ubicación"
+       },
+       {
+        "t": "ol",
+        "items": [
+         "En el menú lateral, presione **Ubicaciones**.",
+         "Presione **Registrar Nueva Ubicación**.",
+         "Escriba el **nombre** (por ejemplo, AULA 5 o LABORATORIO).",
+         "Si desea, escriba el **tipo**.",
+         "Presione **GUARDAR**."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Formulario de ubicación.",
+        "pantalla": "Ubicaciones → Registrar Nueva Ubicación."
+       },
+       {
+        "t": "sub",
+        "x": "Consultar, editar y eliminar"
+       },
+       {
+        "t": "ul",
+        "items": [
+         "**Ver:** muestra la ficha con el resumen de equipos de la ubicación; se puede imprimir.",
+         "**Editar:** cambie los datos y presione **GUARDAR**.",
+         "**Eliminar:** el sistema pide confirmación y avisa que la acción no se puede deshacer."
+        ]
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "El **nombre no puede repetirse**.",
+         "Los equipos usan esta lista para indicar dónde están; los accesorios relacionados usan la ubicación de su equipo."
+        ]
+       },
+       {
+        "t": "nota",
+        "tipo": "importante",
+        "x": "Eliminar una ubicación elimina también los equipos que están en ella. Antes de eliminar, revise en la ficha que la ubicación no tenga equipos. Si un equipo cambió de lugar, edite el equipo."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "Use nombres claros y únicos.",
+         "No elimine ubicaciones con equipos.",
+         "Si un aula cambia de nombre, edite la ubicación en lugar de crear otra."
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "id": "4.8",
+     "nombre": "Usuarios",
+     "apartados": [
+      [
+       {
+        "t": "p",
+        "x": "El módulo **Usuarios** administra las cuentas de las personas que usan el sistema: su rol, su estado y su contraseña. Es **exclusivo para Administradores**."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "**Registrar** cuentas con un rol (Administrador, Registrador o Consulta).",
+         "**Consultar** el listado de cuentas, con rol y estado (ACTIVO o INACTIVO).",
+         "**Ver** la ficha de una cuenta con su **historial de auditoría**: qué operaciones realizó y cuándo, con filtros.",
+         "**Editar** nombre, correo y rol.",
+         "**Activar o desactivar** una cuenta.",
+         "**Restablecer la contraseña** de una cuenta."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Listado de Usuarios.",
+        "pantalla": "Usuarios → listado con roles y estados."
+       }
+      ],
+      [
+       {
+        "t": "tabla",
+        "cab": [
+         "Botón o herramienta",
+         "Qué hace"
+        ],
+        "filas": [
+         [
+          "Registrar Nuevo",
+          "Abre el formulario de registro de usuario."
+         ],
+         [
+          "Ver usuario",
+          "Abre la ficha y el historial de auditoría."
+         ],
+         [
+          "Editar usuario",
+          "Abre la edición y el restablecimiento de contraseña."
+         ],
+         [
+          "Desactivar / Activar usuario",
+          "Cambia el estado de la cuenta (pide confirmación). No se puede desactivar la propia cuenta."
+         ]
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Columnas del listado"
+       },
+       {
+        "t": "p",
+        "x": "N.º, Nombre, Correo electrónico, Rol, Estado y Acciones."
+       },
+       {
+        "t": "sub",
+        "x": "Roles"
+       },
+       {
+        "t": "tabla",
+        "cab": [
+         "Rol",
+         "Qué puede hacer"
+        ],
+        "filas": [
+         [
+          "Administrador",
+          "Todo el sistema: registrar, editar, eliminar, Bajas Administrativas y Usuarios."
+         ],
+         [
+          "Registrador",
+          "Registrar, editar y eliminar en los módulos de inventario y préstamos. No accede a Bajas Administrativas ni a Usuarios."
+         ],
+         [
+          "Consulta",
+          "Solo ver, imprimir y exportar. No puede registrar, editar ni eliminar."
+         ]
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Campos del formulario"
+       },
+       {
+        "t": "tabla",
+        "cab": [
+         "Campo",
+         "Cómo se usa"
+        ],
+        "filas": [
+         [
+          "NOMBRE COMPLETO *",
+          "Nombre de la persona (máx. 100 caracteres)."
+         ],
+         [
+          "CORREO *",
+          "Se usa para ingresar al sistema. No puede repetirse."
+         ],
+         [
+          "ROL *",
+          "Administrador, Registrador o Consulta."
+         ],
+         [
+          "CONTRASEÑA INICIAL *",
+          "Solo al registrar. Mínimo 10 caracteres, con mayúsculas, minúsculas y un número."
+         ],
+         [
+          "CONFIRMAR CONTRASEÑA *",
+          "Debe ser igual a la anterior."
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "t": "sub",
+        "x": "Registrar un usuario"
+       },
+       {
+        "t": "ol",
+        "items": [
+         "En el menú lateral, presione **Usuarios** y luego **Registrar Nuevo**.",
+         "Complete nombre, correo y rol.",
+         "Escriba la **contraseña inicial** y confírmela.",
+         "Presione **GUARDAR**. La cuenta queda ACTIVA y el usuario deberá cambiar su contraseña al ingresar por primera vez."
+        ]
+       },
+       {
+        "t": "captura",
+        "pie": "Formulario de registro de usuario.",
+        "pantalla": "Usuarios → Registrar Nuevo."
+       },
+       {
+        "t": "sub",
+        "x": "Editar un usuario o restablecer su contraseña"
+       },
+       {
+        "t": "ol",
+        "items": [
+         "En el listado, presione **Editar usuario**.",
+         "Para cambiar datos, modifique nombre, correo o rol y presione **GUARDAR**.",
+         "Para restablecer la contraseña, use el recuadro **Restablecer contraseña**: escriba la **nueva contraseña**, confírmela y presione **RESTABLECER CONTRASEÑA**. La persona deberá cambiarla al ingresar."
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Activar o desactivar una cuenta"
+       },
+       {
+        "t": "ol",
+        "items": [
+         "En el listado, presione **Desactivar usuario** (o **Activar usuario**).",
+         "Confirme en la ventana que aparece."
+        ]
+       },
+       {
+        "t": "sub",
+        "x": "Revisar la auditoría de un usuario"
+       },
+       {
+        "t": "p",
+        "x": "En **Ver usuario**, el **HISTORIAL DE AUDITORÍA** lista las operaciones de esa cuenta. Con **FILTROS** puede buscar por fecha o rango, módulo y tipo de operación (crear, actualizar, eliminar, activar, desactivar, restablecer contraseña, exportar, imprimir)."
+       },
+       {
+        "t": "captura",
+        "pie": "Ficha de un usuario con su historial de auditoría.",
+        "pantalla": "Usuarios → Ver usuario con actividad registrada."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "No puede **cambiar su propio rol** ni **desactivar su propia cuenta**.",
+         "Debe existir **siempre al menos un administrador activo**: el sistema no permite quitar el rol ni desactivar al último.",
+         "Una cuenta desactivada no puede ingresar al sistema.",
+         "La contraseña inicial y la restablecida son **temporales**: el usuario debe cambiarlas al ingresar.",
+         "Las operaciones de las cuentas quedan registradas en el historial de auditoría."
+        ]
+       },
+       {
+        "t": "nota",
+        "tipo": "importante",
+        "x": "El texto de ayuda del formulario dice que el Registrador no puede eliminar; en el sistema actual, el Registrador **sí** puede eliminar registros de equipos, accesorios, préstamos, solicitantes, tipos y ubicaciones. Tenga esto en cuenta al asignar roles."
+       }
+      ],
+      [
+       {
+        "t": "ul",
+        "items": [
+         "Asigne el rol mínimo que la persona necesita.",
+         "Use correos institucionales y verifique que estén bien escritos.",
+         "Entregue la contraseña temporal en persona o por un canal seguro.",
+         "Desactive las cuentas de personas que ya no usan el sistema, en lugar de compartirlas.",
+         "Revise el historial de auditoría si necesita saber quién hizo un cambio."
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "titulo": "Recomendaciones generales",
+   "bloques": [
+    {
+     "t": "ul",
+     "items": [
+      "**Use siempre su propia cuenta.** No comparta su correo ni su contraseña; el sistema guarda un historial de las operaciones de cada cuenta.",
+      "**Cierre sesión** al terminar de trabajar.",
+      "**Revise antes de guardar.** Controle el número de serie, la ubicación y el estado; el sistema puede sugerir datos de registros anteriores y es usted quien debe confirmarlos.",
+      "**Registre primero lo básico.** Para registrar un equipo necesita que ya existan su ubicación y su tipo (o registre el tipo nuevo con la opción OTRO); para un préstamo, que ya exista el solicitante.",
+      "**Use los filtros** para ubicar rápido un registro y, antes de exportar, revise qué filtros están aplicados: el archivo incluye solo lo que se ve en la tabla.",
+      "**Tenga cuidado al eliminar.** Eliminar un tipo, una ubicación, un solicitante o un equipo puede eliminar también registros relacionados (vea el apartado de consideraciones de cada módulo).",
+      "**Use las observaciones** para anotar daños, faltantes o detalles útiles de equipos, accesorios y préstamos.",
+      "**Para sacar un equipo de la institución, use una baja administrativa**, no la eliminación del registro: la baja conserva el historial."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "titulo": "Solución de dudas o problemas frecuentes",
+   "bloques": [
+    {
+     "t": "sub",
+     "x": "No puedo iniciar sesión"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Revise que el correo y la contraseña estén bien escritos.",
+      "Si aparece «Demasiados intentos…», espere el tiempo indicado y vuelva a intentar.",
+      "Si todo es correcto y no entra, su cuenta puede estar desactivada: pida a un administrador que revise su cuenta."
+     ]
+    },
+    {
+     "t": "sub",
+     "x": "Olvidé mi contraseña"
+    },
+    {
+     "t": "p",
+     "x": "El sistema no la recupera por sí solo. Pida a un administrador que la restablezca; en su siguiente ingreso deberá crear una nueva."
+    },
+    {
+     "t": "sub",
+     "x": "No veo un botón (Registrar, Editar, Eliminar, Bajas o Usuarios)"
+    },
+    {
+     "t": "p",
+     "x": "Los botones dependen del rol de su cuenta. El rol Consulta solo puede ver y exportar. «Bajas Administrativas» y «Usuarios» son solo para administradores."
+    },
+    {
+     "t": "sub",
+     "x": "Un equipo no aparece en el listado de Equipos"
+    },
+    {
+     "t": "p",
+     "x": "Por defecto el listado muestra solo los equipos **EN INVENTARIO**. En el panel de filtros cambie **SITUACIÓN ADMINISTRATIVA** a DE BAJA o TODOS para ver los equipos dados de baja. Revise también que no haya otros filtros aplicados (presione LIMPIAR FILTROS)."
+    },
+    {
+     "t": "sub",
+     "x": "No puedo agregar un equipo a un préstamo"
+    },
+    {
+     "t": "p",
+     "x": "El sistema solo ofrece equipos que están EN INVENTARIO y que no tienen otro préstamo ACTIVO. Si el equipo está en un préstamo activo, registre primero la hora final de ese préstamo. Un equipo dado de baja no se puede prestar."
+    },
+    {
+     "t": "sub",
+     "x": "Al guardar, el sistema dice que el número de serie ya está registrado"
+    },
+    {
+     "t": "p",
+     "x": "Cada equipo y cada accesorio tiene un número de serie único. Busque el registro existente con el filtro N.º SERIE antes de volver a registrarlo."
+    },
+    {
+     "t": "sub",
+     "x": "El sistema no me deja ingresar la hora de un préstamo"
+    },
+    {
+     "t": "p",
+     "x": "El formulario acepta horas entre las 06:00 a. m. y las 04:00 p. m. Si el préstamo aún no termina, deje vacía la hora final."
+    },
+    {
+     "t": "sub",
+     "x": "Intento exportar y aparece un aviso de que no hay información"
+    },
+    {
+     "t": "p",
+     "x": "La exportación toma lo que se ve en la tabla. Si no hay filas (por una búsqueda o filtro sin resultados), no hay nada que exportar: limpie los filtros y vuelva a intentar."
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "titulo": "Glosario",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "Términos del sistema, en orden alfabético."
+    },
+    {
+     "t": "tabla",
+     "cab": [
+      "Término",
+      "Significado"
+     ],
+     "filas": [
+      [
+       "Accesorio",
+       "Elemento que acompaña a un equipo (por ejemplo, un cargador). Puede estar relacionado con un equipo o ser independiente."
+      ],
+      [
+       "Accesorio independiente",
+       "Accesorio que no pertenece a ningún equipo registrado; por eso necesita una ubicación propia."
+      ],
+      [
+       "Acta de préstamo",
+       "Documento (PDF o Excel) con los datos de un préstamo, que se descarga desde la ficha del préstamo."
+      ],
+      [
+       "Alternativo (accesorio)",
+       "En un préstamo, accesorio que pertenece a otro equipo o es independiente y se agrega para ese préstamo."
+      ],
+      [
+       "Baja administrativa",
+       "Registro de la salida de un equipo de la institución (por ejemplo, entrega a la UGEL). El equipo queda DE BAJA, pero su historial se conserva."
+      ],
+      [
+       "DE BAJA",
+       "Situación administrativa de un equipo que ya salió de la institución."
+      ],
+      [
+       "EN INVENTARIO",
+       "Situación administrativa de un equipo que sigue en la institución."
+      ],
+      [
+       "Estado físico",
+       "Condición del equipo o accesorio: BUENO, REGULAR o MALOGRADO."
+      ],
+      [
+       "Ficha",
+       "Pantalla de solo lectura con todos los datos de un registro. Se abre con el botón Ver y se puede imprimir."
+      ],
+      [
+       "Original (accesorio)",
+       "En un préstamo, accesorio que pertenece al equipo seleccionado en el inventario."
+      ],
+      [
+       "Préstamo ACTIVO / TERMINADO",
+       "ACTIVO: aún no tiene hora final. TERMINADO: ya tiene una hora final registrada."
+      ],
+      [
+       "Rol",
+       "Nivel de permisos de una cuenta: Administrador, Registrador o Consulta."
+      ],
+      [
+       "Situación administrativa",
+       "Indica si un equipo está EN INVENTARIO o DE BAJA. No es lo mismo que su estado físico."
+      ],
+      [
+       "Solicitante",
+       "Persona (docente u otro personal) a quien se le presta un equipo."
+      ],
+      [
+       "Tipo de equipo",
+       "Categoría de un equipo, por ejemplo LAPTOP o PROYECTOR."
+      ],
+      [
+       "Ubicación",
+       "Ambiente de la institución donde se encuentra un equipo o accesorio."
+      ]
+     ],
+     "anchos": [
+      4.6,
+      11.8
+     ]
+    }
+   ]
+  }
+ ]
+}

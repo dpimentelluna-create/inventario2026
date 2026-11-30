@@ -158,9 +158,14 @@ Route::middleware(['auth', 'acceso'])->group(function () {
     Route::resource('prestamos', App\Http\Controllers\PrestamoController::class);
 
     // MANUAL DE USUARIO
-    Route::get('/manual-usuario', function () {
-        return view('manual.index');
-    })->name('manual.index');
+    // La vista web se genera desde resources/manual/manual.json (ManualController).
+    // La vista anterior (manual/index.blade.php) se conserva sin cambios.
+    Route::get('/manual-usuario', [\App\Http\Controllers\ManualController::class, 'index'])
+        ->name('manual.index');
+    Route::get('/manual-usuario/pdf', [\App\Http\Controllers\ManualController::class, 'pdf'])
+        ->name('manual.pdf');
+    Route::get('/manual-usuario/anterior.pdf', [\App\Http\Controllers\ManualController::class, 'pdfAnterior'])
+        ->name('manual.anterior.pdf');
 });
 Route::get('/inicio-previo', function () {
     return view('inicio-previo');
