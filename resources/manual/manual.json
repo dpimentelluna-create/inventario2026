@@ -120,7 +120,8 @@
       {
        "t": "captura",
        "pie": "Portada del sistema, sin haber iniciado sesión.",
-       "pantalla": "Portada (dirección principal del sistema) con los botones «Iniciar sesión» e «INGRESAR AL SISTEMA» visibles."
+       "pantalla": "Portada (dirección principal del sistema) con los botones «Iniciar sesión» e «INGRESAR AL SISTEMA» visibles.",
+       "archivo": "01-portada-sistema.png"
       }
      ]
     },
@@ -179,7 +180,7 @@
        ],
        "anchos": [
         7.4,
-        9.0
+        9
        ]
       },
       {
@@ -190,7 +191,8 @@
       {
        "t": "captura",
        "pie": "Pantalla de acceso con un mensaje de error de credenciales.",
-       "pantalla": "Pantalla de inicio de sesión después de escribir una contraseña incorrecta (mensaje «Las credenciales ingresadas no son correctas.»)."
+       "pantalla": "Pantalla de inicio de sesión después de escribir una contraseña incorrecta (mensaje «Las credenciales ingresadas no son correctas.»).",
+       "archivo": "02-error-credenciales.png"
       }
      ]
     },
@@ -233,7 +235,8 @@
       {
        "t": "captura",
        "pie": "Pantalla de acceso completa.",
-       "pantalla": "Pantalla de inicio de sesión (/login) con los campos vacíos."
+       "pantalla": "Pantalla de inicio de sesión (/login) con los campos vacíos.",
+       "archivo": "03-pantalla-acceso.png"
       }
      ]
     },
@@ -260,7 +263,8 @@
       {
        "t": "captura",
        "pie": "Menú de usuario desplegado en la parte inferior del menú lateral.",
-       "pantalla": "Menú lateral con el nombre del usuario abierto, mostrando «Cambiar contraseña» y «Cerrar sesión»."
+       "pantalla": "Menú lateral con el nombre del usuario abierto, mostrando «Cambiar contraseña» y «Cerrar sesión».",
+       "archivo": "04-menu-usuario.png"
       }
      ]
     }
@@ -295,7 +299,8 @@
       {
        "t": "captura",
        "pie": "Panel de control (Inicio) completo.",
-       "pantalla": "Pantalla de Inicio después de iniciar sesión, con las tarjetas de resumen visibles."
+       "pantalla": "Pantalla de Inicio después de iniciar sesión, con las tarjetas de resumen visibles.",
+       "archivo": "05-panel-inicio.png"
       }
      ]
     },
@@ -374,7 +379,8 @@
       {
        "t": "captura",
        "pie": "Menú lateral completo.",
-       "pantalla": "Menú lateral con todas las opciones visibles (con una cuenta de administrador)."
+       "pantalla": "Menú lateral con todas las opciones visibles (con una cuenta de administrador).",
+       "archivo": "06-menu-lateral-completo.png"
       }
      ]
     },
@@ -536,7 +542,8 @@
       {
        "t": "captura",
        "pie": "Notificación de confirmación en la esquina superior derecha.",
-       "pantalla": "Cualquier listado justo después de guardar un registro (se ve el mensaje verde y la fila resaltada)."
+       "pantalla": "Cualquier listado justo después de guardar un registro (se ve el mensaje verde y la fila resaltada).",
+       "archivo": "07-confirmacion-registro.png"
       }
      ]
     }
@@ -576,7 +583,8 @@
        {
         "t": "captura",
         "pie": "Listado de Equipos con las cuatro tarjetas de resumen en la parte superior.",
-        "pantalla": "Equipos → listado completo con las cuatro tarjetas (TOTAL DE EQUIPOS, BUEN ESTADO, ESTADO REGULAR, MALOGRADOS)."
+        "pantalla": "Equipos → listado completo con las cuatro tarjetas (TOTAL DE EQUIPOS, BUEN ESTADO, ESTADO REGULAR, MALOGRADOS).",
+        "archivo": "08-listado-equipos.png"
        }
       ],
       [
@@ -715,7 +723,20 @@
        {
         "t": "captura",
         "pie": "Formulario de registro de equipo, Parte 1.",
-        "pantalla": "Equipos → Registrar Nuevo Equipo: formulario con la Parte 1 completa."
+        "pantalla": "Equipos → Registrar Nuevo Equipo: formulario con la Parte 1 completa.",
+        "archivo": "09-registro-equipo-datos.png"
+       },
+       {
+        "t": "captura",
+        "archivo": "10-registro-equipo-especificaciones.png",
+        "pie": "Formulario de equipo, Parte 2: especificaciones.",
+        "pantalla": "Equipos → Registrar Nuevo Equipo → Parte 2 – Especificaciones."
+       },
+       {
+        "t": "captura",
+        "archivo": "11-registro-equipo-accesorios.png",
+        "pie": "Formulario de equipo, Parte 3: accesorios.",
+        "pantalla": "Equipos → Registrar Nuevo Equipo → Parte 3 – Accesorios."
        },
        {
         "t": "sub",
@@ -766,7 +787,8 @@
        {
         "t": "captura",
         "pie": "Ficha de un equipo.",
-        "pantalla": "Equipos → botón Ver de un equipo con accesorios registrados."
+        "pantalla": "Equipos → botón Ver de un equipo con accesorios registrados.",
+        "archivo": "12-detalle-equipo.png"
        }
       ],
       [
@@ -940,7 +962,8 @@
        {
         "t": "captura",
         "pie": "Formulario de registro de accesorio.",
-        "pantalla": "Accesorios Equipo → Registrar Accesorio: formulario con las cuatro secciones."
+        "pantalla": "Accesorios Equipo → Registrar Accesorio: formulario con las cuatro secciones.",
+        "archivo": "13-registro-accesorio.png"
        },
        {
         "t": "sub",
@@ -1008,7 +1031,8 @@
        {
         "t": "captura",
         "pie": "Listado de Préstamos.",
-        "pantalla": "Préstamos → listado con préstamos ACTIVO y TERMINADO."
+        "pantalla": "Préstamos → listado con préstamos ACTIVO y TERMINADO.",
+        "archivo": "14-listado-prestamos.png"
        }
       ],
       [
@@ -1145,8 +1169,21 @@
        },
        {
         "t": "captura",
+        "archivo": "15-registro-prestamo-solicitante.png",
+        "pie": "Formulario de préstamo, Parte 1: datos del solicitante.",
+        "pantalla": "Préstamos → Registrar Préstamo → Parte 1 – Datos del préstamo."
+       },
+       {
+        "t": "captura",
         "pie": "Formulario de préstamo con equipos seleccionados.",
-        "pantalla": "Préstamos → Registrar Préstamo: partes 1 a 3 con un equipo agregado."
+        "pantalla": "Préstamos → Registrar Préstamo: partes 1 a 3 con un equipo agregado.",
+        "archivo": "16-registro-prestamo-equipos-accesorios.png"
+       },
+       {
+        "t": "captura",
+        "archivo": "17-confirmacion-prestamo.png",
+        "pie": "Confirmación del registro de un préstamo.",
+        "pantalla": "Préstamos → listado después de guardar el préstamo."
        },
        {
         "t": "sub",
@@ -1177,6 +1214,12 @@
         ]
        },
        {
+        "t": "captura",
+        "archivo": "19-finalizacion-prestamo.png",
+        "pie": "Finalización de un préstamo.",
+        "pantalla": "Préstamos → edición de un préstamo terminado."
+       },
+       {
         "t": "sub",
         "x": "Acta, exportación y eliminación"
        },
@@ -1191,7 +1234,8 @@
        {
         "t": "captura",
         "pie": "Ficha de un préstamo con los botones para descargar el acta.",
-        "pantalla": "Préstamos → Ver: ficha completa con equipos, accesorios y botones de acta PDF y Excel."
+        "pantalla": "Préstamos → Ver: ficha completa con equipos, accesorios y botones de acta PDF y Excel.",
+        "archivo": "18-detalle-prestamo.png"
        }
       ],
       [
@@ -1392,7 +1436,8 @@
        {
         "t": "captura",
         "pie": "Ficha de una baja administrativa.",
-        "pantalla": "Bajas Administrativas → Ver detalle de una baja VIGENTE."
+        "pantalla": "Bajas Administrativas → Ver detalle de una baja VIGENTE.",
+        "archivo": "19-detalle-baja-vigente.png"
        }
       ],
       [
@@ -1455,7 +1500,8 @@
        {
         "t": "captura",
         "pie": "Listado de Solicitantes.",
-        "pantalla": "Solicitantes → listado completo."
+        "pantalla": "Solicitantes → listado completo.",
+        "archivo": "20-solicitantes-listado.png"
        }
       ],
       [
@@ -1555,7 +1601,8 @@
        {
         "t": "captura",
         "pie": "Formulario de solicitante.",
-        "pantalla": "Solicitantes → Registrar Nuevo Solicitante: formulario completo."
+        "pantalla": "Solicitantes → Registrar Nuevo Solicitante: formulario completo.",
+        "archivo": "21-registro-solicitante.png"
        },
        {
         "t": "sub",
@@ -1627,7 +1674,8 @@
        {
         "t": "captura",
         "pie": "Listado de Tipos de equipo.",
-        "pantalla": "Tipos Equipos → listado con la columna CANTIDAD DE EQUIPOS."
+        "pantalla": "Tipos Equipos → listado con la columna CANTIDAD DE EQUIPOS.",
+        "archivo": "22-listado-tipos-equipos.png"
        }
       ],
       [
@@ -1705,6 +1753,12 @@
         ]
        },
        {
+        "t": "captura",
+        "archivo": "23-registro-tipo-equipo.png",
+        "pie": "Formulario para registrar un nuevo tipo de equipo.",
+        "pantalla": "Tipos Equipos → Registrar Nuevo Tipo."
+       },
+       {
         "t": "sub",
         "x": "Consultar, editar y eliminar"
        },
@@ -1771,7 +1825,8 @@
        {
         "t": "captura",
         "pie": "Listado de Ubicaciones.",
-        "pantalla": "Ubicaciones → listado completo."
+        "pantalla": "Ubicaciones → listado completo.",
+        "archivo": "24-listado-ubicaciones.png"
        }
       ],
       [
@@ -1856,7 +1911,8 @@
        {
         "t": "captura",
         "pie": "Formulario de ubicación.",
-        "pantalla": "Ubicaciones → Registrar Nueva Ubicación."
+        "pantalla": "Ubicaciones → Registrar Nueva Ubicación.",
+        "archivo": "25-registro-ubicacion.png"
        },
        {
         "t": "sub",
@@ -1922,7 +1978,8 @@
        {
         "t": "captura",
         "pie": "Listado de Usuarios.",
-        "pantalla": "Usuarios → listado con roles y estados."
+        "pantalla": "Usuarios → listado con roles y estados.",
+        "archivo": "26-listado-usuarios.png"
        }
       ],
       [
@@ -2035,7 +2092,8 @@
        {
         "t": "captura",
         "pie": "Formulario de registro de usuario.",
-        "pantalla": "Usuarios → Registrar Nuevo."
+        "pantalla": "Usuarios → Registrar Nuevo.",
+        "archivo": "27-registro-usuario.png"
        },
        {
         "t": "sub",
@@ -2070,8 +2128,15 @@
        },
        {
         "t": "captura",
+        "archivo": "28-historial-auditoria.png",
+        "pie": "Sección de historial de auditoría de un usuario.",
+        "pantalla": "Usuarios → Ver usuario → Historial de auditoría."
+       },
+       {
+        "t": "captura",
         "pie": "Ficha de un usuario con su historial de auditoría.",
-        "pantalla": "Usuarios → Ver usuario con actividad registrada."
+        "pantalla": "Usuarios → Ver usuario con actividad registrada.",
+        "archivo": "29-usuario-datos.png"
        }
       ],
       [
