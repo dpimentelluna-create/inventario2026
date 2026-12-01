@@ -2079,6 +2079,11 @@ if (serieCampo) {
             return t === '' ? '—' : t;
         }
 
+        // Estado solo para mostrar: siempre en MAYÚSCULAS (no cambia el valor guardado).
+        function textoEstado(valor) {
+            return texto(valor).toLocaleUpperCase('es-PE');
+        }
+
         // IDs que ya están en la Parte 3 (accesorios del equipo + existentes seleccionados).
         function idsEnFormulario() {
             const ids = new Set();
@@ -2132,7 +2137,7 @@ if (serieCampo) {
                     ${campoSoloLectura('MARCA', accesorio.marca, 'col-md-2')}
                     ${campoSoloLectura('MODELO', accesorio.modelo, 'col-md-2')}
                     ${campoSoloLectura('NÚMERO DE SERIE', accesorio.num_serie, 'col-md-3')}
-                    ${campoSoloLectura('ESTADO', accesorio.estado, 'col-md-2')}
+                    ${campoSoloLectura('ESTADO', textoEstado(accesorio.estado), 'col-md-2')}
                     <div class="col-12 col-md-1 mb-2 d-flex align-items-end justify-content-center">
                         <button type="button" class="btn btn-outline-danger btn-quitar-existente"
                             title="QUITAR DE LA SELECCIÓN (NO SE ELIMINA DEL INVENTARIO)">
@@ -2146,13 +2151,48 @@ if (serieCampo) {
         }
 
         // Quitar de la selección: solo retira la fila; el accesorio sigue en el inventario.
+        // Pide confirmación con SweetAlert2 (misma convención que "Eliminar accesorio").
         contenedorExistentes.addEventListener('click', function (event) {
             const boton = event.target.closest('.btn-quitar-existente');
             if (!boton) return;
             const fila = boton.closest('.accesorio-existente-item');
-            if (fila) fila.remove();
-            actualizarMensajeVacio();
-            marcarCambios();
+            if (!fila) return;
+
+            // Evita abrir varias confirmaciones por clics rápidos.
+            if (fila.dataset.confirmandoQuitar === '1') return;
+            fila.dataset.confirmandoQuitar = '1';
+            boton.disabled = true;
+
+            function quitar() {
+                fila.remove();
+                actualizarMensajeVacio();
+                marcarCambios();
+            }
+
+            function cancelar() {
+                delete fila.dataset.confirmandoQuitar;
+                boton.disabled = false;
+            }
+
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    icon: 'warning',
+                    title: '¿QUITAR ESTE ACCESORIO?',
+                    text: '¿Estás seguro de que deseas quitar este accesorio de la selección?',
+                    showCancelButton: true,
+                    confirmButtonColor: '#dc3545',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'SÍ, QUITAR',
+                    cancelButtonText: 'CANCELAR',
+                    reverseButtons: true
+                }).then(function (r) {
+                    if (r.isConfirmed) quitar(); else cancelar();
+                });
+            } else if (confirm('¿Estás seguro de que deseas quitar este accesorio de la selección?')) {
+                quitar();
+            } else {
+                cancelar();
+            }
         });
 
         function mensajeResultados(html) {
@@ -2197,7 +2237,7 @@ if (serieCampo) {
                         <td>${escaparHtml(texto(a.num_serie))}</td>
                         <td>${agregado
                             ? '<span class="badge text-bg-secondary">YA AGREGADO</span>'
-                            : escaparHtml(texto(a.estado))}</td>
+                            : escaparHtml(textoEstado(a.estado))}</td>
                     </tr>`;
             }).join('');
 
