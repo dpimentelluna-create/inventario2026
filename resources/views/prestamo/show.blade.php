@@ -221,6 +221,18 @@ return 'borde-neutro';
                             </span>
                             @endif
                         </div>
+
+                        {{-- OBSERVACIÓN GENERAL DEL PRÉSTAMO (prestamos.observacion) --}}
+                        @php $obsGeneral = trim((string) $prestamo->observacion); @endphp
+                        <div class="bloque-observacion mt-3">
+                            <div class="etiqueta mb-1">
+                                <i class="bi bi-clipboard2-check me-1"></i>
+                                OBSERVACIÓN GENERAL DEL PRÉSTAMO
+                                <span class="badge bg-primary ms-1">PRÉSTAMO</span>
+                            </div>
+
+                            <div class="texto-observacion {{ $obsGeneral !== '' ? '' : 'text-muted' }}">{{ $obsGeneral !== '' ? $obsGeneral : '—' }}</div>
+                        </div>
                     </div>
 
                     {{-- LISTADO DE EQUIPOS --}}
@@ -249,11 +261,6 @@ return 'borde-neutro';
                         $obsEquipoPrestamo = trim((string) $prestamoEquipo->observacion);
                         // 2) Observación permanente del equipo en inventario (equipos.observacion).
                         $obsEquipoInventario = trim((string) $equipo?->observacion);
-                        // 3) Observaciones técnicas (especificaciones), cada una con su etiqueta.
-                        $laptopSpec = $equipo?->especificacionesLaptops;
-                        $equipoSpec = $equipo?->especificacionesEquipo;
-                        $obsTecnicaLaptop = trim((string) $laptopSpec?->observaciones);
-                        $obsTecnicaEquipo = trim((string) $equipoSpec?->observaciones);
                         @endphp
 
                         <div class="card tarjeta-equipo {{ $borde($estadoEq) }}">
@@ -326,31 +333,6 @@ return 'borde-neutro';
 
                                     <div class="texto-observacion {{ $obsEquipoInventario !== '' ? '' : 'text-muted' }}">{{ $obsEquipoInventario !== '' ? $obsEquipoInventario : '—' }}</div>
                                 </div>
-
-                                {{-- OBSERVACIONES TÉCNICAS (ESPECIFICACIONES) --}}
-                                @if ($laptopSpec)
-                                <div class="bloque-observacion mb-3">
-                                    <div class="etiqueta mb-1">
-                                        <i class="bi bi-cpu me-1"></i>
-                                        OBSERVACIÓN TÉCNICA — ESPECIFICACIONES LAPTOP
-                                        <span class="badge bg-info text-dark ms-1">TÉCNICA</span>
-                                    </div>
-
-                                    <div class="texto-observacion {{ $obsTecnicaLaptop !== '' ? '' : 'text-muted' }}">{{ $obsTecnicaLaptop !== '' ? $obsTecnicaLaptop : '—' }}</div>
-                                </div>
-                                @endif
-
-                                @if ($equipoSpec)
-                                <div class="bloque-observacion mb-3">
-                                    <div class="etiqueta mb-1">
-                                        <i class="bi bi-cpu me-1"></i>
-                                        OBSERVACIÓN TÉCNICA — ESPECIFICACIONES DEL EQUIPO
-                                        <span class="badge bg-info text-dark ms-1">TÉCNICA</span>
-                                    </div>
-
-                                    <div class="texto-observacion {{ $obsTecnicaEquipo !== '' ? '' : 'text-muted' }}">{{ $obsTecnicaEquipo !== '' ? $obsTecnicaEquipo : '—' }}</div>
-                                </div>
-                                @endif
 
                                 {{-- ACCESORIOS --}}
                                 <div class="cabecera-accesorios">
@@ -454,18 +436,6 @@ return 'borde-neutro';
 
                         @endforelse
 
-                    </div>
-
-                    {{-- OBSERVACIÓN GENERAL DEL PRÉSTAMO (prestamos.observacion) --}}
-                    @php $obsGeneral = trim((string) $prestamo->observacion); @endphp
-                    <div class="bloque-observacion mb-3">
-                        <div class="etiqueta mb-1">
-                            <i class="bi bi-clipboard2-check me-1"></i>
-                            OBSERVACIÓN GENERAL DEL PRÉSTAMO
-                            <span class="badge bg-primary ms-1">PRÉSTAMO</span>
-                        </div>
-
-                        <div class="texto-observacion {{ $obsGeneral !== '' ? '' : 'text-muted' }}">{{ $obsGeneral !== '' ? $obsGeneral : '—' }}</div>
                     </div>
 
                     {{-- ACCIONES INFERIORES --}}

@@ -366,13 +366,13 @@ def render_bloque(doc, b, cnt):
 
 def banda_modulo(doc, mod):
     t = doc.add_table(rows=1, cols=1); no_table_borders(t); fixed_widths(t, [TEXT_W])
-    c = t.rows[0].cells[0]; shade(c, B900); cell_margins(c, 150, 150, 320, 320)
+    c = t.rows[0].cells[0]; shade(c, B100); cell_margins(c, 150, 150, 320, 320)
     borders(c, left=(60, GOLD500))
     p = c.paragraphs[0]; p.style = doc.styles['Heading 2']
     p.paragraph_format.page_break_before = True
     spacing(p, 0, 0, keep_next=True)
-    r = p.add_run(mod['id'] + '  '); r.font.size = Pt(24); r.font.color.rgb = rgb(GOLD500); r.bold = True; r.font.name = FONT
-    r = p.add_run(mod['nombre']); r.font.size = Pt(24); r.font.color.rgb = rgb('FFFFFF'); r.bold = True; r.font.name = FONT
+    r = p.add_run(mod['id'] + '  '); r.font.size = Pt(24); r.font.color.rgb = rgb(B800); r.bold = True; r.font.name = FONT
+    r = p.add_run(mod['nombre']); r.font.size = Pt(24); r.font.color.rgb = rgb(B800); r.bold = True; r.font.name = FONT
     r.font.all_caps = True
     p2 = c.add_paragraph(); spacing(p2, 2, 0)
     add_runs(p2, 'Módulo del sistema · ' + SRC['meta']['sistema'], 10, B200)

@@ -228,11 +228,11 @@
     .man-captura-pendiente small { display: block; }
 
     .man-modulo { margin-top: 34px; padding-top: 4px; scroll-margin-top: 14px; }
-    .man-modulo-banda { display: flex; align-items: center; gap: 14px; background: #14275F; color: #fff;
+    .man-modulo-banda { display: flex; align-items: center; gap: 14px; background: #E1E9FA; color: #1B3A8A;
         border-left: 6px solid #F5B82E; border-radius: 10px; padding: 14px 20px; }
-    .man-modulo-banda h3 { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: .03em; }
+    .man-modulo-banda h3 { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: .03em; color: #1B3A8A; }
     .man-modulo-banda small { color: #9DB5EC; }
-    .man-modulo-num { font-size: 1.5rem; font-weight: 800; color: #F5B82E; }
+    .man-modulo-num { font-size: 1.5rem; font-weight: 800; color: #1B3A8A; }
     .man-modulo-atajos { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
     .man-modulo-atajos a { font-size: .8rem; padding: 3px 10px; border-radius: 999px; background: #E1E9FA; color: #14275F; text-decoration: none; }
     .man-modulo-atajos a:hover { background: #C3D2F3; }

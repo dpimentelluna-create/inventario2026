@@ -150,7 +150,7 @@
 
                                     <button type="button" class="btn btn-success" id="btn_guardar_nuevo_docente">
                                         <i class="bi bi-save"></i>
-                                        REGISTRAR DOCENTE
+                                        REGISTRAR SOLICITANTE
                                     </button>
                                 </div>
 
@@ -967,7 +967,7 @@ function mostrarResultadosDocentes(resultados) {
             id="btn_nuevo_docente"
         >
             <i class="bi bi-person-plus"></i>
-            REGISTRAR NUEVO DOCENTE
+            REGISTRAR NUEVO SOLICITANTE
         </button>
     `;
 
@@ -1262,7 +1262,7 @@ if (!esEdicion && horaInicio) {
             btnGuardarNuevoDocente.disabled = false;
 
             btnGuardarNuevoDocente.innerHTML =
-                '<i class="bi bi-save"></i> REGISTRAR DOCENTE';
+                '<i class="bi bi-save"></i> REGISTRAR SOLICITANTE';
 
         });
 
