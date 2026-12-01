@@ -23,6 +23,14 @@ Los cambios hechos directamente en el DOCX o en el PDF **no** modifican el manua
 - Windows: doble clic en `tools/manual/generar_manual.bat`.
 - Linux/macOS: `tools/manual/generar_manual.sh`.
 
+### Versión de demostración (solo texto, sin capturas)
+```
+python tools/manual/build_docx.py --sin-capturas
+```
+Genera `resources/manual/Manual_Usuario_Inventario2026_V1.0_demo.pdf`, con el mismo contenido textual pero sin imágenes,
+recuadros «Captura pendiente» ni pies «Figura N.». No modifica el DOCX oficial ni `Capturas_pendientes.md`.
+Mientras ese archivo exista, el botón **Abrir PDF** entrega la versión de demostración; para volver al PDF oficial con capturas, bórrelo.
+
 Variables opcionales: `MANUAL_JSON` (otro JSON) y `SOFFICE` (ruta de LibreOffice si no está en la ubicación habitual).
 
 ## Formato de manual.json

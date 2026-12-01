@@ -17,6 +17,10 @@ class ManualController extends Controller
     // Manual anterior: movido fuera de public/ para que solo se entregue con sesión.
     private const PDF_ANTERIOR = 'resources/manual/anterior/manual_usuario.pdf';
     private const PDF = 'resources/manual/Manual_Usuario_Inventario2026_V1.0.pdf';
+    // #DEMO Versión de demostración: solo texto, sin capturas ni espacios para ellas
+    // (se genera con: python tools/manual/build_docx.py --sin-capturas).
+    // Si este archivo existe, «Abrir PDF» lo entrega; si se borra, vuelve a entregarse el PDF oficial.
+    private const PDF_DEMO = 'resources/manual/Manual_Usuario_Inventario2026_V1.0_demo.pdf';
 
     public function index(): View
     {
@@ -24,14 +28,23 @@ class ManualController extends Controller
 
         return view('manual.web', [
             'manual' => $manual,
-            'hayPdf' => is_file(base_path(self::PDF)),
+            'hayPdf' => is_file($this->rutaPdfVigente()),
         ]);
     }
 
     /** Abre (o descarga con ?descargar=1) el PDF del manual, solo para usuarios autenticados. */
     public function pdf(): BinaryFileResponse|Response
     {
-        return $this->entregarPdf(base_path(self::PDF));
+        // #DEMO Se conserva el nombre oficial del archivo al mostrarlo o descargarlo.
+        return $this->entregarPdf($this->rutaPdfVigente(), basename(self::PDF));
+    }
+
+    /** #DEMO PDF que entrega el botón «Abrir PDF»: la versión de demostración si existe; si no, la oficial. */
+    private function rutaPdfVigente(): string
+    {
+        $demo = base_path(self::PDF_DEMO);
+
+        return is_file($demo) ? $demo : base_path(self::PDF);
     }
 
     /** PDF del manual anterior (conservado sin cambios), también solo con sesión iniciada. */
@@ -40,11 +53,11 @@ class ManualController extends Controller
         return $this->entregarPdf(base_path(self::PDF_ANTERIOR));
     }
 
-    private function entregarPdf(string $ruta): BinaryFileResponse|Response
+    private function entregarPdf(string $ruta, ?string $nombre = null): BinaryFileResponse|Response
     {
         abort_unless(is_file($ruta), 404, 'El PDF del manual todavía no está disponible.');
 
-        $nombre = basename($ruta);
+        $nombre = $nombre ?? basename($ruta);
 
         if (request()->boolean('descargar')) {
             return response()->download($ruta, $nombre);

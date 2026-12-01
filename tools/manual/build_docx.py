@@ -2,8 +2,13 @@
 """Genera el DOCX y el PDF del Manual del Usuario a partir de resources/manual/manual.json.
 
 Uso:  python3 build_docx.py [salida.docx]
+      python3 build_docx.py --sin-capturas [salida.pdf]   (versión de demostración, solo texto)
 El PDF se obtiene convirtiendo este mismo DOCX con LibreOffice (ver build_todo.sh),
 de modo que DOCX y PDF siempre tienen el mismo contenido.
+
+#DEMO  Con --sin-capturas se omiten por completo los bloques «captura» (imagen, recuadro
+#DEMO  «Captura pendiente», pie «Figura N.»). El resto del contenido es idéntico. Esta versión
+#DEMO  no sobrescribe el DOCX oficial ni docs/manual/Capturas_pendientes.md.
 """
 import json, re, subprocess, sys, os, tempfile
 from docx import Document
@@ -22,6 +27,7 @@ SRC = json.load(open(JSON_PATH, encoding='utf-8'))
 ESCUDO = os.path.join(RAIZ, 'public', 'logo', 'escudo.png')
 FONT = 'Calibri'
 CAPTURAS = []  # (n.º, pantalla, descripción) de las capturas reales que faltan
+SIN_CAPTURAS = '--sin-capturas' in sys.argv  # #DEMO modo demostración: PDF solo con texto
 
 # Paleta institucional (misma de public/css/tema-institucional.css)
 B950, B900, B800, B700, B600 = '0F1E4D', '14275F', '1B3A8A', '2347A8', '2B54C4'
@@ -329,6 +335,12 @@ def tabla(doc, cab, filas, anchos=None):
             if i % 2 == 0: shade(c, B50)
             borders(c, bottom=(4, B200))
             p = c.paragraphs[0]; spacing(p, 0, 0); add_runs(p, v, 10.5, INK, bold=(j == 0))
+    if SIN_CAPTURAS:  # #DEMO paginación: una fila no se parte entre dos páginas y la cabecera se repite
+        for i, row in enumerate(t.rows):
+            trPr = row._tr.get_or_add_trPr()
+            trPr.append(OxmlElement('w:cantSplit'))
+            if i == 0:
+                trPr.append(OxmlElement('w:tblHeader'))
     sp = doc.add_paragraph(); spacing(sp, 0, 2)
 
 
@@ -345,6 +357,8 @@ def render_bloque(doc, b, cnt):
     elif t == 'nota':
         nota(doc, b['tipo'], b['x'])
     elif t == 'captura':
+        if SIN_CAPTURAS:  # #DEMO no se dibuja nada: ni imagen, ni recuadro, ni pie de figura
+            return
         cnt[0] += 1
         if not captura(doc, b['pie'], cnt[0], b.get('pantalla'), b.get('archivo')):
             CAPTURAS.append((cnt[0], b.get('pantalla', ''), b['pie']))
@@ -449,7 +463,27 @@ def a_pdf(docx, carpeta):
     return os.path.join(carpeta, os.path.splitext(os.path.basename(docx))[0] + '.pdf')
 
 
+def generar_demo(pdf_final):
+    """#DEMO Genera solo el PDF de demostración (sin capturas). El DOCX intermedio va a una carpeta temporal."""
+    import shutil
+    tmp = tempfile.mkdtemp()
+    docx = os.path.join(tmp, 'Manual_Usuario_Inventario2026_V1.0_demo.docx')
+    construir(docx, {})                         # pasada 1: sin números de página
+    pag = paginas_desde_pdf(a_pdf(docx, tmp))   # se mide en qué página cae cada título
+    construir(docx, pag)                        # pasada 2: índice con números reales
+    os.makedirs(os.path.dirname(os.path.abspath(pdf_final)), exist_ok=True)
+    shutil.move(a_pdf(docx, tmp), pdf_final)
+    shutil.rmtree(tmp, ignore_errors=True)
+    print('PDF de demostración (sin capturas):', pdf_final)
+    print('Entradas del índice con página: %d de %d' % (len(pag), len(entradas_indice())))
+
+
 if __name__ == '__main__':
+    if SIN_CAPTURAS:  # #DEMO
+        args = [a for a in sys.argv[1:] if a != '--sin-capturas']
+        generar_demo(args[0] if args else os.path.join(
+            RAIZ, 'resources', 'manual', 'Manual_Usuario_Inventario2026_V1.0_demo.pdf'))
+        sys.exit(0)
     salida = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RAIZ, 'docs', 'manual', 'Manual_Usuario_Inventario2026_V1.0.docx')
     os.makedirs(os.path.dirname(os.path.abspath(salida)), exist_ok=True)
     construir(salida, {})                       # pasada 1: sin números de página

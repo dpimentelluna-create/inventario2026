@@ -33,9 +33,9 @@
                 <a href="{{ route('manual.pdf') }}" target="_blank" rel="noopener" class="btn btn-warning">
                     <i class="bi bi-file-earmark-pdf me-1"></i> Abrir PDF
                 </a>
-                <a href="{{ route('manual.pdf', ['descargar' => 1]) }}" class="btn btn-outline-light">
+                {{-- <a href="{{ route('manual.pdf', ['descargar' => 1]) }}" class="btn btn-outline-light">
                     <i class="bi bi-download me-1"></i> Descargar PDF
-                </a>
+                </a> --}}
             @else
                 <span class="badge text-bg-secondary">PDF no disponible</span>
             @endif
