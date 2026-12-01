@@ -697,7 +697,8 @@
        {
         "t": "captura",
         "pie": "Panel FILTRADO RÁPIDO abierto, con sus tres filas de campos.",
-        "pantalla": "Equipos → botón FILTROS presionado: panel FILTRADO RÁPIDO completo (ID, N.º serie, ubicación / tipo, marca, modelo, color / estado, situación, fecha)."
+        "pantalla": "Equipos → botón FILTROS presionado: panel FILTRADO RÁPIDO completo (ID, N.º serie, ubicación / tipo, marca, modelo, color / estado, situación, fecha).",
+        "archivo": "35-panel-filtrado-rapido-equipos.png"
        }
       ],
       [
@@ -850,7 +851,8 @@
        {
         "t": "captura",
         "pie": "Listado de Accesorios con sus cuatro tarjetas.",
-        "pantalla": "Accesorios Equipo → listado completo con las tarjetas TOTAL ACCESORIOS, BUEN ESTADO, ESTADO REGULAR y MALOGRADOS."
+        "pantalla": "Accesorios Equipo → listado completo con las tarjetas TOTAL ACCESORIOS, BUEN ESTADO, ESTADO REGULAR y MALOGRADOS.",
+        "archivo": "30-listado-accesorios-tarjetas.png"
        }
       ],
       [
@@ -1300,7 +1302,8 @@
        {
         "t": "captura",
         "pie": "Historial de Bajas Administrativas.",
-        "pantalla": "Bajas Administrativas → listado con bajas VIGENTE y ANULADA."
+        "pantalla": "Bajas Administrativas → listado con bajas VIGENTE y ANULADA.",
+        "archivo": "31-listado-bajas-administrativas.png"
        }
       ],
       [
@@ -1408,7 +1411,8 @@
        {
         "t": "captura",
         "pie": "Formulario de registro de baja.",
-        "pantalla": "Bajas Administrativas → REGISTRAR BAJA: formulario con un equipo elegido, quién entrega y quién recibe."
+        "pantalla": "Bajas Administrativas → REGISTRAR BAJA: formulario con un equipo elegido, quién entrega y quién recibe.",
+        "archivo": "32-formulario-registro-baja-administrativa.png"
        },
        {
         "t": "sub",
@@ -1620,7 +1624,8 @@
        {
         "t": "captura",
         "pie": "Ficha de un solicitante con su resumen de préstamos.",
-        "pantalla": "Solicitantes → Ver de un solicitante con préstamos."
+        "pantalla": "Solicitantes → Ver de un solicitante con préstamos.",
+        "archivo": "33-ficha-solicitante.png"
        }
       ],
       [
@@ -1773,7 +1778,8 @@
        {
         "t": "captura",
         "pie": "Ficha de un tipo de equipo.",
-        "pantalla": "Tipos Equipos → Ver de un tipo con equipos."
+        "pantalla": "Tipos Equipos → Ver de un tipo con equipos.",
+        "archivo": "34-ficha-tipo-equipo.png"
        }
       ],
       [
